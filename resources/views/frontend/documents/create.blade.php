@@ -660,8 +660,6 @@
                                 </div>
                             </div>
 
-
-
                             <div class="col-md-12" id="docNameContainerData" style="display: none;">
                                 <div class="group-input">
                                     <label for="docnamedata">
@@ -685,7 +683,6 @@
                                 </div>
                             </div>
 
-                           
                                 <div class="col-md-6" id="docLangContainer" style="display: none;">
                                     <div class="group-input">
                                         <label for="doc-lang">Document Language</label>
@@ -915,6 +912,80 @@
                                     }
                                 }
 
+                                    function toggleAttachmentBatchNo(selectedType) {
+
+                                        const container = getElement('attBatchNoContainer');
+                                        const input = getElement('attBatchNo');
+
+                                        if (!container || !input) {
+                                            return;
+                                        }
+
+                                        const selected = (selectedType || '')
+                                            .trim()
+                                            .toLowerCase();
+
+                                        // Find selected attachment document type
+                                        const attachmentEntry = Object.entries(requiredAttachments)
+                                            .find(([type, inputId]) =>
+                                                type.toLowerCase() === selected
+                                            );
+
+                                        let attachmentId = attachmentEntry
+                                            ? attachmentEntry[1]
+                                            : null;
+
+                                        // Handle Other Attachment document types
+                                        if (['other', 'others', 'oa'].includes(selected)) {
+                                            attachmentId = 'OtherDocument_input';
+                                        }
+
+                                        // Non-attachment document
+                                        if (!attachmentId) {
+
+                                            container.style.display = 'none';
+                                            input.disabled = true;
+                                            input.value = '';
+
+                                            return;
+                                        }
+
+                                        // Find selected document attachment input
+                                        const attachmentInput = getElement(attachmentId);
+
+                                        if (!attachmentInput) {
+
+                                            container.style.display = 'none';
+                                            input.disabled = true;
+
+                                            return;
+                                        }
+
+                                        // Find attachment field's parent column
+                                        const attachmentColumn = attachmentInput.closest(
+                                            '.col-12, .col-md-12, .col-lg-12, ' +
+                                            '.col-md-6, .col-lg-6, .col-6'
+                                        );
+
+                                        const target = attachmentColumn ||
+                                            attachmentInput.closest('.group-input');
+
+                                        if (!target) {
+
+                                            container.style.display = 'none';
+                                            input.disabled = true;
+
+                                            return;
+                                        }
+
+                                        // Move common Batch Number below attachment
+                                        target.insertAdjacentElement('afterend', container);
+
+                                        // Show Batch Number field
+                                        container.style.display = 'block';
+                                        input.disabled = false;
+                                    }
+
 
                                     function handleDocumentSelection(selectElement) {
                                         if (!selectElement) {
@@ -962,8 +1033,11 @@
                                             typeCode.innerText = selectedType || 'Not selected';
                                         }
 
-                                        // 5. NEW Document Name field show/hide karein
+                                        // 5. Document Name field show/hide
                                         toggleAttachmentDocumentName(selectedType);
+
+                                        // 5.1. Common Batch Number field show/hide
+                                        toggleAttachmentBatchNo(selectedType);
 
                                         // 6. SOP ke existing fields
                                         const shortDescContainer = getElement('shortDescContainer');
@@ -11147,8 +11221,23 @@
                             </script>
 
 
+                            <div class="col-12" id="attBatchNoContainer"
+                                style="display: none;">
 
+                                <div class="group-input">
 
+                                    <label for="attBatchNo">Batch Number</label>
+
+                                    <input type="text"
+                                        name="attBatchNo"
+                                        id="attBatchNo"
+                                        value="{{ old('attBatchNo') }}"
+                                        placeholder="Enter Batch Number"
+                                        disabled>
+
+                                </div>
+
+                            </div>
 
                         </div>
                     </div>

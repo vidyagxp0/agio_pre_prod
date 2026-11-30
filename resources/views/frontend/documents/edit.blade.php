@@ -6402,7 +6402,7 @@
                         <div class="col-md-12">
                             <div class="group-input">
                                 <label for="batch_number">Batch Number</label>
-                                <input type="text" name="batch_number" id="batch_number" value="{{ $document?->batch_number }}">
+                                <input type="text" name="attBatchNo" id="attBatchNo" value="{{ $document?->attBatchNo }}">
                             </div>
                         </div>
                     </div>

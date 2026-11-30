@@ -1,5 +1,19 @@
-@if ($data->file_attach_pvr)
+{{-- @if ($data->file_attach_pvr)
     @foreach (json_decode($data->file_attach_pvr) as $file)
         <iframe src="{{ secure_asset('upload/' . $file) }}#toolbar=0&navpanes=0&scrollbar=0" width="100%" height="600px" style="border: none;"></iframe>
+    @endforeach
+@endif --}}
+
+@if (!empty($data->file_attach_pvr))
+    @foreach ((array) json_decode($data->file_attach_pvr, true) as $file)
+        <iframe
+            src="{{ route('documents.attachment.preview', [
+                'id' => $data->id,
+                'file' => $file
+            ]) }}#toolbar=0&navpanes=0&scrollbar=0"
+            width="100%"
+            height="600px"
+            style="border: none;">
+        </iframe>
     @endforeach
 @endif

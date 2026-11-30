@@ -53,103 +53,105 @@ use App\Models\DocumentRequestAuditTrial;
 use Mpdf\Mpdf;
 use PDF;
 use setasign\Fpdi\Fpdi;
+use Illuminate\Support\Facades\Cache;
 
-// FPDI with Watermark Support (Rotation & Transparency)
-if (!class_exists('WatermarkFpdi')) {
-    class WatermarkFpdi extends Fpdi
-    {
-        protected $angle = 0;
-        protected $extgstates = [];
 
-        public function Rotate($angle, $x = -1, $y = -1)
+    // FPDI with Watermark Support (Rotation & Transparency)
+    if (!class_exists('WatermarkFpdi')) {
+        class WatermarkFpdi extends Fpdi
         {
-            if ($x == -1) $x = $this->x;
-            if ($y == -1) $y = $this->y;
-            if ($this->angle != 0) $this->_out('Q');
-            $this->angle = $angle;
-            if ($angle != 0) {
-                $angle *= M_PI / 180;
-                $c = cos($angle);
-                $s = sin($angle);
-                $cx = $x * $this->k;
-                $cy = ($this->h - $y) * $this->k;
-                $this->_out(sprintf('q %.5F %.5F %.5F %.5F %.2F %.2F cm 1 0 0 1 %.2F %.2F cm', $c, $s, -$s, $c, $cx, $cy, -$cx, -$cy));
-            }
-        }
+            protected $angle = 0;
+            protected $extgstates = [];
 
-        public function _endpage()
-        {
-            if ($this->angle != 0) {
-                $this->angle = 0;
-                $this->_out('Q');
-            }
-            parent::_endpage();
-        }
-
-        public function SetAlpha($alpha, $bm = 'Normal')
-        {
-            $gs = $this->AddExtGState([
-                'ca' => $alpha,
-                'CA' => $alpha,
-                'BM' => '/' . $bm
-            ]);
-            $this->SetExtGState($gs);
-        }
-
-        public function AddExtGState($parms)
-        {
-            $n = count($this->extgstates) + 1;
-            $this->extgstates[$n]['parms'] = $parms;
-            return $n;
-        }
-
-        public function SetExtGState($gs)
-        {
-            $this->_out(sprintf('/GS%d gs', $gs));
-        }
-
-        public function _enddoc()
-        {
-            if (!empty($this->extgstates) && $this->PDFVersion < '1.4') {
-                $this->PDFVersion = '1.4';
-            }
-            parent::_enddoc();
-        }
-
-        public function _putextgstates()
-        {
-            for ($i = 1; $i <= count($this->extgstates); $i++) {
-                $this->_newobj();
-                $this->extgstates[$i]['n'] = $this->n;
-                $this->_put('<</Type /ExtGState');
-                $parms = $this->extgstates[$i]['parms'];
-                $this->_put(sprintf('/ca %.3F', $parms['ca']));
-                $this->_put(sprintf('/CA %.3F', $parms['CA']));
-                $this->_put(sprintf('/BM %s', $parms['BM']));
-                $this->_put('>>');
-                $this->_put('endobj');
-            }
-        }
-
-        public function _putresourcedict()
-        {
-            parent::_putresourcedict();
-            if (!empty($this->extgstates)) {
-                $this->_put('/ExtGState <<');
-                foreach ($this->extgstates as $k => $extgstate) {
-                    $this->_put('/GS' . $k . ' ' . $extgstate['n'] . ' 0 R');
+            public function Rotate($angle, $x = -1, $y = -1)
+            {
+                if ($x == -1) $x = $this->x;
+                if ($y == -1) $y = $this->y;
+                if ($this->angle != 0) $this->_out('Q');
+                $this->angle = $angle;
+                if ($angle != 0) {
+                    $angle *= M_PI / 180;
+                    $c = cos($angle);
+                    $s = sin($angle);
+                    $cx = $x * $this->k;
+                    $cy = ($this->h - $y) * $this->k;
+                    $this->_out(sprintf('q %.5F %.5F %.5F %.5F %.2F %.2F cm 1 0 0 1 %.2F %.2F cm', $c, $s, -$s, $c, $cx, $cy, -$cx, -$cy));
                 }
-                $this->_put('>>');
             }
-        }
 
-        public function _putresources()
-        {
-            $this->_putextgstates();
-            parent::_putresources();
+            public function _endpage()
+            {
+                if ($this->angle != 0) {
+                    $this->angle = 0;
+                    $this->_out('Q');
+                }
+                parent::_endpage();
+            }
+
+            public function SetAlpha($alpha, $bm = 'Normal')
+            {
+                $gs = $this->AddExtGState([
+                    'ca' => $alpha,
+                    'CA' => $alpha,
+                    'BM' => '/' . $bm
+                ]);
+                $this->SetExtGState($gs);
+            }
+
+            public function AddExtGState($parms)
+            {
+                $n = count($this->extgstates) + 1;
+                $this->extgstates[$n]['parms'] = $parms;
+                return $n;
+            }
+
+            public function SetExtGState($gs)
+            {
+                $this->_out(sprintf('/GS%d gs', $gs));
+            }
+
+            public function _enddoc()
+            {
+                if (!empty($this->extgstates) && $this->PDFVersion < '1.4') {
+                    $this->PDFVersion = '1.4';
+                }
+                parent::_enddoc();
+            }
+
+            public function _putextgstates()
+            {
+                for ($i = 1; $i <= count($this->extgstates); $i++) {
+                    $this->_newobj();
+                    $this->extgstates[$i]['n'] = $this->n;
+                    $this->_put('<</Type /ExtGState');
+                    $parms = $this->extgstates[$i]['parms'];
+                    $this->_put(sprintf('/ca %.3F', $parms['ca']));
+                    $this->_put(sprintf('/CA %.3F', $parms['CA']));
+                    $this->_put(sprintf('/BM %s', $parms['BM']));
+                    $this->_put('>>');
+                    $this->_put('endobj');
+                }
+            }
+
+            public function _putresourcedict()
+            {
+                parent::_putresourcedict();
+                if (!empty($this->extgstates)) {
+                    $this->_put('/ExtGState <<');
+                    foreach ($this->extgstates as $k => $extgstate) {
+                        $this->_put('/GS' . $k . ' ' . $extgstate['n'] . ' 0 R');
+                    }
+                    $this->_put('>>');
+                }
+            }
+
+            public function _putresources()
+            {
+                $this->_putextgstates();
+                parent::_putresources();
+            }
         }
     }
-}
 
 class DocumentController extends Controller
 {
@@ -944,7 +946,9 @@ class DocumentController extends Controller
 
 
 
-
+            if ($request->has('attBatchNo')) {
+                $document->attBatchNo = trim((string) $request->attBatchNo);
+            }
             //$document->purpose = $request->purpose;
 
             if ($request->keywords) {
@@ -1454,6 +1458,7 @@ class DocumentController extends Controller
             $content->pvir_bmr_no = $request->pvir_bmr_no;
             $content->pvir_mfr_no = $request->pvir_mfr_no;
 
+
             if (!empty($request->pvir_attachment)) {
                 $files = [];
                 if ($request->hasfile('pvir_attachment')) {
@@ -1928,12 +1933,6 @@ class DocumentController extends Controller
         if (!empty($request->ReportApproval_HoTiStRe)) {
             $content->ReportApproval_HoTiStRe = serialize($request->ReportApproval_HoTiStRe);
         }
-
-
-
-
-
-
 
 
         //-----------------------Process Validation Report---------------------------------------
@@ -2458,7 +2457,7 @@ class DocumentController extends Controller
         }
 
 
-           if (!empty($request->purpose_pvr)) {
+            if (!empty($request->purpose_pvr)) {
                 $content->purpose_pvr = serialize($request->purpose_pvr);
             }
             if (!empty($request->scope_pvr)) {
@@ -2533,7 +2532,7 @@ class DocumentController extends Controller
 
 
 
-            if (!empty($request->objective_cvpd)) {
+                if (!empty($request->objective_cvpd)) {
                     $content->objective_cvpd = serialize($request->objective_cvpd);
                 }
                 if (!empty($request->scope_cvpd)) {
@@ -2587,7 +2586,7 @@ class DocumentController extends Controller
                     $content->clean_validation_exercise_cvpd = serialize($request->clean_validation_exercise_cvpd);
                 }
 
-            if (!empty($request->evaluation_analytical_result_cvpd)) {
+                if (!empty($request->evaluation_analytical_result_cvpd)) {
                     $content->evaluation_analytical_result_cvpd = serialize($request->evaluation_analytical_result_cvpd);
                 }
                 if (!empty($request->summary_conclusion_cvpd)) {
@@ -3700,7 +3699,6 @@ class DocumentController extends Controller
      */
 
 
-
     public function documentReviewComment($id, Request $request)
     {
 
@@ -3762,10 +3760,6 @@ class DocumentController extends Controller
 
                 $oldRevised = $document->revised ?? 'No';
                 $oldRevisedDoc = $document->revised_doc;
-
-
-
-
 
 
 
@@ -4279,6 +4273,7 @@ class DocumentController extends Controller
 
                    $document->new_attachment_data_filed = $request->new_attachment_data_filed;
                    $document->document_number_filed = $request->document_number_filed;
+                   
 
             ///////////////////////////////////////New Changes //////////////////////////////////////////////////
 
@@ -7338,7 +7333,7 @@ class DocumentController extends Controller
 
 
         $documentContent = DocumentContent::where('document_id', $id)->first();
-            $data['document_content'] = $documentContent;
+           $data['document_content'] = $documentContent;
 
            ///
            $checkAnnexures = [];
@@ -8212,8 +8207,6 @@ class DocumentController extends Controller
     }
 
     
-
-    
     public function getPAMSRevisionHistory(Request $request)
     {
         $documentId = $request->query('document_id');
@@ -8310,35 +8303,18 @@ class DocumentController extends Controller
         }
     
         return response()->json(['revision_pias_data' => $historyData]);
-    }
-
-    // public function getRecordsByType(Request $request)
-    // {
-    //     $allowedTypes = ['FPS', 'IPS', 'CVS', 'RMS'];
-        
-    //     $records = Document::whereIn('document_type_id', $allowedTypes)->get();
-    
-    //     $formattedRecords = [];
-    
-    //     foreach ($records as $data) {
-            
-    //         $formattedRecord = $data->document_type_id . "/" . str_pad($data->id, 4, '0', STR_PAD_LEFT);
-    //         $formattedRecords[] = $formattedRecord;
-    //     }
-    //     return response()->json($formattedRecords);
-    // }    
-
+    }  
 
     public function getRecordsByType(Request $request)
     {
-    $allowedTypes = ['FPS', 'IPS', 'CVS', 'RMS'];
+        $allowedTypes = ['FPS', 'IPS', 'CVS', 'RMS'];
 
-    $records = Document::whereIn('document_type_id', $allowedTypes)
-        ->whereNotNull('document_number')
-        ->orderBy('id')
-        ->pluck('document_number');
+        $records = Document::whereIn('document_type_id', $allowedTypes)
+            ->whereNotNull('document_number')
+            ->orderBy('id')
+            ->pluck('document_number');
 
-    return response()->json($records);
+        return response()->json($records);
 
     }
 
@@ -8427,8 +8403,6 @@ class DocumentController extends Controller
         $attachmentFields = [
             'BMR' => 'bmrattachment',
 
-
-            
              'QP'=>'otherAttchment',
             'QR'=> 'QRAttchment',
             'OA'=>'QPAttchment',
@@ -8514,6 +8488,113 @@ class DocumentController extends Controller
         }
     
         return view($viewName, compact('data', 'attachments'));
+    }
+
+    public function previewAttachmentWithBatchNo(Request $request, $id)
+    {
+        $document = Document::findOrFail($id);
+
+        // SOP report mein Batch No. stamping nahi karni.
+        if (strtoupper((string) $document->document_type_id) === 'SOP') {
+            abort(404);
+        }
+
+        $documentContent = DocumentContent::where('document_id', $id)->first();
+
+        $requestedFile = $request->query('file');
+
+        if (!$requestedFile) {
+            abort(404, 'Attachment not specified.');
+        }
+
+        $sourcePath = $this->resolveUploadedAttachmentPath($requestedFile);
+
+        if (!$sourcePath || !is_file($sourcePath)) {
+            abort(404, 'Attachment file not found.');
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Security: verify file belongs to this document
+        |--------------------------------------------------------------------------
+        */
+        $allowedPaths = $this->getNonSopDocumentPdfPaths(
+            $document,
+            $documentContent
+        );
+
+        if (!in_array($sourcePath, $allowedPaths, true)) {
+            abort(403, 'This attachment does not belong to this document.');
+        }
+
+        $batchNo = trim((string) $document->attBatchNo);
+
+        // Batch No. blank ho to original PDF hi preview kar do.
+        if ($batchNo === '') {
+            return response()->file($sourcePath, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="' .
+                    basename($sourcePath) . '"',
+            ]);
+        }
+
+        $extension = strtolower(pathinfo($sourcePath, PATHINFO_EXTENSION));
+
+        // Abhi PDF attachments process honge.
+        if ($extension !== 'pdf') {
+            abort(415, 'Batch No. preview currently supports PDF attachments only.');
+        }
+
+        $pdf = new Fpdi();
+
+        try {
+            $pageCount = $pdf->setSourceFile($sourcePath);
+
+            // OCR se har page par Batch No. field ki position detect karo.
+            $batchPositions = $this->extractBatchNoPositions($sourcePath);
+
+            for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+
+                $templateId = $pdf->importPage($pageNo);
+                $pageSize = $pdf->getTemplateSize($templateId);
+
+                $pdf->AddPage(
+                    $pageSize['orientation'],
+                    [$pageSize['width'], $pageSize['height']]
+                );
+
+                $pdf->useTemplate($templateId);
+
+                // Sirf wahi page stamp hoga jahan Batch No. label detect hua.
+                if (!empty($batchPositions[$pageNo])) {
+                    $this->stampBatchNo(
+                        $pdf,
+                        $batchPositions[$pageNo],
+                        $batchNo,
+                        $pageSize['width'],
+                        $pageSize['height']
+                    );
+                }
+            }
+
+            $output = $pdf->Output('S');
+
+            return response($output, 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="batch-preview.pdf"',
+                'Cache-Control' => 'no-store, no-cache, must-revalidate',
+            ]);
+
+        } catch (\Throwable $e) {
+
+            \Log::error('Batch No attachment preview failed', [
+                'document_id' => $id,
+                'file' => $sourcePath,
+                'error' => $e->getMessage(),
+            ]);
+
+            abort(500, 'Unable to generate attachment preview.');
+        }
     }
 
     public function annexureviewPdf($id)
@@ -8842,44 +8923,44 @@ class DocumentController extends Controller
         }
     }
 
-        private function getLogoBase64(): string
-        {
-            $cached = \Cache::get('pdf_logo_base64');
-            if ($cached) {
-                return $cached;
-            }
-
-            $logo = '';
-
-            // Pehle local file try karo
-            $localPath = public_path('user/images/agio-removebg-preview.png');
-
-            if (file_exists($localPath)) {
-                $logo = file_get_contents($localPath);
-            } else {
-                // Local nahi mili to remote se sirf ek baar (5 sec timeout)
-                $ctx = stream_context_create([
-                    'http' => ['timeout' => 5],
-                    'ssl'  => ['verify_peer' => false, 'verify_peer_name' => false],
-                ]);
-
-                $logo = @file_get_contents(
-                    'https://agio.mydemosoftware.com/user/images/agio-removebg-preview.png',
-                    false,
-                    $ctx
-                );
-            }
-
-            if (!$logo) {
-                return '';
-            }
-
-            $base64 = 'data:image/png;base64,' . base64_encode($logo);
-
-            \Cache::put('pdf_logo_base64', $base64, now()->addDay());
-
-            return $base64;
+    private function getLogoBase64(): string
+    {
+        $cached = \Cache::get('pdf_logo_base64');
+        if ($cached) {
+            return $cached;
         }
+
+        $logo = '';
+
+        // Pehle local file try karo
+        $localPath = public_path('user/images/agio-removebg-preview.png');
+
+        if (file_exists($localPath)) {
+            $logo = file_get_contents($localPath);
+        } else {
+            // Local nahi mili to remote se sirf ek baar (5 sec timeout)
+            $ctx = stream_context_create([
+                'http' => ['timeout' => 5],
+                'ssl'  => ['verify_peer' => false, 'verify_peer_name' => false],
+            ]);
+
+            $logo = @file_get_contents(
+                'https://agio.mydemosoftware.com/user/images/agio-removebg-preview.png',
+                false,
+                $ctx
+            );
+        }
+
+        if (!$logo) {
+            return '';
+        }
+
+        $base64 = 'data:image/png;base64,' . base64_encode($logo);
+
+        \Cache::put('pdf_logo_base64', $base64, now()->addDay());
+
+        return $base64;
+    }
 
     /**
      * Ek annexure ka PDF banata hai (watermark + page number ke saath)
@@ -8891,11 +8972,11 @@ class DocumentController extends Controller
 
     
         $viewData['watermarkText'] = strtoupper(
-        Helpers::getDocStatusByStage(
-            $data->stage,
-            $data->training_required
-        )
-    );
+            Helpers::getDocStatusByStage(
+                    $data->stage,
+                    $data->training_required
+                )
+            );
     
         $annexurePdf = PDF::loadView('frontend.documents.annexure-pdf', $viewData);
 
@@ -9002,8 +9083,6 @@ class DocumentController extends Controller
 
         return $filePath;
     }
-
-    
    
     public function printPDF($id)
     {
@@ -9331,6 +9410,7 @@ class DocumentController extends Controller
                 'copyType' => $copyType,
                 'printDate' => Carbon::now()->format('d-m-Y'),
                 'formatNo' => 'CQA/001/F2-00',
+                'attBatchNo'  => $document->attBatchNo ?? null,
             ],
             $issuedCopies,
             $document,
@@ -10289,6 +10369,15 @@ class DocumentController extends Controller
                     }
                     continue;
                 }
+                if (in_array($extension, ['doc', 'docx'], true)) {
+                    $converted = $this->convertWordToPdf($sourceAttachmentPath, $temporaryDirectory);
+
+                    if ($converted && file_exists($converted)) {
+                        $temporaryFiles[] = $converted;
+                        $validSourcePdfPaths[] = $converted;
+                    }
+                    continue;
+                }
 
                 if (!in_array($extension, ['jpg', 'jpeg', 'png'], true)) {
                     continue;
@@ -10385,16 +10474,42 @@ class DocumentController extends Controller
             }
 
             // Build global page map
-            $pageMap = [];
+            // $pageMap = [];
 
+            // foreach ($validSourcePdfPaths as $sourcePdfPath) {
+            //     $probeFpdi = new \setasign\Fpdi\Fpdi();
+            //     $pageCount = $probeFpdi->setSourceFile($sourcePdfPath);
+
+            //     for ($localPage = 1; $localPage <= $pageCount; $localPage++) {
+            //         $pageMap[] = ['path' => $sourcePdfPath, 'page' => $localPage];
+            //     }
+            // }
+
+            $batchNo      = trim((string) ($viewData['attBatchNo'] ?? ''));
+            $stampBatchNo = $batchNo !== '' && !empty($sourceAttachmentPaths);
+
+            $pageMap = [];
             foreach ($validSourcePdfPaths as $sourcePdfPath) {
                 $probeFpdi = new \setasign\Fpdi\Fpdi();
                 $pageCount = $probeFpdi->setSourceFile($sourcePdfPath);
 
+                $batchPositions = $stampBatchNo ? $this->extractBatchNoPositions($sourcePdfPath) : [];
+
                 for ($localPage = 1; $localPage <= $pageCount; $localPage++) {
-                    $pageMap[] = ['path' => $sourcePdfPath, 'page' => $localPage];
+                    $pageMap[] = [
+                        'path' => $sourcePdfPath,
+                        'page' => $localPage,
+                        'bn'   => $batchPositions[$localPage] ?? [],
+                    ];
                 }
             }
+
+            \Log::info('BATCH DEBUG', [
+                'batchNo'          => $batchNo,
+                'stampBatchNo'     => $stampBatchNo,
+                'sources'          => $validSourcePdfPaths,
+                'pages_with_label' => collect($pageMap)->filter(fn ($p) => !empty($p['bn']))->pluck('page')->all(),
+            ]);
 
             $totalSourcePages = count($pageMap);
 
@@ -10461,6 +10576,9 @@ class DocumentController extends Controller
                     $finalPdf->AddPage($orientation, [$pageWidth, $pageHeight]);
                     $finalPdf->useTemplate($templateId, 0, 0, $pageWidth, $pageHeight);
 
+                    if ($stampBatchNo && !empty($pageEntry['bn'])) {
+                        $this->stampBatchNo($finalPdf, $pageEntry['bn'], $batchNo, $pageWidth, $pageHeight);
+                    }
                     /*
                     |--------------------------------------------------------------------------
                     | WATERMARK (Applies to ALL pages: Blade & Attachments)
@@ -10604,6 +10722,802 @@ class DocumentController extends Controller
             return redirect()->back();
         }
     }
+
+    private function convertWordToPdf(string $wordPath, string $tmpDir): ?string
+    {
+        $ext      = strtolower(pathinfo($wordPath, PATHINFO_EXTENSION));
+        $baseName = 'word-source-' . uniqid('', true);
+        $copy     = $tmpDir . DIRECTORY_SEPARATOR . $baseName . '.' . $ext;
+
+        if (!@copy($wordPath, $copy)) {
+            return null;
+        }
+
+        $binary = env('SOFFICE_PATH', 'soffice');
+
+        // LibreOffice ko writable HOME chahiye, warna web user pe fail hota hai
+        $cmd = 'HOME=' . escapeshellarg($tmpDir) . ' ' . escapeshellarg($binary)
+            . ' --headless --convert-to pdf --outdir ' . escapeshellarg($tmpDir)
+            . ' ' . escapeshellarg($copy) . ' 2>&1';
+
+        exec($cmd, $out, $code);
+        @unlink($copy);
+
+        $pdf = $tmpDir . DIRECTORY_SEPARATOR . $baseName . '.pdf';
+
+        if ($code !== 0 || !file_exists($pdf)) {
+            \Log::warning('Word to PDF conversion failed', ['file' => $wordPath, 'out' => $out]);
+            return null;
+        }
+
+        return $pdf;
+    }
+
+    private bool $batchToolFailed = false;
+
+    private array $batchOcrPageSizes = [];
+
+    private function extractBatchNoPositions(
+        string $pdfPath
+    ): array {
+
+        $key = 'batchpos:v7:' . md5_file($pdfPath);
+
+        $cached = Cache::get($key);
+
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        $this->batchToolFailed = false;
+        $this->batchOcrPageSizes = [];
+
+        $result = [];
+
+        $sourcePdf = new \setasign\Fpdi\Fpdi();
+
+        $pageCount = $sourcePdf->setSourceFile($pdfPath);
+
+        for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+
+            $words = $this->ocrPageWords(
+                $pdfPath,
+                $pageNo
+            );
+
+            if (
+                empty($words) ||
+                empty($this->batchOcrPageSizes[$pageNo])
+            ) {
+                continue;
+            }
+
+            $pageW = $this->batchOcrPageSizes[$pageNo]['w'];
+            $pageH = $this->batchOcrPageSizes[$pageNo]['h'];
+
+            $items = $this->findBatchLabels(
+                $words,
+                $pageW
+            );
+
+            /*
+            |--------------------------------------------------------------------------
+            | Avoid previous product Batch No. fields
+            |--------------------------------------------------------------------------
+            */
+
+            $items = array_values(array_filter(
+                $items,
+                function ($item) use ($pageNo, $pageH) {
+
+                    // First page par Batch No. body mein bhi ho sakta hai.
+                    if ($pageNo === 1) {
+                        return true;
+                    }
+
+                    // Remaining pages par header field ko priority.
+                    return $item['y1'] <= ($pageH * 0.22);
+                }
+            ));
+
+            \Log::info('BATCH POSITION DETECTION V5', [
+                'pdf' => basename($pdfPath),
+                'page' => $pageNo,
+                'ocr_width' => $pageW,
+                'ocr_height' => $pageH,
+                'word_count' => count($words),
+                'detected_positions' => $items,
+            ]);
+
+            if (!empty($items)) {
+
+                $result[$pageNo] = [
+                    'w' => $pageW,
+                    'h' => $pageH,
+                    'items' => $items,
+                ];
+
+            } else {
+
+                \Log::warning('Batch No label not detected', [
+                    'pdf' => basename($pdfPath),
+                    'page' => $pageNo,
+                ]);
+            }
+        }
+
+        if (!$this->batchToolFailed) {
+
+            Cache::put(
+                $key,
+                $result,
+                now()->addDays(30)
+            );
+        }
+
+        return $result;
+    }
+
+    private function extractPdfWords(string $pdfPath): array
+    {
+        $htmlPath = tempnam(sys_get_temp_dir(), 'bbox_') . '.html';
+
+        exec(
+            escapeshellarg(env('PDFTOTEXT_PATH', 'pdftotext')) . ' -bbox '
+            . escapeshellarg($pdfPath) . ' ' . escapeshellarg($htmlPath) . ' 2>&1',
+            $o,
+            $code
+        );
+
+        if ($code !== 0 || !file_exists($htmlPath)) {
+            $this->batchToolFailed = true;
+            \Log::warning('pdftotext failed', ['path' => $pdfPath, 'out' => $o]);
+            @unlink($htmlPath);
+            return [];
+        }
+
+        $html = file_get_contents($htmlPath);
+        @unlink($htmlPath);
+
+        preg_match_all('/<page width="([\d.]+)" height="([\d.]+)">(.*?)<\/page>/s', $html, $pages, PREG_SET_ORDER);
+
+        $out = [];
+
+        foreach ($pages as $idx => $p) {
+            $pageNo = $idx + 1;
+            $w = (float) $p[1];
+            $h = (float) $p[2];
+
+            preg_match_all(
+                '/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)<\/word>/s',
+                $p[3],
+                $m,
+                PREG_SET_ORDER
+            );
+
+            $words = array_map(fn ($x) => [
+                'x1' => (float) $x[1], 'y1' => (float) $x[2],
+                'x2' => (float) $x[3], 'y2' => (float) $x[4],
+                't'  => trim(html_entity_decode($x[5], ENT_QUOTES | ENT_HTML5, 'UTF-8')),
+            ], $m);
+
+            // Text layer nahi (ya bahut kam) => scanned page, OCR chalao
+            if (count($words) < 8) {
+                $words = $this->ocrPageWords($pdfPath, $pageNo);
+            }
+
+            $out[$pageNo] = ['w' => $w, 'h' => $h, 'words' => $words];
+        }
+
+        return $out;
+    }
+
+    private function ocrPageWords(
+        string $pdfPath,
+        int $pageNo,
+        int $dpi = 200
+    ): array {
+
+        $base = tempnam(sys_get_temp_dir(), 'ocr_');
+
+        @unlink($base);
+
+        $png = $base . '.png';
+
+        try {
+
+            exec(
+                escapeshellarg(env('PDFTOPPM_PATH', 'pdftoppm'))
+                . " -cropbox -r {$dpi}"
+                . " -f {$pageNo} -l {$pageNo}"
+                . " -png -singlefile "
+                . escapeshellarg($pdfPath)
+                . ' '
+                . escapeshellarg($base)
+                . ' 2>&1',
+                $o1,
+                $c1
+            );
+
+            if ($c1 !== 0 || !is_file($png)) {
+
+                $this->batchToolFailed = true;
+
+                \Log::warning('pdftoppm failed', [
+                    'page' => $pageNo,
+                    'output' => $o1,
+                ]);
+
+                return [];
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Actual rendered image dimensions
+            |--------------------------------------------------------------------------
+            */
+
+            $imageSize = getimagesize($png);
+
+            if (!$imageSize) {
+                $this->batchToolFailed = true;
+                return [];
+            }
+
+            $k = 72 / $dpi;
+
+            $this->batchOcrPageSizes[$pageNo] = [
+                'w' => $imageSize[0] * $k,
+                'h' => $imageSize[1] * $k,
+            ];
+
+            exec(
+                escapeshellarg(env('TESSERACT_PATH', 'tesseract'))
+                . ' '
+                . escapeshellarg($png)
+                . ' stdout -l eng --psm 11 tsv 2>&1',
+                $tsv,
+                $c2
+            );
+
+            if ($c2 !== 0) {
+
+                $this->batchToolFailed = true;
+
+                \Log::warning('tesseract failed', [
+                    'page' => $pageNo,
+                    'output' => $tsv,
+                ]);
+
+                return [];
+            }
+
+            $words = [];
+
+            foreach ($tsv as $i => $line) {
+
+                $c = explode("\t", $line);
+
+                if (
+                    count($c) < 12 ||
+                    (int) $c[0] !== 5
+                ) {
+                    continue;
+                }
+
+                $text = trim($c[11]);
+
+                if ($text === '' || (float) $c[10] < 0) {
+                    continue;
+                }
+
+                $words[] = [
+                    'x1' => (float) $c[6] * $k,
+                    'y1' => (float) $c[7] * $k,
+                    'x2' => ((float) $c[6] + (float) $c[8]) * $k,
+                    'y2' => ((float) $c[7] + (float) $c[9]) * $k,
+                    't'  => $text,
+                ];
+            }
+
+            return $words;
+
+        } finally {
+
+            if (is_file($png)) {
+                @unlink($png);
+            }
+        }
+    }
+
+    private function findBatchLabels(array $words, float $pageW): array
+    {
+        if (empty($words)) {
+            return [];
+        }
+
+        // Reading order ko stable banao.
+        usort($words, function ($a, $b) {
+            $diff = $a['y1'] - $b['y1'];
+
+            if (abs($diff) > 5) {
+                return $diff <=> 0;
+            }
+
+            return $a['x1'] <=> $b['x1'];
+        });
+
+        // Words ko same horizontal line mein group karo.
+        $rows = [];
+
+        foreach ($words as $word) {
+            $cy = ($word['y1'] + $word['y2']) / 2;
+            $found = false;
+
+            foreach ($rows as &$row) {
+                if (abs($row['cy'] - $cy) <= 6) {
+                    $row['words'][] = $word;
+                    $row['cy'] = (
+                        $row['cy'] * (count($row['words']) - 1) + $cy
+                    ) / count($row['words']);
+
+                    $found = true;
+                    break;
+                }
+            }
+            unset($row);
+
+            if (!$found) {
+                $rows[] = [
+                    'cy' => $cy,
+                    'words' => [$word],
+                ];
+            }
+        }
+
+        $items = [];
+
+        foreach ($rows as $row) {
+            $line = $row['words'];
+
+            usort($line, fn ($a, $b) => $a['x1'] <=> $b['x1']);
+
+            $count = count($line);
+
+            for ($i = 0; $i < $count; $i++) {
+
+                $first = preg_replace('/[^a-z]/i', '', $line[$i]['t']);
+                $first = strtolower($first);
+
+                // Batch / BatchNo / BatchNumber
+                if (!in_array($first, ['batch', 'batchno', 'batchnumber'], true)) {
+                    continue;
+                }
+
+                $labelEndX = $line[$i]['x2'];
+                $labelStartY = $line[$i]['y1'];
+                $labelEndY = $line[$i]['y2'];
+
+                // Agar BatchNo ek hi OCR word mein mila.
+                if ($first === 'batch') {
+                    if (!isset($line[$i + 1])) {
+                        continue;
+                    }
+
+                    $second = preg_replace('/[^a-z]/i', '', $line[$i + 1]['t']);
+                    $second = strtolower($second);
+
+                    if (!in_array($second, ['no', 'number'], true)) {
+                        continue;
+                    }
+
+                    // Dono words same label ke paas hone chahiye.
+                    if (abs($line[$i + 1]['x1'] - $line[$i]['x2']) > 35) {
+                        continue;
+                    }
+
+                    $labelEndX = $line[$i + 1]['x2'];
+                    $labelEndY = max($labelEndY, $line[$i + 1]['y2']);
+                    $nextIndex = $i + 2;
+                } else {
+                    $nextIndex = $i + 1;
+                }
+
+                // Label ke right side ki blank space detect karo.
+                $startX = $labelEndX + 4;
+                $limitX = $pageW - 12;
+                $whiteout = null;
+
+                for ($j = $nextIndex; $j < $count; $j++) {
+                    $next = $line[$j];
+
+                    if ($next['x1'] <= $labelEndX) {
+                        continue;
+                    }
+
+                    $gap = $next['x1'] - $labelEndX;
+
+                    if ($gap > 12) {
+                        // Agle text se pehle tak ki jagah.
+                        $limitX = $next['x1'] - 2;
+                    } else {
+                        // Label ke baad koi text bahut paas hai.
+                        // Us text ke upar Batch No nahi likhenge.
+                        $limitX = $next['x1'] - 2;
+                    }
+
+                    // Dotted / underscore leader line ko whiteout karo.
+                    if (!preg_match('/[\p{L}\p{N}]/u', $next['t'])) {
+                        $whiteout = [$next['x1'], $next['x2']];
+                        $limitX = $next['x2'];
+                    }
+
+                    break;
+                }
+
+                /*
+                |--------------------------------------------------------------------------
+                | Dynamic Batch No alignment
+                |--------------------------------------------------------------------------
+                */
+
+                $labelStartX = $line[$i]['x1'];
+
+                $alignedX = $this->detectBatchValueAlignment($words, $labelStartX, $labelEndX, $labelStartY, $limitX, $pageW, $whiteout);
+
+                $startX = $alignedX;
+
+                // Minimum available space validation.
+                if (($limitX - $startX) < 15) {
+                    continue;
+                }
+
+                $items[] = [
+                    'x'        => $startX,
+                    'x_limit'  => $limitX,
+                    'y1'       => $labelStartY,
+                    'y2'       => $labelEndY,
+                    'whiteout' => $whiteout,
+                ];
+            }
+        }
+
+        return $items;
+    }
+
+    private function detectBatchValueAlignment(
+        array $words,
+        float $labelStartX,
+        float $labelEndX,
+        float $labelY,
+        float $limitX,
+        float $pageW,
+        ?array $whiteout = null
+    ): float {
+
+        $defaultX = $labelEndX + 7;
+
+        /*
+        |--------------------------------------------------------------------------
+        | CASE 1: Right side header Batch No.
+        |--------------------------------------------------------------------------
+        | Example: Aciclovir 50 Kg - Page 2 onwards
+        */
+
+        if ($labelStartX > ($pageW * 0.60)) {
+
+            if (
+                !empty($whiteout) &&
+                $whiteout[0] >= $labelEndX &&
+                $whiteout[0] <= ($labelEndX + 20)
+            ) {
+                return $whiteout[0] + 2;
+            }
+
+            return $defaultX;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CASE 2: Left side table / section Batch No.
+        |--------------------------------------------------------------------------
+        | Match nearby values:
+        | Aciclovir Cream BP
+        | RUSSIA
+        | 240 kg
+        | 50 kg
+        | PD-163
+        */
+
+        $candidates = [];
+
+        foreach ($words as $word) {
+
+            $text = trim($word['t'] ?? '');
+
+            if ($text === '') {
+                continue;
+            }
+
+            $wordX = (float) $word['x1'];
+            $wordY = (float) $word['y1'];
+
+            // Prefer nearby rows above Batch No.
+            $distanceY = $labelY - $wordY;
+
+            if ($distanceY < 5 || $distanceY > 65) {
+                continue;
+            }
+
+            // Ignore words belonging to the label column.
+            if ($wordX <= ($labelEndX + 4)) {
+                continue;
+            }
+
+            // Ignore distant or unrelated columns.
+            if ($wordX > ($labelEndX + 130)) {
+                continue;
+            }
+
+            // Ensure value fits before next column.
+            if ($wordX >= ($limitX - 15)) {
+                continue;
+            }
+
+            // Ignore punctuation and dotted lines.
+            if (!preg_match('/[a-z0-9]/i', $text)) {
+                continue;
+            }
+
+            $normalized = strtolower(
+                preg_replace('/[^a-z0-9]/i', '', $text)
+            );
+
+            // Ignore common unrelated labels.
+            if (in_array($normalized, [
+                'batch',
+                'no',
+                'number',
+                'size',
+                'market',
+                'generic',
+                'name',
+                'std',
+                'mfg',
+                'lic',
+                'date',
+                'bmr',
+                'supersedes',
+                'effective',
+                'page',
+                'kg',
+                'bp',
+            ], true)) {
+                continue;
+            }
+
+            $candidates[] = [
+                'x' => $wordX,
+                'y' => $wordY,
+                'distance' => $distanceY,
+                'text' => $text,
+            ];
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Group candidates by common X alignment
+        |--------------------------------------------------------------------------
+        */
+
+        $groups = [];
+
+        foreach ($candidates as $candidate) {
+
+            $matched = false;
+
+            foreach ($groups as &$group) {
+
+                if (abs($group['x'] - $candidate['x']) <= 5) {
+
+                    $group['items'][] = $candidate;
+
+                    $group['x'] = array_sum(
+                        array_column($group['items'], 'x')
+                    ) / count($group['items']);
+
+                    $matched = true;
+
+                    break;
+                }
+            }
+
+            unset($group);
+
+            if (!$matched) {
+
+                $groups[] = [
+                    'x' => $candidate['x'],
+                    'items' => [$candidate],
+                ];
+            }
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Select the most consistent nearby value column
+        |--------------------------------------------------------------------------
+        */
+
+        foreach ($groups as &$group) {
+
+            $group['count'] = count($group['items']);
+
+            $group['distance'] = min(
+                array_column($group['items'], 'distance')
+            );
+        }
+
+        unset($group);
+
+        usort($groups, function ($a, $b) {
+
+            if ($a['count'] !== $b['count']) {
+                return $b['count'] <=> $a['count'];
+            }
+
+            if ($a['distance'] !== $b['distance']) {
+                return $a['distance'] <=> $b['distance'];
+            }
+
+            return $a['x'] <=> $b['x'];
+        });
+
+        if (!empty($groups)) {
+
+            $selectedX = $groups[0]['x'];
+
+            \Log::info('BATCH VALUE COLUMN DETECTED', [
+                'label_x' => $labelStartX,
+                'label_end_x' => $labelEndX,
+                'selected_x' => $selectedX,
+                'matched_values' => $groups[0]['items'],
+            ]);
+
+            return $selectedX;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CASE 3: Underline / dotted line
+        |--------------------------------------------------------------------------
+        */
+
+        if (
+            !empty($whiteout) &&
+            $whiteout[0] >= $labelEndX &&
+            $whiteout[0] < ($limitX - 15)
+        ) {
+            return $whiteout[0] + 2;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Fallback
+        |--------------------------------------------------------------------------
+        */
+
+        return $defaultX;
+    }
+
+    private function stampBatchNo(
+        $pdf,
+        array $pageInfo,
+        string $batchNo,
+        float $pageW,
+        float $pageH
+    ): void {
+
+        if (
+            empty($pageInfo['items']) ||
+            empty($pageInfo['w']) ||
+            empty($pageInfo['h'])
+        ) {
+            return;
+        }
+
+        $sx = $pageW / $pageInfo['w'];
+        $sy = $pageH / $pageInfo['h'];
+
+        $text = $this->sanitizePdfText($batchNo);
+
+        $pdf->SetTextColor(0, 0, 0);
+
+        foreach ($pageInfo['items'] as $it) {
+
+            $x = $it['x'] * $sx;
+
+            $labelHeight = $it['y2'] - $it['y1'];
+
+            $y = (
+                $it['y1'] + ($labelHeight * 0.95)
+            ) * $sy;
+
+            $availableWidth = (
+                $it['x_limit'] - $it['x']
+            ) * $sx;
+
+            $availableWidth = min(
+                $availableWidth,
+                $pageW - $x - 2
+            );
+
+            if (
+                $availableWidth <= 0 ||
+                $x < 0 ||
+                $y < 0 ||
+                $x >= $pageW ||
+                $y >= $pageH
+            ) {
+                continue;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Match existing document font size
+            |--------------------------------------------------------------------------
+            */
+
+            $fontSize = max(
+                8,
+                min(11, $labelHeight * 1.15)
+            );
+
+            $pdf->SetFont('Arial', '', $fontSize);
+
+            while (
+                $fontSize > 7 &&
+                $pdf->GetStringWidth($text) > $availableWidth
+            ) {
+
+                $fontSize -= 0.5;
+
+                $pdf->SetFont(
+                    'Arial',
+                    '',
+                    $fontSize
+                );
+            }
+
+            if ($pdf->GetStringWidth($text) > $availableWidth) {
+
+                \Log::warning('BATCH NO SPACE INSUFFICIENT', [
+                    'page' => $pdf->PageNo(),
+                    'available_width' => $availableWidth,
+                ]);
+
+                continue;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Print Batch No without modifying original PDF content
+            |--------------------------------------------------------------------------
+            */
+
+            $pdf->Text($x, $y, $text);
+
+            \Log::info('BATCH NO ALIGNED', [
+                'page' => $pdf->PageNo(),
+                'batch_no' => $batchNo,
+                'x' => $x,
+                'y' => $y,
+                'font_size' => $fontSize,
+                'available_width' => $availableWidth,
+            ]);
+        }
+    }
+
 
     private function extractBaseDocumentNumber($documentNumber)
     {
@@ -11052,12 +11966,7 @@ class DocumentController extends Controller
             storage_path('app/public/' . $baseName),
         ];
 
-        $allowedExtensions = [
-            'pdf',
-            'jpg',
-            'jpeg',
-            'png',
-        ];
+        $allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx'];
 
         foreach ($possiblePaths as $possiblePath) {
 
@@ -12268,6 +13177,252 @@ class DocumentController extends Controller
             ]);
         }
         return response()->json(['error' => 'No file uploaded'], 400);
+    }
+
+    public function previewAttachment(Request $request, $id)
+    {
+        set_time_limit(300);
+        ini_set('memory_limit', '1024M');
+
+        $document = Document::findOrFail($id);
+
+        $documentContent = DocumentContent::where(
+            'document_id',
+            $id
+        )->first();
+
+        // Original attachment ka path request se lo
+        $requestedFile = $request->query('file');
+
+        if (empty($requestedFile)) {
+            abort(404, 'Attachment not found.');
+        }
+
+        // Path ko resolve karo
+        $sourcePath = $this->resolveUploadedAttachmentPath($requestedFile);
+
+        if (!$sourcePath || !file_exists($sourcePath)) {
+            abort(404, 'Attachment file not found.');
+        }
+
+        // Security: sirf isi document ke registered attachments allow honge
+        $allowedPaths = [];
+
+        foreach ([$document, $documentContent] as $attachmentModel) {
+
+            if (!$attachmentModel) {
+                continue;
+            }
+
+            foreach ($attachmentModel->getAttributes() as $value) {
+
+                $files = $this->decodeDocumentAttachmentValue($value);
+
+                foreach ($files as $file) {
+
+                    $resolvedPath = $this->resolveUploadedAttachmentPath($file);
+
+                    if ($resolvedPath) {
+                        $allowedPaths[] = $resolvedPath;
+                    }
+                }
+            }
+        }
+
+        $allowedPaths = array_unique($allowedPaths);
+
+        if (!in_array($sourcePath, $allowedPaths, true)) {
+            abort(403, 'This file is not attached to the selected document.');
+        }
+
+        $batchNo = trim((string) ($document->attBatchNo ?? ''));
+
+        $extension = strtolower(pathinfo($sourcePath, PATHINFO_EXTENSION));
+
+        $allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
+
+        if (!in_array($extension, $allowedExtensions, true)) {
+            abort(415, 'Unsupported attachment format.');
+        }
+
+        // Batch No. empty hai to original attachment dikhao
+        if ($batchNo === '') {
+            return response()->file($sourcePath, [
+                'Content-Disposition' => 'inline',
+            ]);
+        }
+
+        // FPDF load
+        if (!class_exists('FPDF')) {
+            $fpdfPath = base_path('vendor/setasign/fpdf/fpdf.php');
+
+            if (!file_exists($fpdfPath)) {
+                throw new \RuntimeException('FPDF library not found.');
+            }
+
+            require_once $fpdfPath;
+        }
+
+        if (!class_exists(\setasign\Fpdi\Fpdi::class)) {
+            throw new \RuntimeException('FPDI library not found.');
+        }
+
+        $temporaryDirectory = storage_path('app/attachment-preview');
+
+        if (!is_dir($temporaryDirectory)) {
+            mkdir($temporaryDirectory, 0775, true);
+        }
+
+        $temporaryPdfPath = null;
+
+        try {
+
+            $pdfSourcePath = $sourcePath;
+
+            /*
+            |--------------------------------------------------------------------------
+            | Convert image to temporary PDF
+            |--------------------------------------------------------------------------
+            */
+
+            if (in_array($extension, ['jpg', 'jpeg', 'png'], true)) {
+
+                $imageSize = getimagesize($sourcePath);
+
+                if (!$imageSize) {
+                    throw new \RuntimeException('Invalid image attachment.');
+                }
+
+                [$imageWidth, $imageHeight] = $imageSize;
+
+                $orientation = $imageWidth > $imageHeight ? 'L' : 'P';
+
+                $pageWidth = $orientation === 'L' ? 297 : 210;
+                $pageHeight = $orientation === 'L' ? 210 : 297;
+
+                $margin = 10;
+
+                $availableWidth = $pageWidth - ($margin * 2);
+                $availableHeight = $pageHeight - ($margin * 2);
+
+                $imageRatio = $imageWidth / $imageHeight;
+                $availableRatio = $availableWidth / $availableHeight;
+
+                if ($imageRatio > $availableRatio) {
+                    $renderWidth = $availableWidth;
+                    $renderHeight = $renderWidth / $imageRatio;
+                } else {
+                    $renderHeight = $availableHeight;
+                    $renderWidth = $renderHeight * $imageRatio;
+                }
+
+                $imageX = ($pageWidth - $renderWidth) / 2;
+                $imageY = ($pageHeight - $renderHeight) / 2;
+
+                $temporaryPdfPath = $temporaryDirectory
+                    . DIRECTORY_SEPARATOR
+                    . 'preview-image-' . uniqid() . '.pdf';
+
+                $imagePdf = new \setasign\Fpdi\Fpdi();
+
+                $imagePdf->AddPage(
+                    $orientation,
+                    [$pageWidth, $pageHeight]
+                );
+
+                $imagePdf->Image(
+                    $sourcePath,
+                    $imageX,
+                    $imageY,
+                    $renderWidth,
+                    $renderHeight
+                );
+
+                $imagePdf->Output('F', $temporaryPdfPath);
+
+                $pdfSourcePath = $temporaryPdfPath;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Detect Batch No. positions using existing OCR helper
+            |--------------------------------------------------------------------------
+            */
+
+            $batchPositions = $this->extractBatchNoPositions(
+                $pdfSourcePath
+            );
+
+            /*
+            |--------------------------------------------------------------------------
+            | Create preview PDF without modifying original attachment
+            |--------------------------------------------------------------------------
+            */
+
+            $finalPdf = new \setasign\Fpdi\Fpdi();
+
+            $finalPdf->SetAutoPageBreak(false);
+
+            $totalPages = $finalPdf->setSourceFile($pdfSourcePath);
+
+            for ($pageNo = 1; $pageNo <= $totalPages; $pageNo++) {
+
+                $templateId = $finalPdf->importPage($pageNo);
+
+                $pageSize = $finalPdf->getTemplateSize($templateId);
+
+                $pageWidth = $pageSize['width'];
+                $pageHeight = $pageSize['height'];
+
+                $orientation = $pageWidth > $pageHeight ? 'L' : 'P';
+
+                $finalPdf->AddPage(
+                    $orientation,
+                    [$pageWidth, $pageHeight]
+                );
+
+                $finalPdf->useTemplate(
+                    $templateId,
+                    0,
+                    0,
+                    $pageWidth,
+                    $pageHeight
+                );
+
+                // Sirf us page par stamp hoga jahan Batch No. mila
+                if (!empty($batchPositions[$pageNo])) {
+
+                    $this->stampBatchNo(
+                        $finalPdf,
+                        $batchPositions[$pageNo],
+                        $batchNo,
+                        $pageWidth,
+                        $pageHeight
+                    );
+                }
+            }
+
+            $output = $finalPdf->Output('S');
+
+            if (empty($output)) {
+                throw new \RuntimeException(
+                    'Unable to generate attachment preview.'
+                );
+            }
+
+            return response($output, 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="attachment-preview.pdf"',
+                'Cache-Control' => 'private, no-store, no-cache, must-revalidate',
+            ]);
+
+        } finally {
+
+            // Temporary image PDF hi delete hoga; original attachment nahi
+            if ($temporaryPdfPath && file_exists($temporaryPdfPath)) {
+                @unlink($temporaryPdfPath);
+            }
+        }
     }
 
 }

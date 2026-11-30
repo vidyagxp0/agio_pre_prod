@@ -124,6 +124,8 @@ Route::middleware(['auth', 'prevent-back-history', 'user-activity'])->group(func
     Route::post('dcrDivision', [DocumentController::class, 'dcrDivision'])->name('dcrDivision_submit');
     Route::get('documents/generatePdf/{id}', [DocumentController::class, 'createPDF']);
 
+    Route::get('/documents/{id}/attachment-preview', [DocumentController::class, 'previewAttachmentWithBatchNo'])->name('documents.attachment.preview');
+
     Route::get('documents/reviseCreate/{id}', [DocumentController::class, 'revise_create']);
     Route::get('documents/printPDFAnx/{id}', [DocumentController::class, 'printPDFAnx'])->name('document.Anprint.pdf');
     Route::get('documents/printAnnexure/{document}/{annexure}', [DocumentController::class, 'printAnnexure'])->name('document.print.annexure');
@@ -776,6 +778,21 @@ Route::post('cpjreject/{id}', [ChangeProposalJustController::class, 'cpjrejectSt
 
 
 
+Route::get('/tool-check', function () {
+    $r = [];
+    foreach ([
+        'PDFTOTEXT_PATH' => 'pdftotext',
+        'PDFTOPPM_PATH'  => 'pdftoppm',
+        'TESSERACT_PATH' => 'tesseract',
+        'SOFFICE_PATH'   => 'soffice',
+    ] as $key => $default) {
+        $bin = env($key, $default);
+        $o = [];
+        exec(escapeshellarg($bin) . ' --version 2>&1', $o, $code);
+        $r[$key] = ['bin' => $bin, 'exit_code' => $code, 'out' => array_slice($o, 0, 2)];
+    }
+    return response()->json($r);
+});
 
 
 
