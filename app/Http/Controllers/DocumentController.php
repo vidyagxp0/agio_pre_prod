@@ -869,44 +869,42 @@ class DocumentController extends Controller
             $document->reference = $request->reference;
             $document->sampling_instructions = $request->sampling_instructions;
             $document->select_specification = $request->select_specification;
-           //Cleaning Validation Specification
-           $document->product_name_cvs = $request->product_name_cvs;
-           $document->generic_name_cvs = $request->generic_name_cvs;
-           $document->brand_name_cvs = $request->brand_name_cvs;
-           $document->label_claim_cvs = $request->label_claim_cvs;
-           $document->product_code_cvs = $request->product_code_cvs;
-           $document->storage_condition_cvs = $request->storage_condition_cvs;
-           $document->sample_quantity_cvs = $request->sample_quantity_cvs;
-           $document->reserve_sample_cvs = $request->reserve_sample_cvs;
-           $document->custom_sample_cvs = $request->custom_sample_cvs;
-           $document->reference_cvs = $request->reference_cvs;
-           $document->sampling_instructions_cvs = $request->sampling_instructions_cvs;
+           
+            //Cleaning Validation Specification
+            $document->product_name_cvs = $request->product_name_cvs;
+            $document->generic_name_cvs = $request->generic_name_cvs;
+            $document->brand_name_cvs = $request->brand_name_cvs;
+            $document->label_claim_cvs = $request->label_claim_cvs;
+            $document->product_code_cvs = $request->product_code_cvs;
+            $document->storage_condition_cvs = $request->storage_condition_cvs;
+            $document->sample_quantity_cvs = $request->sample_quantity_cvs;
+            $document->reserve_sample_cvs = $request->reserve_sample_cvs;
+            $document->custom_sample_cvs = $request->custom_sample_cvs;
+            $document->reference_cvs = $request->reference_cvs;
+            $document->sampling_instructions_cvs = $request->sampling_instructions_cvs;
 
-           $document->record_spec = $request->record_spec;
-           $document->record_spec_gtp = $request->record_spec_gtp;
-           $document->record_spec1 = $request->record_spec1;
-           $document->record_spec2 = $request->record_spec2;
-           $document->record_spec3 = $request->record_spec3;
+            $document->record_spec = $request->record_spec;
+            $document->record_spec_gtp = $request->record_spec_gtp;
+            $document->record_spec1 = $request->record_spec1;
+            $document->record_spec2 = $request->record_spec2;
+            $document->record_spec3 = $request->record_spec3;
 
+            //Inprocess Validation specification
+            $document->product_name_inps = $request->product_name_inps;
+            $document->generic_name_inps = $request->generic_name_inps;
+            $document->brand_name_inps = $request->brand_name_inps;
+            $document->label_claim_inps = $request->label_claim_inps;
+            $document->product_code_inps = $request->product_code_inps;
+            $document->storage_condition_inps = $request->storage_condition_inps;
+            $document->sample_quantity_inps = $request->sample_quantity_inps;
+            $document->reserve_sample_inps = $request->reserve_sample_inps;
+            $document->custom_sample_inps = $request->custom_sample_inps;
+            $document->reference_inps = $request->reference_inps;
+            $document->sampling_instructions_inps = $request->sampling_instructions_inps;
 
-           //Inprocess Validation specification
-           $document->product_name_inps = $request->product_name_inps;
-           $document->generic_name_inps = $request->generic_name_inps;
-           $document->brand_name_inps = $request->brand_name_inps;
-           $document->label_claim_inps = $request->label_claim_inps;
-           $document->product_code_inps = $request->product_code_inps;
-           $document->storage_condition_inps = $request->storage_condition_inps;
-           $document->sample_quantity_inps = $request->sample_quantity_inps;
-           $document->reserve_sample_inps = $request->reserve_sample_inps;
-           $document->custom_sample_inps = $request->custom_sample_inps;
-           $document->reference_inps = $request->reference_inps;
-           $document->sampling_instructions_inps = $request->sampling_instructions_inps;
-
-           //PIAS store
-
-           $document->pia_name = $request->pia_name;
-           $document->pia_name_code = $request->pia_name_code;
-
+            //PIAS store
+            $document->pia_name = $request->pia_name;
+            $document->pia_name_code = $request->pia_name_code;
 
             // raw  material store
             $document->material_name = $request->material_name;
@@ -944,8 +942,6 @@ class DocumentController extends Controller
 
             $document->stp_no = $request->stp_no;
 
-
-
             if ($request->has('attBatchNo')) {
                 $document->attBatchNo = trim((string) $request->attBatchNo);
             }
@@ -955,22 +951,16 @@ class DocumentController extends Controller
                 $document->keywords = implode(',', $request->keywords);
             }
 
-            // if ($request->notify_to) {
-            //     $document->notify_to = implode(',', $request->notify_to);
-            // }
             if ($request->reference_record) {
                 $document->reference_record = implode(',', $request->reference_record);
             }
 
-
-             // format air and nitrogen protocal attachment
-
-             if (!empty($request->ForComANiGasProtocolfile_attach)) {
+            // format air and nitrogen protocal attachment
+            if (!empty($request->ForComANiGasProtocolfile_attach)) {
                 $files = [];
                 if ($request->hasfile('ForComANiGasProtocolfile_attach')) {
                     foreach ($request->file('ForComANiGasProtocolfile_attach') as $file) {
 
-                        // $name = $request->name . 'ForComANiGasProtocolfile_attach' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'ForComANiGasProtocolfile_attach' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -981,14 +971,11 @@ class DocumentController extends Controller
                 
             }
 
-           ///////////////////////////////////////////// New changes /////////////////////////////////////////////////
-
-           if (!empty($request->QualificationProtocol_data_filed)) {
+            if (!empty($request->QualificationProtocol_data_filed)) {
                 $files = [];
                 if ($request->hasfile('QualificationProtocol_data_filed')) {
                     foreach ($request->file('QualificationProtocol_data_filed') as $file) {
 
-                        // $name = $request->name . 'QualificationProtocol_data_filed' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'QualificationProtocol_data_filed' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -998,14 +985,11 @@ class DocumentController extends Controller
                 }
             }
 
-
-
-              if (!empty($request->QualificationReport_data_filed)) {
+            if (!empty($request->QualificationReport_data_filed)) {
                 $files = [];
                 if ($request->hasfile('QualificationReport_data_filed')) {
                     foreach ($request->file('QualificationReport_data_filed') as $file) {
 
-                        // $name = $request->name . 'QualificationReport_data_filed' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'QualificationReport_data_filed' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1015,13 +999,11 @@ class DocumentController extends Controller
                 }
             }
 
-
-              if (!empty($request->Otherdata_data_filed)) {
+            if (!empty($request->Otherdata_data_filed)) {
                 $files = [];
                 if ($request->hasfile('Otherdata_data_filed')) {
                     foreach ($request->file('Otherdata_data_filed') as $file) {
 
-                        // $name = $request->name . 'Otherdata_data_filed' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'Otherdata_data_filed' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1031,14 +1013,11 @@ class DocumentController extends Controller
                 }
             }
 
-
-
-             if (!empty($request->compressed_air_sys_protocol)) {
+            if (!empty($request->compressed_air_sys_protocol)) {
                 $files = [];
                 if ($request->hasfile('compressed_air_sys_protocol')) {
                     foreach ($request->file('compressed_air_sys_protocol') as $file) {
 
-                        // $name = $request->name . 'compressed_air_sys_protocol' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'compressed_air_sys_protocol' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1048,13 +1027,11 @@ class DocumentController extends Controller
                 }
             }
 
-
-             if (!empty($request->compressed_air_sys_report)) {
+            if (!empty($request->compressed_air_sys_report)) {
                 $files = [];
                 if ($request->hasfile('compressed_air_sys_report')) {
                     foreach ($request->file('compressed_air_sys_report') as $file) {
 
-                        // $name = $request->name . 'compressed_air_sys_report' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'compressed_air_sys_report' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1065,22 +1042,13 @@ class DocumentController extends Controller
             }
 
 
-
-
-
-
-           //////////////////////////////////////////new changes////////////////////////////////////////////
-
-
-
-                       // packing validation report attachnemnt
+            // packing validation report attachnemnt
 
             if (!empty($request->PacValRepfile_attach)) {
                 $files = [];
                 if ($request->hasfile('PacValRepfile_attach')) {
                     foreach ($request->file('PacValRepfile_attach') as $file) {
 
-                        // $name = $request->name . 'PacValRepfile_attach' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'PacValRepfile_attach' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1092,12 +1060,11 @@ class DocumentController extends Controller
 
               // Hold Time Study  report attachnemnt
 
-              if (!empty($request->HolTimSutRepfile_attach)) {
+            if (!empty($request->HolTimSutRepfile_attach)) {
                 $files = [];
                 if ($request->hasfile('HolTimSutRepfile_attach')) {
                     foreach ($request->file('HolTimSutRepfile_attach') as $file) {
 
-                        // $name = $request->name . 'HolTimSutRepfile_attach' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'HolTimSutRepfile_attach' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1109,12 +1076,11 @@ class DocumentController extends Controller
 
              // Tmperature Mapping protocal cum report attachnemnt
 
-             if (!empty($request->TemMapProCumRepfile_attach)) {
+            if (!empty($request->TemMapProCumRepfile_attach)) {
                 $files = [];
                 if ($request->hasfile('TemMapProCumRepfile_attach')) {
                     foreach ($request->file('TemMapProCumRepfile_attach') as $file) {
 
-                        // $name = $request->name . 'TemMapProCumRepfile_attach' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'TemMapProCumRepfile_attach' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1130,7 +1096,6 @@ class DocumentController extends Controller
                 if ($request->hasfile('billMatrial')) {
                     foreach ($request->file('billMatrial') as $file) {
 
-                        // $name = $request->name . 'billMatrial' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'billMatrial' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1141,12 +1106,11 @@ class DocumentController extends Controller
             }
 
              // batch of matrial bmr tabs  of matrial tabs
-             if (!empty($request->batchManufacturingBmr)) {
+            if (!empty($request->batchManufacturingBmr)) {
                 $files = [];
                 if ($request->hasfile('batchManufacturingBmr')) {
                     foreach ($request->file('batchManufacturingBmr') as $file) {
 
-                        // $name = $request->name . 'batchManufacturingBmr' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'batchManufacturingBmr' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1158,12 +1122,11 @@ class DocumentController extends Controller
 
             ///// Batch Packing Record
 
-              if (!empty($request->batchPackingRecordBpr)) {
+            if (!empty($request->batchPackingRecordBpr)) {
                 $files = [];
                 if ($request->hasfile('batchPackingRecordBpr')) {
                     foreach ($request->file('batchPackingRecordBpr') as $file) {
 
-                        // $name = $request->name . 'batchPackingRecordBpr' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'batchPackingRecordBpr' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1179,7 +1142,6 @@ class DocumentController extends Controller
                 if ($request->hasfile('MasterFormulaRecordBMR')) {
                     foreach ($request->file('MasterFormulaRecordBMR') as $file) {
 
-                        // $name = $request->name . 'MasterFormulaRecordBMR' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'MasterFormulaRecordBMR' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1195,7 +1157,6 @@ class DocumentController extends Controller
                 if ($request->hasfile('MasterPackingRecord')) {
                     foreach ($request->file('MasterPackingRecord') as $file) {
 
-                        // $name = $request->name . 'MasterPackingRecord' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'MasterPackingRecord' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1205,13 +1166,12 @@ class DocumentController extends Controller
                 }
             }
 
-              // Site Master Fileatt  tabs  of matrial tabs
-              if (!empty($request->SiteMasterFileatt)) {
+            // Site Master Fileatt  tabs  of matrial tabs
+            if (!empty($request->SiteMasterFileatt)) {
                 $files = [];
                 if ($request->hasfile('SiteMasterFileatt')) {
                     foreach ($request->file('SiteMasterFileatt') as $file) {
 
-                        // $name = $request->name . 'SiteMasterFileatt' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'SiteMasterFileatt' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1222,12 +1182,11 @@ class DocumentController extends Controller
             }
 
              // Process validation Protocol tabs of matrial tabs
-             if (!empty($request->ProValProtocol)) {
+            if (!empty($request->ProValProtocol)) {
                 $files = [];
                 if ($request->hasfile('ProValProtocol')) {
                     foreach ($request->file('ProValProtocol') as $file) {
 
-                        // $name = $request->name . 'ProValProtocol' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'ProValProtocol' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1431,7 +1390,7 @@ class DocumentController extends Controller
                 $files = [];
 
                 foreach ($request->file('hod_attachments') as $file) {
-                    // $name = $request->name . '-hod_attachments' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
+
                     $name = $request->name . 'hod_attachments' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -1463,7 +1422,6 @@ class DocumentController extends Controller
                 $files = [];
                 if ($request->hasfile('pvir_attachment')) {
                     foreach ($request->file('pvir_attachment') as $file) {
-                        // $name = $request->name . 'pvir_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'pvir_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1955,7 +1913,7 @@ class DocumentController extends Controller
                 $files = [];
                 if ($request->hasfile('annex_I_gxp_attachment')) {
                     foreach ($request->file('annex_I_gxp_attachment') as $file) {
-                        // $name = $request->name . 'annex_I_gxp_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
+                        
                         $name = $request->name . 'annex_I_gxp_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -1972,7 +1930,7 @@ class DocumentController extends Controller
             $files = [];
             if ($request->hasfile('annex_II_risk_attachment')) {
                 foreach ($request->file('annex_II_risk_attachment') as $file) {
-                    // $name = $request->name . 'annex_II_risk_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
+
                     $name = $request->name . 'annex_II_risk_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -1989,7 +1947,6 @@ class DocumentController extends Controller
         $files = [];
         if ($request->hasfile('annex_III_eres_attachment')) {
             foreach ($request->file('annex_III_eres_attachment') as $file) {
-                // $name = $request->name . 'annex_III_eres_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                 $name = $request->name . 'annex_III_eres_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $file->move('upload/', $name);
                 $files[] = $name;
@@ -2006,7 +1963,6 @@ class DocumentController extends Controller
                 $files = [];
                 if ($request->hasfile('annex_IV_plan_attachment')) {
                     foreach ($request->file('annex_IV_plan_attachment') as $file) {
-                        // $name = $request->name . 'annex_IV_plan_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'annex_IV_plan_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -2023,7 +1979,6 @@ class DocumentController extends Controller
                 $files = [];
                 if ($request->hasfile('annex_V_user_attachment')) {
                     foreach ($request->file('annex_V_user_attachment') as $file) {
-                        // $name = $request->name . 'annex_V_user_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'annex_V_user_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -2059,7 +2014,6 @@ class DocumentController extends Controller
                     $files = [];
                     if ($request->hasfile('annex_VII_fun_attachment')) {
                         foreach ($request->file('annex_VII_fun_attachment') as $file) {
-                            // $name = $request->name . 'annex_VII_fun_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                             $name = $request->name . 'annex_VII_fun_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                             $file->move('upload/', $name);
                             $files[] = $name;
@@ -2076,7 +2030,6 @@ class DocumentController extends Controller
                 $files = [];
                 if ($request->hasfile('annex_VIII_tech_attachment')) {
                     foreach ($request->file('annex_VIII_tech_attachment') as $file) {
-                        // $name = $request->name . 'annex_VIII_tech_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'annex_VIII_tech_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
@@ -2093,7 +2046,6 @@ class DocumentController extends Controller
         $files = [];
         if ($request->hasfile('annex_IX_risk_attachment')) {
             foreach ($request->file('annex_IX_risk_attachment') as $file) {
-                // $name = $request->name . 'annex_IX_risk_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                 $name = $request->name . 'annex_IX_risk_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $file->move('upload/', $name);
                 $files[] = $name;
@@ -2110,7 +2062,6 @@ class DocumentController extends Controller
         $files = [];
         if ($request->hasfile('annex_X_design_attachment')) {
             foreach ($request->file('annex_X_design_attachment') as $file) {
-                // $name = $request->name . 'annex_X_design_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                 $name = $request->name . 'annex_X_design_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $file->move('upload/', $name);
                 $files[] = $name;

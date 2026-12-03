@@ -3536,10 +3536,7 @@
                             </div>
                         </div>
 
-                        <input type="hidden"
-                            id="deleted_attachment_srt"
-                            name="deleted_attachment_srt"
-                            value="">
+                        <input type="hidden" id="deleted_attachment_srt" name="deleted_attachment_srt" value="">
 
                         <script>
 
@@ -3641,417 +3638,407 @@
 
                         </script>
                         <div class="button-block">
-                                    <button type="submit" name="submit" value="save" class="saveButton">Save</button>
-                                    <button type="button" class="backButton" onclick="previousStep()">Back</button>
-                                    <button type="button" class="nextButton" onclick="nextStep()">Next</button>
-                                </div>
+                            <button type="submit" name="submit" value="save" class="saveButton">Save</button>
+                            <button type="button" class="backButton" onclick="previousStep()">Back</button>
+                            <button type="button" class="nextButton" onclick="nextStep()">Next</button>
+                        </div>
                     </div>
 
 
 
-                  <!-- Study Protocol Tabs -->
-                    <div id="doc-stprotocol" class="tabcontent">
-                        <div class="orig-head">
-                            Study Protocol
-                        </div>
-
-                        <div class="col-12">
-                            <div class="group-input">
-                                <label for="File_Attachment">
-                                    <b>File Attachment</b>
-                                </label>
-
-                                <div>
-                                    <small class="text-primary">
-                                        Please attach only PDF, JPG, JPEG or PNG files.
-                                    </small>
-                                </div>
-
-                                <div class="file-attachment-field">
-
-                                    <div class="file-attachment-list" id="attachment_sptfield">
-
-                                        @if($document->attachment_spt)
-                                            @foreach(json_decode($document->attachment_spt) as $file)
-
-                                                <h6 class="file-container text-dark" style="background-color:rgb(243,242,240);">
-
-                                                    <b>{{ $file }}</b>
-
-                                                    <a href="{{ asset('upload/'.$file) }}" target="_blank">
-                                                        <i class="fa fa-eye text-primary" style="font-size:20px;margin-right:4px;"></i>
-                                                    </a>
-
-                                                    <a href="javascript:void(0)"
-                                                    class="remove-existing-file"
-                                                    data-file-name="{{ $file }}">
-                                                        <i class="fa-solid fa-circle-xmark"
-                                                        style="color:red;font-size:20px;"></i>
-                                                    </a>
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="existing_attachment_spt[]"
-                                                        value="{{ $file }}">
-
-                                                </h6>
-
-                                            @endforeach
-                                        @endif
-
-                                    </div>
-
-                                    <div class="add-btn">
-
-                                        <label for="attachment_sptData" style="cursor:pointer;">
-                                            Add
-                                        </label>
-
-                                        <input
-                                            type="file"
-                                            id="attachment_sptData"
-                                            name="attachment_spt[]"
-                                            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                                            onchange="validateSPTFiles(this)"
-                                            multiple
-                                            hidden {{ $isReadOnlyattachemnt  ? 'disabled' : '' }}>
-
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <input
-                            type="hidden"
-                            id="deleted_attachment_spt"
-                            name="deleted_attachment_spt"
-                            value="">
-
-                        <script>
-
-                                document.addEventListener('DOMContentLoaded',function(){
-
-                                    document.querySelectorAll('.remove-existing-file').forEach(function(button){
-
-                                        button.addEventListener('click',function(){
-
-                                            const fileName=this.dataset.fileName;
-
-                                            const fileContainer=this.closest('.file-container');
-
-                                            fileContainer.remove();
-
-                                            const deleted=document.getElementById('deleted_attachment_spt');
-
-                                            let files=deleted.value
-                                                ? deleted.value.split(',')
-                                                : [];
-
-                                            files.push(fileName);
-
-                                            deleted.value=files.join(',');
-
-                                        });
-
-                                    });
-
-                                });
-
-
-                                function validateSPTFiles(input){
-
-                                    const allowedExtensions=['pdf','jpg','jpeg','png'];
-
-                                    const allowedMimeTypes=[
-                                        'application/pdf',
-                                        'image/jpeg',
-                                        'image/png'
-                                    ];
-
-                                    const files=Array.from(input.files);
-
-                                    if(files.length===0){
-                                        return;
-                                    }
-
-                                    for(const file of files){
-
-                                        const ext=file.name.split('.').pop().toLowerCase();
-
-                                        if(
-                                            !allowedExtensions.includes(ext) ||
-                                            !allowedMimeTypes.includes(file.type)
-                                        ){
-
-                                            Swal.fire({
-                                                icon:'error',
-                                                title:'Invalid File',
-                                                text:'Only PDF, JPG, JPEG and PNG files are allowed.'
-                                            });
-
-                                            input.value='';
-
-                                            return;
-                                        }
-
-                                    }
-
-                                    addMultipleFiles(input,'attachment_sptfield');
-
-                                }
-
-
-                                function addMultipleFiles(input,listId){
-
-                                    const fileList=document.getElementById(listId);
-
-                                    for(const file of input.files){
-
-                                        let fileContainer=document.createElement('h6');
-
-                                        fileContainer.classList.add('file-container','text-dark');
-
-                                        fileContainer.style.backgroundColor='rgb(243,242,240)';
-
-                                        let fileText=document.createElement('b');
-
-                                        fileText.textContent=file.name;
-
-                                        let remove=document.createElement('a');
-
-                                        remove.innerHTML='<i class="fa-solid fa-circle-xmark" style="color:red;font-size:20px;"></i>';
-
-                                        remove.onclick=function(){
-
-                                            fileContainer.remove();
-
-                                        };
-
-                                        fileContainer.appendChild(fileText);
-
-                                        fileContainer.appendChild(remove);
-
-                                        fileList.appendChild(fileContainer);
-
-                                    }
-
-                                }
-
-                        </script>
-                        <div class="button-block">
-                                    <button type="submit" name="submit" value="save" class="saveButton">Save</button>
-                                    <button type="button" class="backButton" onclick="previousStep()">Back</button>
-                                    <button type="button" class="nextButton" onclick="nextStep()">Next</button>
-                                </div>
+                <!-- Study Protocol Tabs -->
+                <div id="doc-stprotocol" class="tabcontent">
+                    <div class="orig-head">
+                        Study Protocol
                     </div>
 
+                    <div class="col-12">
+                        <div class="group-input">
+                            <label for="File_Attachment">
+                                <b>File Attachment</b>
+                            </label>
 
-                <!-- Equipment Hold Time Study Report Tab -->
+                            <div>
+                                <small class="text-primary">
+                                    Please attach only PDF, JPG, JPEG or PNG files.
+                                </small>
+                            </div>
 
-                    <div id="doc-eqpreport" class="tabcontent">
-                        <div class="orig-head">
-                            Equipment Hold Time Study Report
-                        </div>
+                            <div class="file-attachment-field">
 
+                                <div class="file-attachment-list" id="attachment_sptfield">
 
-                        <div class="col-12">
-                            <div class="group-input">
-                                <label for="File_Attachment">
-                                    <b>File Attachment</b>
-                                </label>
+                                    @if($document->attachment_spt)
+                                        @foreach(json_decode($document->attachment_spt) as $file)
 
-                                <div>
-                                    <small class="text-primary">
-                                        Please attach only PDF, JPG, JPEG or PNG files.
-                                    </small>
-                                </div>
+                                            <h6 class="file-container text-dark" style="background-color:rgb(243,242,240);">
 
-                                <div class="file-attachment-field">
+                                                <b>{{ $file }}</b>
 
-                                    <div class="file-attachment-list" id="attachment_ehtsrfield">
+                                                <a href="{{ asset('upload/'.$file) }}" target="_blank">
+                                                    <i class="fa fa-eye text-primary" style="font-size:20px;margin-right:4px;"></i>
+                                                </a>
 
-                                        @if($document->attachment_ehtsr)
-                                            @foreach(json_decode($document->attachment_ehtsr) as $file)
+                                                <a href="javascript:void(0)"
+                                                class="remove-existing-file"
+                                                data-file-name="{{ $file }}">
+                                                    <i class="fa-solid fa-circle-xmark"
+                                                    style="color:red;font-size:20px;"></i>
+                                                </a>
 
-                                                <h6 class="file-container text-dark" style="background-color:rgb(243,242,240);">
+                                                <input
+                                                    type="hidden"
+                                                    name="existing_attachment_spt[]"
+                                                    value="{{ $file }}">
 
-                                                    <b>{{ $file }}</b>
+                                            </h6>
 
-                                                    <a href="{{ asset('upload/'.$file) }}" target="_blank">
-                                                        <i class="fa fa-eye text-primary"
-                                                        style="font-size:20px;margin-right:4px;"></i>
-                                                    </a>
-
-                                                    <a class="remove-file"
-                                                    data-file-name="{{ $file }}">
-                                                        <i class="fa-solid fa-circle-xmark"
-                                                        style="color:red;font-size:20px;"></i>
-                                                    </a>
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="existing_attachment_ehtsr[]"
-                                                        value="{{ $file }}"
-                                                    >
-
-                                                </h6>
-
-                                            @endforeach
-                                        @endif
-
-                                    </div>
-
-                                    <div class="add-btn">
-
-                                        <label for="attachment_ehtsrData" style="cursor:pointer;">
-                                            Add
-                                        </label>
-
-                                        <input
-                                            type="file"
-                                            id="attachment_ehtsrData"
-                                            name="attachment_ehtsr[]"
-                                            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                                            onchange="validateEHTSRFiles(this)"
-                                            multiple
-                                            hidden {{ $isReadOnlyattachemnt  ? 'disabled' : '' }}
-                                        >
-
-                                    </div>
+                                        @endforeach
+                                    @endif
 
                                 </div>
+
+                                <div class="add-btn">
+
+                                    <label for="attachment_sptData" style="cursor:pointer;">
+                                        Add
+                                    </label>
+
+                                    <input
+                                        type="file"
+                                        id="attachment_sptData"
+                                        name="attachment_spt[]"
+                                        accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                                        onchange="validateSPTFiles(this)"
+                                        multiple
+                                        hidden {{ $isReadOnlyattachemnt  ? 'disabled' : '' }}>
+
+                                </div>
+
                             </div>
                         </div>
+                    </div>
 
-                        <input
-                            type="hidden"
-                            id="deleted_attachment_ehtsr"
-                            name="deleted_attachment_ehtsr"
-                            value=""
-                        >
+                    <input type="hidden" id="deleted_attachment_spt" name="deleted_attachment_spt" value="">
 
-                        <script>
+                    <script>
 
-                            document.addEventListener('DOMContentLoaded', function () {
+                        document.addEventListener('DOMContentLoaded',function(){
 
-                                document.querySelectorAll('.remove-file').forEach(button => {
+                            document.querySelectorAll('.remove-existing-file').forEach(function(button){
 
-                                    button.addEventListener('click', function () {
+                                button.addEventListener('click',function(){
 
-                                        const fileName = this.dataset.fileName;
-                                        const fileContainer = this.closest('.file-container');
+                                    const fileName=this.dataset.fileName;
 
-                                        if(fileContainer){
+                                    const fileContainer=this.closest('.file-container');
 
-                                            fileContainer.style.display = 'none';
+                                    fileContainer.remove();
 
-                                            const hiddenInput = fileContainer.querySelector('input[type="hidden"]');
+                                    const deleted=document.getElementById('deleted_attachment_spt');
 
-                                            if(hiddenInput){
-                                                hiddenInput.remove();
-                                            }
+                                    let files=deleted.value
+                                        ? deleted.value.split(',')
+                                        : [];
 
-                                            const deletedInput = document.getElementById('deleted_attachment_ehtsr');
+                                    files.push(fileName);
 
-                                            let deletedFiles = deletedInput.value
-                                                ? deletedInput.value.split(',')
-                                                : [];
-
-                                            deletedFiles.push(fileName);
-
-                                            deletedInput.value = deletedFiles.join(',');
-                                        }
-
-                                    });
+                                    deleted.value=files.join(',');
 
                                 });
 
                             });
 
+                        });
 
-                            function validateEHTSRFiles(input){
 
-                                const allowedExtensions = ['pdf','jpg','jpeg','png'];
+                        function validateSPTFiles(input){
 
-                                const allowedMimeTypes = [
-                                    'application/pdf',
-                                    'image/jpeg',
-                                    'image/png'
-                                ];
+                            const allowedExtensions=['pdf','jpg','jpeg','png'];
 
-                                const files = Array.from(input.files);
+                            const allowedMimeTypes=[
+                                'application/pdf',
+                                'image/jpeg',
+                                'image/png'
+                            ];
 
-                                if(files.length === 0){
+                            const files=Array.from(input.files);
+
+                            if(files.length===0){
+                                return;
+                            }
+
+                            for(const file of files){
+
+                                const ext=file.name.split('.').pop().toLowerCase();
+
+                                if(
+                                    !allowedExtensions.includes(ext) ||
+                                    !allowedMimeTypes.includes(file.type)
+                                ){
+
+                                    Swal.fire({
+                                        icon:'error',
+                                        title:'Invalid File',
+                                        text:'Only PDF, JPG, JPEG and PNG files are allowed.'
+                                    });
+
+                                    input.value='';
+
                                     return;
                                 }
 
-                                for(const file of files){
+                            }
 
-                                    const ext = file.name.split('.').pop().toLowerCase();
+                            addMultipleFiles(input,'attachment_sptfield');
 
-                                    if(
-                                        !allowedExtensions.includes(ext) ||
-                                        !allowedMimeTypes.includes(file.type)
-                                    ){
+                        }
 
-                                        Swal.fire({
-                                            icon:'error',
-                                            title:'Invalid File',
-                                            text:'Only PDF, JPG, JPEG and PNG files are allowed.'
-                                        });
 
-                                        input.value = '';
-                                        return;
-                                    }
-                                }
+                        function addMultipleFiles(input,listId){
 
-                                addMultipleFiles(input,'attachment_ehtsrfield');
+                            const fileList=document.getElementById(listId);
+
+                            for(const file of input.files){
+
+                                let fileContainer=document.createElement('h6');
+
+                                fileContainer.classList.add('file-container','text-dark');
+
+                                fileContainer.style.backgroundColor='rgb(243,242,240)';
+
+                                let fileText=document.createElement('b');
+
+                                fileText.textContent=file.name;
+
+                                let remove=document.createElement('a');
+
+                                remove.innerHTML='<i class="fa-solid fa-circle-xmark" style="color:red;font-size:20px;"></i>';
+
+                                remove.onclick=function(){
+
+                                    fileContainer.remove();
+
+                                };
+
+                                fileContainer.appendChild(fileText);
+
+                                fileContainer.appendChild(remove);
+
+                                fileList.appendChild(fileContainer);
 
                             }
 
+                        }
 
-                            function addMultipleFiles(input,listId){
+                    </script>
+                    <div class="button-block">
+                        <button type="submit" name="submit" value="save" class="saveButton">Save</button>
+                        <button type="button" class="backButton" onclick="previousStep()">Back</button>
+                        <button type="button" class="nextButton" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
 
-                                const fileList = document.getElementById(listId);
 
-                                for(const file of input.files){
+                <!-- Equipment Hold Time Study Report Tab -->
 
-                                    let fileContainer = document.createElement('h6');
-                                    fileContainer.classList.add('file-container','text-dark');
-                                    fileContainer.style.backgroundColor = 'rgb(243,242,240)';
-
-                                    let fileText = document.createElement('b');
-                                    fileText.textContent = file.name;
-
-                                    let remove = document.createElement('a');
-                                    remove.classList.add('remove-file');
-
-                                    remove.innerHTML =
-                                        '<i class="fa-solid fa-circle-xmark" style="color:red;font-size:20px;"></i>';
-
-                                    remove.onclick = function(){
-                                        fileContainer.remove();
-                                    };
-
-                                    fileContainer.appendChild(fileText);
-                                    fileContainer.appendChild(remove);
-
-                                    fileList.appendChild(fileContainer);
-                                }
-
-                            }
-
-                        </script>
-                        <div class="button-block">
-                                    <button type="submit" name="submit" value="save" class="saveButton">Save</button>
-                                    <button type="button" class="backButton" onclick="previousStep()">Back</button>
-                                    <button type="button" class="nextButton" onclick="nextStep()">Next</button>
-                                </div>
+                <div id="doc-eqpreport" class="tabcontent">
+                    <div class="orig-head">
+                        Equipment Hold Time Study Report
                     </div>
 
 
-                    <!-- TDS Tabs -->
+                    <div class="col-12">
+                        <div class="group-input">
+                            <label for="File_Attachment">
+                                <b>File Attachment</b>
+                            </label>
+
+                            <div>
+                                <small class="text-primary">
+                                    Please attach only PDF, JPG, JPEG or PNG files.
+                                </small>
+                            </div>
+
+                            <div class="file-attachment-field">
+
+                                <div class="file-attachment-list" id="attachment_ehtsrfield">
+
+                                    @if($document->attachment_ehtsr)
+                                        @foreach(json_decode($document->attachment_ehtsr) as $file)
+
+                                            <h6 class="file-container text-dark" style="background-color:rgb(243,242,240);">
+
+                                                <b>{{ $file }}</b>
+
+                                                <a href="{{ asset('upload/'.$file) }}" target="_blank">
+                                                    <i class="fa fa-eye text-primary"
+                                                    style="font-size:20px;margin-right:4px;"></i>
+                                                </a>
+
+                                                <a class="remove-file"
+                                                data-file-name="{{ $file }}">
+                                                    <i class="fa-solid fa-circle-xmark"
+                                                    style="color:red;font-size:20px;"></i>
+                                                </a>
+
+                                                <input
+                                                    type="hidden"
+                                                    name="existing_attachment_ehtsr[]"
+                                                    value="{{ $file }}"
+                                                >
+
+                                            </h6>
+
+                                        @endforeach
+                                    @endif
+
+                                </div>
+
+                                <div class="add-btn">
+
+                                    <label for="attachment_ehtsrData" style="cursor:pointer;">
+                                        Add
+                                    </label>
+
+                                    <input
+                                        type="file"
+                                        id="attachment_ehtsrData"
+                                        name="attachment_ehtsr[]"
+                                        accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                                        onchange="validateEHTSRFiles(this)"
+                                        multiple
+                                        hidden {{ $isReadOnlyattachemnt  ? 'disabled' : '' }}
+                                    >
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="deleted_attachment_ehtsr" name="deleted_attachment_ehtsr" value="">
+
+                    <script>
+
+                        document.addEventListener('DOMContentLoaded', function () {
+
+                            document.querySelectorAll('.remove-file').forEach(button => {
+
+                                button.addEventListener('click', function () {
+
+                                    const fileName = this.dataset.fileName;
+                                    const fileContainer = this.closest('.file-container');
+
+                                    if(fileContainer){
+
+                                        fileContainer.style.display = 'none';
+
+                                        const hiddenInput = fileContainer.querySelector('input[type="hidden"]');
+
+                                        if(hiddenInput){
+                                            hiddenInput.remove();
+                                        }
+
+                                        const deletedInput = document.getElementById('deleted_attachment_ehtsr');
+
+                                        let deletedFiles = deletedInput.value
+                                            ? deletedInput.value.split(',')
+                                            : [];
+
+                                        deletedFiles.push(fileName);
+
+                                        deletedInput.value = deletedFiles.join(',');
+                                    }
+
+                                });
+
+                            });
+
+                        });
+
+
+                        function validateEHTSRFiles(input){
+
+                            const allowedExtensions = ['pdf','jpg','jpeg','png'];
+
+                            const allowedMimeTypes = [
+                                'application/pdf',
+                                'image/jpeg',
+                                'image/png'
+                            ];
+
+                            const files = Array.from(input.files);
+
+                            if(files.length === 0){
+                                return;
+                            }
+
+                            for(const file of files){
+
+                                const ext = file.name.split('.').pop().toLowerCase();
+
+                                if(
+                                    !allowedExtensions.includes(ext) ||
+                                    !allowedMimeTypes.includes(file.type)
+                                ){
+
+                                    Swal.fire({
+                                        icon:'error',
+                                        title:'Invalid File',
+                                        text:'Only PDF, JPG, JPEG and PNG files are allowed.'
+                                    });
+
+                                    input.value = '';
+                                    return;
+                                }
+                            }
+
+                            addMultipleFiles(input,'attachment_ehtsrfield');
+
+                        }
+
+
+                        function addMultipleFiles(input,listId){
+
+                            const fileList = document.getElementById(listId);
+
+                            for(const file of input.files){
+
+                                let fileContainer = document.createElement('h6');
+                                fileContainer.classList.add('file-container','text-dark');
+                                fileContainer.style.backgroundColor = 'rgb(243,242,240)';
+
+                                let fileText = document.createElement('b');
+                                fileText.textContent = file.name;
+
+                                let remove = document.createElement('a');
+                                remove.classList.add('remove-file');
+
+                                remove.innerHTML =
+                                    '<i class="fa-solid fa-circle-xmark" style="color:red;font-size:20px;"></i>';
+
+                                remove.onclick = function(){
+                                    fileContainer.remove();
+                                };
+
+                                fileContainer.appendChild(fileText);
+                                fileContainer.appendChild(remove);
+
+                                fileList.appendChild(fileContainer);
+                            }
+
+                        }
+
+                    </script>
+                    <div class="button-block">
+                        <button type="submit" name="submit" value="save" class="saveButton">Save</button>
+                        <button type="button" class="backButton" onclick="previousStep()">Back</button>
+                        <button type="button" class="nextButton" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+
+                <!-- TDS Tabs -->
                 <div id="doc-tds" class="tabcontent">
                         <div class="orig-head">
                             TEST  DATA SHEET
@@ -4084,17 +4071,6 @@
                                         </select>
                                     </div>
                                 </div>
-<!-- 
-                                 <div class="col-md-6">
-                                    <div class="group-input">
-                                    <label for="train-require">TDS No.</label>
-                                        @php
-                                            $revisionNumber = $document->revised == 'Yes' ? str_pad($document->revised_doc, 2, '0', STR_PAD_LEFT) : '00';
-                                            $mfpstpNumber = "$document->tds_name_code TDS/" . str_pad($document->record_spec, 4, '0', STR_PAD_LEFT) . "-$revisionNumber";
-                                        @endphp
-                                        <input type="text" id="stp" name="tds_no" value="{{ $mfpstpNumber }}" maxlength="255" readonly>
-                                    </div>
-                                </div> -->
 
                                 <div class="col-md-6">
                                     <div class="group-input">
@@ -4120,8 +4096,6 @@
                                     </div>
                                 </div>
 
-                               
-
                                 <div class="col-md-6">
                                     <div class="group-input">
                                         <label for="train-require">Reference Standard/General Testing Procédure No</label>
@@ -4143,75 +4117,64 @@
                                     </div>
                                 </div>
 
+                                <div class="col-12 sub-head">
 
-                            
+                                    <div class="field-title">A) Summary of Results</div>
 
+                                    <div class="group-input">
+                                        <label for="tds_result"></label>
 
-                          
-                            <div class="col-12 sub-head">
+                                        <div>
+                                            <small class="text-primary">
+                                                Please insert "NA" in the data field if it does not require completion
+                                            </small>
+                                        </div>
 
-                                <div class="field-title">A) Summary of Results</div>
-
-                                <div class="group-input">
-                                    <label for="tds_result"></label>
-
-                                    <div>
-                                        <small class="text-primary">
-                                            Please insert "NA" in the data field if it does not require completion
-                                        </small>
+                                        <textarea
+                                            name="tds_result"
+                                            id="tds_result"
+                                            class="froala-editor">{{ old('tds_result', $document->document_content->tds_result ?? '') }}</textarea>
                                     </div>
 
-                                    <textarea
-                                        name="tds_result"
-                                        id="tds_result"
-                                        class="froala-editor">{{ old('tds_result', $document->document_content->tds_result ?? '') }}</textarea>
                                 </div>
 
-                            </div>
-
-
-
-
-                             
-                        
-                            <div class="col-md-12">
-                                <div class="group-input">
-                                    <label for="tds_remark">Remark</label>
-                                    <textarea name="tds_remark">{{$document->tds_remark}}</textarea>
+                                <div class="col-md-12">
+                                    <div class="group-input">
+                                        <label for="tds_remark">Remark</label>
+                                        <textarea name="tds_remark">{{$document->tds_remark}}</textarea>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="col-12 sub-head">
+                                <div class="col-12 sub-head">
 
-                                <div class="field-title">B) Test wise data and calculation</div>
+                                    <div class="field-title">B) Test wise data and calculation</div>
 
-                                <div class="group-input">
-                                    <label for="tds_test_wise"></label>
+                                    <div class="group-input">
+                                        <label for="tds_test_wise"></label>
 
-                                    <div>
-                                        <small class="text-primary">
-                                            Please insert "NA" in the data field if it does not require completion
-                                        </small>
+                                        <div>
+                                            <small class="text-primary">
+                                                Please insert "NA" in the data field if it does not require completion
+                                            </small>
+                                        </div>
+
+                                        <textarea
+                                            name="tds_test_wise"
+                                            id="tds_test_wise"
+                                            class="froala-editor">{{ old('tds_test_wise', $document->document_content->tds_test_wise ?? '') }}</textarea>
                                     </div>
 
-                                    <textarea
-                                        name="tds_test_wise"
-                                        id="tds_test_wise"
-                                        class="froala-editor">{{ old('tds_test_wise', $document->document_content->tds_test_wise ?? '') }}</textarea>
                                 </div>
 
-                            </div>
-
-                            <div class="orig-head">
-                               SAMPLE RECONCILATION
-                            </div>
-                            <div class="col-md-6">
-                                <div class="group-input">
-                                    <label for="name_of_material/sample">Name of Material/Sample</label>
-                                    <input type="text" name="name_of_material_sample" value="{{$document->name_of_material_sample}}">
+                                <div class="orig-head">
+                                SAMPLE RECONCILATION
                                 </div>
-                            </div>
-
+                                <div class="col-md-6">
+                                    <div class="group-input">
+                                        <label for="name_of_material/sample">Name of Material/Sample</label>
+                                        <input type="text" name="name_of_material_sample" value="{{$document->name_of_material_sample}}">
+                                    </div>
+                                </div>
 
                                 <div class="group-input">
                                     <label for="audit-agenda-grid">
@@ -4304,119 +4267,117 @@
                                     <textarea name="IR_Test" id="IR_Test" class="froala-editor">{{ old('IR_Test', $document->IR_Test ?? '') }}</textarea>
                                 </div>
 
-                                    <script>
-                                        document.addEventListener("DOMContentLoaded", function () {
-                                            let tdsSelect = document.getElementById("tds_name_code");
-                                            let irTestField = document.getElementById("ir_test_field");
+                                <script>
+                                    document.addEventListener("DOMContentLoaded", function () {
+                                        let tdsSelect = document.getElementById("tds_name_code");
+                                        let irTestField = document.getElementById("ir_test_field");
 
-                                            function toggleIRTestField() {
-                                                if (tdsSelect.value === "RW") {
-                                                    irTestField.style.display = "block";
-                                                } else {
-                                                    irTestField.style.display = "none";
-                                                }
+                                        function toggleIRTestField() {
+                                            if (tdsSelect.value === "RW") {
+                                                irTestField.style.display = "block";
+                                            } else {
+                                                irTestField.style.display = "none";
                                             }
+                                        }
 
-                                            // Run function on page load (for edit mode)
-                                            toggleIRTestField();
+                                        // Run function on page load (for edit mode)
+                                        toggleIRTestField();
 
-                                            // Add event listener for changes
-                                            tdsSelect.addEventListener("change", toggleIRTestField);
-                                        });
-                                    </script>
-
-
+                                        // Add event listener for changes
+                                        tdsSelect.addEventListener("change", toggleIRTestField);
+                                    });
+                                </script>
                                      
-                            <div class="group-input"> 
-                                <label for="revision-history">Revision History</label>
-                                <div class="table-responsive">
-                                    <table class="table table-bordered" id="Details-table-revision">
-                                        <thead>
-                                            <tr>
-                                                <th>Sr. No.</th>
-                                                <th>Revision No.</th>
-                                                <!-- <th>Change Control No.</th> -->
-                                                <th>Effective Date</th>
-                                                <th>Reason of revision</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="revision-tdshistory-body">
-                                            @php
-                                                $serialNumber = 1;
-                                                $TDSData = [];
-
-                                                if (!empty($TDSRevisionHistoryData) && isset($TDSRevisionHistoryData->data)) {
-                                                    $TDSData = is_string($TDSRevisionHistoryData->data) 
-                                                        ? json_decode($TDSRevisionHistoryData->data, true) 
-                                                        : (is_array($TDSRevisionHistoryData->data) ? $TDSRevisionHistoryData->data : []);
-                                                }
-                                            @endphp
-
-                                            @foreach ($TDSData as $index => $tdshistory)
+                                <div class="group-input"> 
+                                    <label for="revision-history">Revision History</label>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="Details-table-revision">
+                                            <thead>
                                                 <tr>
-                                                    <td>{{ $serialNumber++ }}</td>
-                                                    <td>
-                                                        <input type="text" name="summaryResult[{{ $index }}][revision_no_tds]" 
-                                                            value="{{ $tdshistory['revision_no_tds'] ?? '' }}" readonly>
-                                                    </td>
-                                                    <!-- <td>
-                                                        <input type="text" name="summaryResult[{{ $index }}][changContNo_tds]" 
-                                                            value="{{ $tdshistory['changContNo_tds'] ?? '' }}">
-                                                    </td> -->
-                                                    <td>
-                                                        <input type="date" name="summaryResult[{{ $index }}][effectiveDate_tds]" 
-                                                            value="{{ $tdshistory['effectiveDate_tds'] ?? '' }}" readonly>
-                                                    </td>
-                                                    <td>
-                                                        <textarea type="text" name="summaryResult[{{ $index }}][reasonRevi_tds]" 
-                                                            value="">{{ $tdshistory['reasonRevi_tds'] ?? '' }}</textarea>
-                                                    </td>
+                                                    <th>Sr. No.</th>
+                                                    <th>Revision No.</th>
+                                                    <!-- <th>Change Control No.</th> -->
+                                                    <th>Effective Date</th>
+                                                    <th>Reason of revision</th>
                                                 </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
+                                            </thead>
+                                            <tbody id="revision-tdshistory-body">
+                                                @php
+                                                    $serialNumber = 1;
+                                                    $TDSData = [];
+
+                                                    if (!empty($TDSRevisionHistoryData) && isset($TDSRevisionHistoryData->data)) {
+                                                        $TDSData = is_string($TDSRevisionHistoryData->data) 
+                                                            ? json_decode($TDSRevisionHistoryData->data, true) 
+                                                            : (is_array($TDSRevisionHistoryData->data) ? $TDSRevisionHistoryData->data : []);
+                                                    }
+                                                @endphp
+
+                                                @foreach ($TDSData as $index => $tdshistory)
+                                                    <tr>
+                                                        <td>{{ $serialNumber++ }}</td>
+                                                        <td>
+                                                            <input type="text" name="summaryResult[{{ $index }}][revision_no_tds]" 
+                                                                value="{{ $tdshistory['revision_no_tds'] ?? '' }}" readonly>
+                                                        </td>
+                                                        <!-- <td>
+                                                            <input type="text" name="summaryResult[{{ $index }}][changContNo_tds]" 
+                                                                value="{{ $tdshistory['changContNo_tds'] ?? '' }}">
+                                                        </td> -->
+                                                        <td>
+                                                            <input type="date" name="summaryResult[{{ $index }}][effectiveDate_tds]" 
+                                                                value="{{ $tdshistory['effectiveDate_tds'] ?? '' }}" readonly>
+                                                        </td>
+                                                        <td>
+                                                            <textarea type="text" name="summaryResult[{{ $index }}][reasonRevi_tds]" 
+                                                                value="">{{ $tdshistory['reasonRevi_tds'] ?? '' }}</textarea>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <script>
-                                $(document).ready(function () {
-                                    fetchtdsRevisionHistory();
+                                <script>
+                                    $(document).ready(function () {
+                                        fetchtdsRevisionHistory();
 
-                                    function fetchtdsRevisionHistory() {
-                                        var documentId = {{ $document->id }};
+                                        function fetchtdsRevisionHistory() {
+                                            var documentId = {{ $document->id }};
 
-                                        $.ajax({
-                                            url: '/get-tdsrevision-history',
-                                            method: 'GET',
-                                            data: { document_id: documentId },
-                                            success: function (response) {
-                                                console.log("Full API Response:", response);
+                                            $.ajax({
+                                                url: '/get-tdsrevision-history',
+                                                method: 'GET',
+                                                data: { document_id: documentId },
+                                                success: function (response) {
+                                                    console.log("Full API Response:", response);
 
-                                                if (response.summaryResult) {
-                                                    var tbody = $('#revision-tdshistory-body');
-                                                    tbody.empty();
-                                                    
-                                                    response.summaryResult.forEach(function (tdshistory, index) {
-                                                                            
-                                                        var row = `
-                                                            <tr>
-                                                                <td>${index + 1}</td>
-                                                                <td><input type="text" name="summaryResult[${index}][revision_no_tds]" 
-                                                                        value="${tdshistory.revision_no_tds || ''}" readonly></td>
-                                                            {{--    <td><input type="text" name="summaryResult[${index}][changContNo_tds]" value="${tdshistory.changContNo_tds}"></td> --}}
-                                                                <td><input type="date" name="summaryResult[${index}][effectiveDate_tds]" 
-                                                                        value="${tdshistory.effectiveDate_tds || ''}" readonly></td>
-                                                                <td><textarea type="text" name="summaryResult[${index}][reasonRevi_tds]" value="">${tdshistory.reasonRevi_tds}</textarea></td>
-                                                            </tr>`;
+                                                    if (response.summaryResult) {
+                                                        var tbody = $('#revision-tdshistory-body');
+                                                        tbody.empty();
                                                         
-                                                        tbody.append(row);
-                                                    });
+                                                        response.summaryResult.forEach(function (tdshistory, index) {
+                                                                                
+                                                            var row = `
+                                                                <tr>
+                                                                    <td>${index + 1}</td>
+                                                                    <td><input type="text" name="summaryResult[${index}][revision_no_tds]" 
+                                                                            value="${tdshistory.revision_no_tds || ''}" readonly></td>
+                                                                {{--    <td><input type="text" name="summaryResult[${index}][changContNo_tds]" value="${tdshistory.changContNo_tds}"></td> --}}
+                                                                    <td><input type="date" name="summaryResult[${index}][effectiveDate_tds]" 
+                                                                            value="${tdshistory.effectiveDate_tds || ''}" readonly></td>
+                                                                    <td><textarea type="text" name="summaryResult[${index}][reasonRevi_tds]" value="">${tdshistory.reasonRevi_tds}</textarea></td>
+                                                                </tr>`;
+                                                            
+                                                            tbody.append(row);
+                                                        });
+                                                    }
                                                 }
-                                            }
-                                        });
-                                    }
-                                });
-                            </script>
+                                            });
+                                        }
+                                    });
+                                </script>
 
                             </div>
                          <div class="button-block">
@@ -4432,176 +4393,177 @@
                     </div>
                 </div>
 
-                      {{-- Finished product,  Inprocess , Cleaning Validation Specification (Commercial  registration , re-registration) tabs --}}
+                {{-- Finished product,  Inprocess , Cleaning Validation Specification (Commercial  registration , re-registration) tabs --}}
 
                 <div id="doc_FPS" class="tabcontent">
-                        <div class="orig-head">Finished Product Specification
-                        </div>
-                        <div class="input-fields">
-                            <div class="row">
+                    <div class="orig-head">Finished Product Specification
+                    </div>
+                    <div class="input-fields">
+                        <div class="row">
 
                             <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="stp">Specification No<span class="text-danger">*</span></label>
+                                    @php
+                                        $revisionNumber = $document->revised == 'Yes' ? str_pad($document->revised_doc, 2, '0', STR_PAD_LEFT) : '00';
+                                        $mfpstpNumber = "FPS/" . str_pad($document->record, 4, '0', STR_PAD_LEFT) . "-$revisionNumber";
+                                    @endphp
+                                    <input type="text" id="stp" name="stp_mfpstp_no" value="{{ $document->document_number }}" maxlength="255" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="generic-name">Product Name</label>
+                                    <input type="text" name="fsproduct_name" value="{{ $document->fsproduct_name }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="generic-name">Generic Name</label>
+                                    <input type="text" name="generic_name" value="{{ $document->generic_name }}">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="brand-name">Brand Name</label>
+                                    <input type="text" name="brand_name" value="{{ $document->brand_name }}">
+                                </div>
+                            </div>
+
+                            <div class="col-12 sub-head">
+                                
+                                <div class="field-title">Label Claim</div>
+
                                     <div class="group-input">
-                                        <label for="stp">Specification No<span class="text-danger">*</span></label>
+                                        <textarea name="label_claim" id="label_claim"
+                                            class="froala-editor">{{ old('label_claim', $document->label_claim ?? '') }}</textarea>
+                                    </div>
+
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
                                         @php
-                                            $revisionNumber = $document->revised == 'Yes' ? str_pad($document->revised_doc, 2, '0', STR_PAD_LEFT) : '00';
-                                            $mfpstpNumber = "FPS/" . str_pad($document->record, 4, '0', STR_PAD_LEFT) . "-$revisionNumber";
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
                                         @endphp
-                                        <input type="text" id="stp" name="stp_mfpstp_no" value="{{ $document->document_number }}" maxlength="255" readonly>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="generic-name">Product Name</label>
-                                        <input type="text" name="fsproduct_name" value="{{ $document->fsproduct_name }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="generic-name">Generic Name</label>
-                                        <input type="text" name="generic_name" value="{{ $document->generic_name }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="brand-name">Brand Name</label>
-                                        <input type="text" name="brand_name" value="{{ $document->brand_name }}">
-                                    </div>
-                                </div>
 
-                                <div class="col-12 sub-head">
-                                   
-                                    <div class="field-title">Label Claim</div>
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
 
-                                        <div class="group-input">
-                                            <textarea name="label_claim" id="label_claim"
-                                                class="froala-editor">{{ old('label_claim', $document->label_claim ?? '') }}</textarea>
-                                        </div>
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
 
-                                    @foreach ($history as $tempHistory)
-                                        @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                            @php
-                                                $users_name = DB::table('users')
-                                                    ->where('id', $tempHistory->user_id)
-                                                    ->value('name');
-                                            @endphp
-
-                                            <p style="color: blue">
-                                                Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                            </p>
-
-                                            <input
-                                                class="input-field"
-                                                style="background: #ffff0061; color: black;"
-                                                type="text"
-                                                value="{{ $tempHistory->comment }}"
-                                                disabled
-                                            >
-                                        @endif
-                                    @endforeach
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="product-code">Product Code</label>
+                                    <input type="text" name="product_code" value="{{ $document->product_code }}">
                                 </div>
-
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="product-code">Product Code</label>
-                                        <input type="text" name="product_code" value="{{ $document->product_code }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="storage-condition">Storage Condition</label>
+                                    <input type="text" name="fsstorage_condition" value="{{ $document->fsstorage_condition }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="storage-condition">Storage Condition</label>
-                                        <input type="text" name="fsstorage_condition" value="{{ $document->fsstorage_condition }}">
-                                    </div>
-                                </div>
-         
-                                <div class="col-12 sub-head">
-                                    
-                                    <div class="field-title">Sample Quantity for Analysis</div>
+                            </div>
+        
+                            <div class="col-12 sub-head">
+                                
+                                <div class="field-title">Sample Quantity for Analysis</div>
 
-                                    
-
-                                        <div class="group-input">
-                                            <textarea name="sample_quantity" id="sample_quantity"
-                                                class="froala-editor">{{ old('sample_quantity', $document->sample_quantity ?? '') }}</textarea>
-                                        </div>
-                                    @foreach ($history as $tempHistory)
-                                        @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                            @php
-                                                $users_name = DB::table('users')
-                                                    ->where('id', $tempHistory->user_id)
-                                                    ->value('name');
-                                            @endphp
-
-                                            <p style="color: blue">
-                                                Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                            </p>
-
-                                            <input
-                                                class="input-field"
-                                                style="background: #ffff0061; color: black;"
-                                                type="text"
-                                                value="{{ $tempHistory->comment }}"
-                                                disabled
-                                            >
-                                        @endif
-                                    @endforeach
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="reserve-sample">Reserve Sample Quantity</label>
-                                        <input type="text" name="reserve_sample" value="{{ $document->reserve_sample }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="custom-sample">Custom Sample</label>
-                                        <input type="text" name="custom_sample" value="{{ $document->custom_sample }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="reference">Reference</label>
-                                        <input type="text" name="reference" value="{{ $document->reference }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="sampling-instructions">Sampling Instructions, Warnings, and Precautions</label>
-                                        <input type="text" name="sampling_instructions" value="{{ $document->sampling_instructions }}">
-                                    </div>
-                                </div>
-
-                                <div class="col-12 sub-head">
-                                     <div class="field-title">Specification</div>
+                                
 
                                     <div class="group-input">
-                                        <textarea name="fps_specificationGrid" id="fps_specificationGrid"
-                                            class="froala-editor">{{ old('fps_specificationGrid', $document->fps_specificationGrid ?? '') }}</textarea>
+                                        <textarea name="sample_quantity" id="sample_quantity"
+                                            class="froala-editor">{{ old('sample_quantity', $document->sample_quantity ?? '') }}</textarea>
                                     </div>
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
+                                        @php
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
+                                        @endphp
 
-                                    @foreach ($history as $tempHistory)
-                                        @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                            @php
-                                                $users_name = DB::table('users')
-                                                    ->where('id', $tempHistory->user_id)
-                                                    ->value('name');
-                                            @endphp
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
 
-                                            <p style="color: blue">
-                                                Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                            </p>
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
 
-                                            <input
-                                                class="input-field"
-                                                style="background: #ffff0061; color: black;"
-                                                type="text"
-                                                value="{{ $tempHistory->comment }}"
-                                                disabled
-                                            >
-                                        @endif
-                                    @endforeach
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="reserve-sample">Reserve Sample Quantity</label>
+                                    <input type="text" name="reserve_sample" value="{{ $document->reserve_sample }}">
                                 </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="custom-sample">Custom Sample</label>
+                                    <input type="text" name="custom_sample" value="{{ $document->custom_sample }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="reference">Reference</label>
+                                    <input type="text" name="reference" value="{{ $document->reference }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="sampling-instructions">Sampling Instructions, Warnings, and Precautions</label>
+                                    <input type="text" name="sampling_instructions" value="{{ $document->sampling_instructions }}">
+                                </div>
+                            </div>
+
+                            <div class="col-12 sub-head">
+                                    <div class="field-title">Specification</div>
+
+                                <div class="group-input">
+                                    <textarea name="fps_specificationGrid" id="fps_specificationGrid"
+                                        class="froala-editor">{{ old('fps_specificationGrid', $document->fps_specificationGrid ?? '') }}</textarea>
+                                </div>
+
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
+                                        @php
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
+                                        @endphp
+
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
+
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
 
                             <div class="group-input">
                                 <label for="revision-history">Revision History</label>
@@ -4712,37 +4674,37 @@
                     <div class="orig-head">PROTOCOL CUM REPORT
                     </div>
 
-                            <div class="col-12">
-                                <div class="group-input">
-                                    <label for="File_Attachment"><b>File Attachment</b></label>
-                                    <div><small class="text-primary">Please Attach all relevant or supporting documents</small></div>
+                    <div class="col-12">
+                        <div class="group-input">
+                            <label for="File_Attachment"><b>File Attachment</b></label>
+                            <div><small class="text-primary">Please Attach all relevant or supporting documents</small></div>
 
-                                    <div class="file-attachment-field">
-                                        <div class="file-attachment-list" id="procumrepo_file_attachDatassp">
-                                            @if ($document->procumrepo_file_attach)
-                                                @foreach(json_decode($document->procumrepo_file_attach) as $file)
-                                                    <h6 class="file-container text-dark" style="background-color: rgb(243, 242, 240);">
-                                                        <b>{{ $file }}</b>
-                                                        <a href="{{ asset('upload/' . $file) }}" target="_blank">
-                                                            <i class="fa fa-eye text-primary" style="font-size:20px; margin-right:4px;"></i>
-                                                        </a>
-                                                        <a type="button" class="remove-file" data-file-name="{{ $file }}">
-                                                            <i class="fa-solid fa-circle-xmark" style="color:red; font-size:20px;"></i>
-                                                        </a>
-                                                        <input type="hidden" name="existing_procumrepo_file_attach[]" value="{{ $file }}">
-                                                    </h6>
-                                                @endforeach
-                                            @endif
-                                        </div>
+                            <div class="file-attachment-field">
+                                <div class="file-attachment-list" id="procumrepo_file_attachDatassp">
+                                    @if ($document->procumrepo_file_attach)
+                                        @foreach(json_decode($document->procumrepo_file_attach) as $file)
+                                            <h6 class="file-container text-dark" style="background-color: rgb(243, 242, 240);">
+                                                <b>{{ $file }}</b>
+                                                <a href="{{ asset('upload/' . $file) }}" target="_blank">
+                                                    <i class="fa fa-eye text-primary" style="font-size:20px; margin-right:4px;"></i>
+                                                </a>
+                                                <a type="button" class="remove-file" data-file-name="{{ $file }}">
+                                                    <i class="fa-solid fa-circle-xmark" style="color:red; font-size:20px;"></i>
+                                                </a>
+                                                <input type="hidden" name="existing_procumrepo_file_attach[]" value="{{ $file }}">
+                                            </h6>
+                                        @endforeach
+                                    @endif
+                                </div>
 
-                                        <div class="add-btn">
-                                            <label for="procumrepo_file_attachData" style="cursor: pointer;">Add</label>
-                                            <input type="file" id="procumrepo_file_attachData" name="procumrepo_file_attach[]" 
-                                                oninput="addMultipleFiles(this, 'procumrepo_file_attachDatassp')" multiple hidden {{ $isReadOnlyattachemnt  ? 'disabled' : '' }}>
-                                        </div>
-                                    </div>
+                                <div class="add-btn">
+                                    <label for="procumrepo_file_attachData" style="cursor: pointer;">Add</label>
+                                    <input type="file" id="procumrepo_file_attachData" name="procumrepo_file_attach[]" 
+                                        oninput="addMultipleFiles(this, 'procumrepo_file_attachDatassp')" multiple hidden {{ $isReadOnlyattachemnt  ? 'disabled' : '' }}>
                                 </div>
                             </div>
+                        </div>
+                    </div>
 
                     <div class="button-block">
                         <button type="submit" value="save" name="submit" id="DocsaveButton"
@@ -4759,220 +4721,217 @@
                 <!-- Cleaning Validation Specificatiom -->
 
                 <div id="doc_CVS" class="tabcontent">
-                        <div class="orig-head">Cleaning Validation Specification
-                        </div>
-                        <div class="input-fields">
-                            <div class="row">
+                    <div class="orig-head">Cleaning Validation Specification
+                    </div>
+                    <div class="input-fields">
+                        <div class="row">
 
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="stp">Specification No<span class="text-danger">*</span></label>
-                                        @php
-                                            $revisionNumber = $document->revised == 'Yes' ? str_pad($document->revised_doc, 2, '0', STR_PAD_LEFT) : '00';
-                                            $mfpstpNumber = "CVS/" . str_pad($document->record, 4, '0', STR_PAD_LEFT) . "-$revisionNumber";
-                                        @endphp
-                                        <input type="text" id="stp" name="stp_mfpstp_no" value="{{ $document->document_number }}" maxlength="255" readonly>
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="stp">Specification No<span class="text-danger">*</span></label>
+                                    @php
+                                        $revisionNumber = $document->revised == 'Yes' ? str_pad($document->revised_doc, 2, '0', STR_PAD_LEFT) : '00';
+                                        $mfpstpNumber = "CVS/" . str_pad($document->record, 4, '0', STR_PAD_LEFT) . "-$revisionNumber";
+                                    @endphp
+                                    <input type="text" id="stp" name="stp_mfpstp_no" value="{{ $document->document_number }}" maxlength="255" readonly>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="generic-name">Product Name</label>
-                                        <input type="text" name="product_name_cvs" value="{{ $document->product_name_cvs }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="generic-name">Product Name</label>
+                                    <input type="text" name="product_name_cvs" value="{{ $document->product_name_cvs }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="generic-name">Generic Name</label>
-                                        <input type="text" name="generic_name_cvs" value="{{ $document->generic_name_cvs }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="generic-name">Generic Name</label>
+                                    <input type="text" name="generic_name_cvs" value="{{ $document->generic_name_cvs }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="brand-name">Brand Name</label>
-                                        <input type="text" name="brand_name_cvs" value="{{ $document->brand_name_cvs }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="brand-name">Brand Name</label>
+                                    <input type="text" name="brand_name_cvs" value="{{ $document->brand_name_cvs }}">
                                 </div>
-
-                                <div class="col-12 sub-head">
-                                   
-                                      <div class="field-title">Label Claim</div>
-
-                                    
-
-                                    <div class="group-input">
-                                        <textarea name="label_claim_cvs" id="label_claim_cvs"
-                                            class="froala-editor">{{ old('label_claim_cvs', $document->label_claim_cvs ?? '') }}</textarea>
-                                    </div>
-
-                                    @foreach ($history as $tempHistory)
-                                        @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                            @php
-                                                $users_name = DB::table('users')
-                                                    ->where('id', $tempHistory->user_id)
-                                                    ->value('name');
-                                            @endphp
-
-                                            <p style="color: blue">
-                                                Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                            </p>
-
-                                            <input
-                                                class="input-field"
-                                                style="background: #ffff0061; color: black;"
-                                                type="text"
-                                                value="{{ $tempHistory->comment }}"
-                                                disabled
-                                            >
-                                        @endif
-                                    @endforeach
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="product-code">Product Code</label>
-                                        <input type="text" name="product_code_cvs" value="{{ $document->product_code_cvs }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="storage-condition">Storage Condition</label>
-                                        <input type="text" name="storage_condition_cvs" value="{{ $document->storage_condition_cvs }}">
-                                    </div>
-                                </div>
-   
-                                <div class="col-12 sub-head">
-                                  
-
-                                      <div class="field-title">Sample Quantity for Analysis</div>
-
-                                    <div class="group-input">
-                                        <textarea name="sample_quantity_cvs" id="sample_quantity_cvs"
-                                            class="froala-editor">{{ old('sample_quantity_cvs', $document->sample_quantity_cvs ?? '') }}</textarea>
-                                    </div>
-
-                                    @foreach ($history as $tempHistory)
-                                        @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                            @php
-                                                $users_name = DB::table('users')
-                                                    ->where('id', $tempHistory->user_id)
-                                                    ->value('name');
-                                            @endphp
-
-                                            <p style="color: blue">
-                                                Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                            </p>
-
-                                            <input
-                                                class="input-field"
-                                                style="background: #ffff0061; color: black;"
-                                                type="text"
-                                                value="{{ $tempHistory->comment }}"
-                                                disabled
-                                            >
-                                        @endif
-                                    @endforeach
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="reserve-sample">Reserve Sample Quantity</label>
-                                        <input type="text" name="reserve_sample_cvs" value="{{ $document->reserve_sample_cvs }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="custom-sample">Custom Sample</label>
-                                        <input type="text" name="custom_sample_cvs" value="{{ $document->custom_sample_cvs }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="reference">Reference</label>
-                                        <input type="text" name="reference_cvs" value="{{ $document->reference_cvs }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="sampling-instructions">Sampling Instructions, Warnings, and Precautions</label>
-                                        <input type="text" name="sampling_instructions_cvs" value="{{ $document->sampling_instructions_cvs }}">
-                                    </div>
-                                </div>
-
-    
-                        <div class="col-12 sub-head">
-                            
-                         <div class="field-title">Specification</div>
-                           
-
-                            <div class="group-input">
-                                <textarea name="cvs_specificationGrid" id="cvs_specificationGrid"
-                                    class="froala-editor">{{ old('cvs_specificationGrid', $document->cvs_specificationGrid ?? '') }}</textarea>
                             </div>
 
-                            @foreach ($history as $tempHistory)
-                                @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                    @php
-                                        $users_name = DB::table('users')
-                                            ->where('id', $tempHistory->user_id)
-                                            ->value('name');
-                                    @endphp
+                            <div class="col-12 sub-head">
+                                
+                                <div class="field-title">Label Claim</div>
 
-                                    <p style="color: blue">
-                                        Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                    </p>
+                                <div class="group-input">
+                                    <textarea name="label_claim_cvs" id="label_claim_cvs"
+                                        class="froala-editor">{{ old('label_claim_cvs', $document->label_claim_cvs ?? '') }}</textarea>
+                                </div>
 
-                                    <input
-                                        class="input-field"
-                                        style="background: #ffff0061; color: black;"
-                                        type="text"
-                                        value="{{ $tempHistory->comment }}"
-                                        disabled
-                                    >
-                                @endif
-                            @endforeach
-                        </div>
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
+                                        @php
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
+                                        @endphp
 
-                        <script>
-                            $(document).ready(function() {
-                                // Add new row in Specification Validation table
-                                $('#specification_validation_add_cvs').click(function(e) {
-                                    e.preventDefault();
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
 
-                                    function generateSpecificationRow(serialNumber) {
-                                        return (
-                                            '<tr>' +
-                                            '<td><input disabled type="text" name="specification_validation_details_cvs[' + serialNumber +
-                                            '][serial]" value="' + (serialNumber + 1) + '"></td>' +
-                                            '<td><input type="text" name="specification_validation_details_cvs[' + serialNumber + '][test]"></td>' +
-                                            '<td><input type="text" name="specification_validation_details_cvs[' + serialNumber + '][specification]"></td>' +
-                                            '<td><input type="text" name="specification_validation_details_cvs[' + serialNumber + '][reference]"></td>' +
-                                            '<td><button type="button" class="removeRowBtn">Remove</button></td>' +
-                                            '</tr>'
-                                        );
-                                    }
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="product-code">Product Code</label>
+                                    <input type="text" name="product_code_cvs" value="{{ $document->product_code_cvs }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="storage-condition">Storage Condition</label>
+                                    <input type="text" name="storage_condition_cvs" value="{{ $document->storage_condition_cvs }}">
+                                </div>
+                            </div>
 
-                                    var tableBody = $('#specification_validation_details_cvs tbody');
-                                    var rowCount = tableBody.children('tr').not('.no-data').length;
+                            <div class="col-12 sub-head">
 
-                                    // Remove "No data found" row if it exists
-                                    if (rowCount === 0) {
-                                        tableBody.find('.no-data').remove();
-                                        rowCount = 0; // Start count from 0 if no rows exist
-                                    }
+                                <div class="field-title">Sample Quantity for Analysis</div>
 
-                                    var newRow = generateSpecificationRow(rowCount);
-                                    tableBody.append(newRow);
+                                <div class="group-input">
+                                    <textarea name="sample_quantity_cvs" id="sample_quantity_cvs"
+                                        class="froala-editor">{{ old('sample_quantity_cvs', $document->sample_quantity_cvs ?? '') }}</textarea>
+                                </div>
+
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
+                                        @php
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
+                                        @endphp
+
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
+
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="reserve-sample">Reserve Sample Quantity</label>
+                                    <input type="text" name="reserve_sample_cvs" value="{{ $document->reserve_sample_cvs }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="custom-sample">Custom Sample</label>
+                                    <input type="text" name="custom_sample_cvs" value="{{ $document->custom_sample_cvs }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="reference">Reference</label>
+                                    <input type="text" name="reference_cvs" value="{{ $document->reference_cvs }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="sampling-instructions">Sampling Instructions, Warnings, and Precautions</label>
+                                    <input type="text" name="sampling_instructions_cvs" value="{{ $document->sampling_instructions_cvs }}">
+                                </div>
+                            </div>
+
+    
+                            <div class="col-12 sub-head">
+                                
+                                <div class="field-title">Specification</div>
+                            
+
+                                <div class="group-input">
+                                    <textarea name="cvs_specificationGrid" id="cvs_specificationGrid"
+                                        class="froala-editor">{{ old('cvs_specificationGrid', $document->cvs_specificationGrid ?? '') }}</textarea>
+                                </div>
+
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
+                                        @php
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
+                                        @endphp
+
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
+
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
+
+                            <script>
+                                $(document).ready(function() {
+                                    // Add new row in Specification Validation table
+                                    $('#specification_validation_add_cvs').click(function(e) {
+                                        e.preventDefault();
+
+                                        function generateSpecificationRow(serialNumber) {
+                                            return (
+                                                '<tr>' +
+                                                '<td><input disabled type="text" name="specification_validation_details_cvs[' + serialNumber +
+                                                '][serial]" value="' + (serialNumber + 1) + '"></td>' +
+                                                '<td><input type="text" name="specification_validation_details_cvs[' + serialNumber + '][test]"></td>' +
+                                                '<td><input type="text" name="specification_validation_details_cvs[' + serialNumber + '][specification]"></td>' +
+                                                '<td><input type="text" name="specification_validation_details_cvs[' + serialNumber + '][reference]"></td>' +
+                                                '<td><button type="button" class="removeRowBtn">Remove</button></td>' +
+                                                '</tr>'
+                                            );
+                                        }
+
+                                        var tableBody = $('#specification_validation_details_cvs tbody');
+                                        var rowCount = tableBody.children('tr').not('.no-data').length;
+
+                                        // Remove "No data found" row if it exists
+                                        if (rowCount === 0) {
+                                            tableBody.find('.no-data').remove();
+                                            rowCount = 0; // Start count from 0 if no rows exist
+                                        }
+
+                                        var newRow = generateSpecificationRow(rowCount);
+                                        tableBody.append(newRow);
+                                    });
+
+                                    // Remove row in Specification Validation table
+                                    $(document).on('click', '.removeRowBtn', function() {
+                                        $(this).closest('tr').remove();
+
+                                        // Check if table is empty after deletion, add "No data found" row if so
+                                        if ($('#specification_validation_details_cvs tbody tr').length === 0) {
+                                            $('#specification_validation_details_cvs tbody').append('<tr class="no-data"><td colspan="5">No data found</td></tr>');
+                                        }
+                                    });
                                 });
-
-                                // Remove row in Specification Validation table
-                                $(document).on('click', '.removeRowBtn', function() {
-                                    $(this).closest('tr').remove();
-
-                                    // Check if table is empty after deletion, add "No data found" row if so
-                                    if ($('#specification_validation_details_cvs tbody tr').length === 0) {
-                                        $('#specification_validation_details_cvs tbody').append('<tr class="no-data"><td colspan="5">No data found</td></tr>');
-                                    }
-                                });
-                            });
-                        </script>
+                            </script>
 
                             <div class="group-input">
                                 <label for="revision-history">Revision History</label>
@@ -5081,147 +5040,143 @@
 
                 <!-- Inprocess Validation Specification -->
                 <div id="doc_IPS" class="tabcontent">
-                        <div class="orig-head">Inprocess Specification
-                        </div>
-                        <div class="input-fields">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="stp">Specification No<span class="text-danger">*</span></label>
+                    <div class="orig-head">Inprocess Specification
+                    </div>
+                    <div class="input-fields">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="stp">Specification No<span class="text-danger">*</span></label>
+                                    @php
+                                        $revisionNumber = $document->revised == 'Yes' ? str_pad($document->revised_doc, 2, '0', STR_PAD_LEFT) : '00';
+                                        $mfpstpNumber = "IPS/" . str_pad($document->record, 4, '0', STR_PAD_LEFT) . "-$revisionNumber";
+                                    @endphp
+                                    <input type="text" id="stp" name="stp_mfpstp_no" value="{{ $document->document_number }}" maxlength="255" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="generic-name">Product Name</label>
+                                    <input type="text" name="product_name_inps" value="{{ $document->product_name_inps }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="generic-name">Generic Name</label>
+                                    <input type="text" name="generic_name_inps" value="{{ $document->generic_name_inps }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="brand-name">Brand Name</label>
+                                    <input type="text" name="brand_name_inps" value="{{ $document->brand_name_inps }}">
+                                </div>
+                            </div>
+
+                            <div class="col-12 sub-head">
+                                
+                                    <div class="field-title">Label Claim</div>
+
+                                
+                                <div class="group-input">
+                                    <textarea name="label_claim_inps" id="label_claim_inps"
+                                        class="froala-editor">{{ old('label_claim_inps', $document->label_claim_inps ?? '') }}</textarea>
+                                </div>
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
                                         @php
-                                            $revisionNumber = $document->revised == 'Yes' ? str_pad($document->revised_doc, 2, '0', STR_PAD_LEFT) : '00';
-                                            $mfpstpNumber = "IPS/" . str_pad($document->record, 4, '0', STR_PAD_LEFT) . "-$revisionNumber";
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
                                         @endphp
-                                        <input type="text" id="stp" name="stp_mfpstp_no" value="{{ $document->document_number }}" maxlength="255" readonly>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="generic-name">Product Name</label>
-                                        <input type="text" name="product_name_inps" value="{{ $document->product_name_inps }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="generic-name">Generic Name</label>
-                                        <input type="text" name="generic_name_inps" value="{{ $document->generic_name_inps }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="brand-name">Brand Name</label>
-                                        <input type="text" name="brand_name_inps" value="{{ $document->brand_name_inps }}">
-                                    </div>
-                                </div>
-    
 
-                                <div class="col-12 sub-head">
-                                  
-                                      <div class="field-title">Label Claim</div>
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
 
-                                   
-                                    <div class="group-input">
-                                        <textarea name="label_claim_inps" id="label_claim_inps"
-                                            class="froala-editor">{{ old('label_claim_inps', $document->label_claim_inps ?? '') }}</textarea>
-                                    </div>
-                                    @foreach ($history as $tempHistory)
-                                        @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                            @php
-                                                $users_name = DB::table('users')
-                                                    ->where('id', $tempHistory->user_id)
-                                                    ->value('name');
-                                            @endphp
-
-                                            <p style="color: blue">
-                                                Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                            </p>
-
-                                            <input
-                                                class="input-field"
-                                                style="background: #ffff0061; color: black;"
-                                                type="text"
-                                                value="{{ $tempHistory->comment }}"
-                                                disabled
-                                            >
-                                        @endif
-                                    @endforeach
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="product-code">Product Code</label>
+                                    <input type="text" name="product_code_inps" value="{{ $document->product_code_inps }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="product-code">Product Code</label>
-                                        <input type="text" name="product_code_inps" value="{{ $document->product_code_inps }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="storage-condition">Storage Condition</label>
+                                    <input type="text" name="storage_condition_inps" value="{{ $document->storage_condition_inps }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="storage-condition">Storage Condition</label>
-                                        <input type="text" name="storage_condition_inps" value="{{ $document->storage_condition_inps }}">
-                                    </div>
+                            </div>
+
+                            <div class="col-12 sub-head">
+                                
+                                    <div class="field-title">Sample Quantity for Analysis</div>
+
+                                
+                                <div class="group-input">
+                                    <textarea name="sample_quantity_inps" id="sample_quantity_inps"
+                                        class="froala-editor">{{ old('sample_quantity_inps', $document->sample_quantity_inps ?? '') }}</textarea>
                                 </div>
 
-                                <div class="col-12 sub-head">
-                                    
-                                      <div class="field-title">Sample Quantity for Analysis</div>
+                                @foreach ($history as $tempHistory)
+                                    @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
+                                        @php
+                                            $users_name = DB::table('users')
+                                                ->where('id', $tempHistory->user_id)
+                                                ->value('name');
+                                        @endphp
 
-                                    
-                                    <div class="group-input">
-                                        <textarea name="sample_quantity_inps" id="sample_quantity_inps"
-                                            class="froala-editor">{{ old('sample_quantity_inps', $document->sample_quantity_inps ?? '') }}</textarea>
-                                    </div>
+                                        <p style="color: blue">
+                                            Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
+                                        </p>
 
-                                    @foreach ($history as $tempHistory)
-                                        @if ($tempHistory->activity_type == 'Procedure' && !empty($tempHistory->comment))
-                                            @php
-                                                $users_name = DB::table('users')
-                                                    ->where('id', $tempHistory->user_id)
-                                                    ->value('name');
-                                            @endphp
-
-                                            <p style="color: blue">
-                                                Modify by {{ $users_name }} at {{ $tempHistory->created_at }}
-                                            </p>
-
-                                            <input
-                                                class="input-field"
-                                                style="background: #ffff0061; color: black;"
-                                                type="text"
-                                                value="{{ $tempHistory->comment }}"
-                                                disabled
-                                            >
-                                        @endif
-                                    @endforeach
+                                        <input
+                                            class="input-field"
+                                            style="background: #ffff0061; color: black;"
+                                            type="text"
+                                            value="{{ $tempHistory->comment }}"
+                                            disabled
+                                        >
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="reserve-sample">Reserve Sample Quantity</label>
+                                    <input type="text" name="reserve_sample_inps" value="{{ $document->reserve_sample_inps }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="reserve-sample">Reserve Sample Quantity</label>
-                                        <input type="text" name="reserve_sample_inps" value="{{ $document->reserve_sample_inps }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="custom-sample">Custom Sample</label>
+                                    <input type="text" name="custom_sample_inps" value="{{ $document->custom_sample_inps }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="custom-sample">Custom Sample</label>
-                                        <input type="text" name="custom_sample_inps" value="{{ $document->custom_sample_inps }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="reference">Reference</label>
+                                    <input type="text" name="reference_inps" value="{{ $document->reference_inps }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="reference">Reference</label>
-                                        <input type="text" name="reference_inps" value="{{ $document->reference_inps }}">
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="group-input">
+                                    <label for="sampling-instructions">Sampling Instructions, Warnings, and Precautions</label>
+                                    <input type="text" name="sampling_instructions_inps" value="{{ $document->sampling_instructions_inps }}">
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-input">
-                                        <label for="sampling-instructions">Sampling Instructions, Warnings, and Precautions</label>
-                                        <input type="text" name="sampling_instructions_inps" value="{{ $document->sampling_instructions_inps }}">
-                                    </div>
-                                </div>
-
+                            </div>
 
                             <div class="col-12 sub-head">
                                
-                                  <div class="field-title">Specification</div>
-
-                               
+                                <div class="field-title">Specification</div>
 
                                 <div class="group-input">
                                     <textarea name="ips_specificationGrid" id="ips_specificationGrid"
@@ -5447,7 +5402,7 @@
                                     }
                                 }
                             </script>
-                         </div>
+                        </div>
                     </div>
                     <div class="button-block">
                         <button type="submit" value="save" name="submit" id="DocsaveButton"
@@ -5742,139 +5697,134 @@
                         </div>
                     </div>
 
-                    <input type="hidden"
-                        id="deleted_PacValRepfile_attach"
-                        name="deleted_PacValRepfile_attach"
-                        value="">
+                    <input type="hidden" id="deleted_PacValRepfile_attach" name="deleted_PacValRepfile_attach" value="">
 
                     <script>
 
-                    document.addEventListener('DOMContentLoaded',function(){
+                        document.addEventListener('DOMContentLoaded',function(){
 
-                        document.querySelectorAll('.remove-file-pacvalreport').forEach(function(btn){
+                            document.querySelectorAll('.remove-file-pacvalreport').forEach(function(btn){
 
-                            btn.addEventListener('click',function(){
+                                btn.addEventListener('click',function(){
 
-                                const fileName=this.dataset.fileName;
+                                    const fileName=this.dataset.fileName;
 
-                                const container=this.closest('.file-container');
+                                    const container=this.closest('.file-container');
 
-                                if(!container) return;
+                                    if(!container) return;
 
-                                container.style.display='none';
+                                    container.style.display='none';
 
-                                const hidden=container.querySelector('input[type="hidden"]');
+                                    const hidden=container.querySelector('input[type="hidden"]');
 
-                                if(hidden){
-                                    hidden.remove();
-                                }
+                                    if(hidden){
+                                        hidden.remove();
+                                    }
 
-                                const deleted=document.getElementById('deleted_PacValRepfile_attach');
+                                    const deleted=document.getElementById('deleted_PacValRepfile_attach');
 
-                                let files=deleted.value
-                                    ? deleted.value.split(',')
-                                    : [];
+                                    let files=deleted.value
+                                        ? deleted.value.split(',')
+                                        : [];
 
-                                if(!files.includes(fileName)){
-                                    files.push(fileName);
-                                }
+                                    if(!files.includes(fileName)){
+                                        files.push(fileName);
+                                    }
 
-                                deleted.value=files.join(',');
+                                    deleted.value=files.join(',');
+
+                                });
 
                             });
 
                         });
 
-                    });
 
+                        function validatePacValReportFiles(input){
 
-                    function validatePacValReportFiles(input){
+                            const allowedExtensions=[
+                                'pdf',
+                                'jpg',
+                                'jpeg',
+                                'png'
+                            ];
 
-                        const allowedExtensions=[
-                            'pdf',
-                            'jpg',
-                            'jpeg',
-                            'png'
-                        ];
+                            const allowedMimeTypes=[
+                                'application/pdf',
+                                'image/jpeg',
+                                'image/png'
+                            ];
 
-                        const allowedMimeTypes=[
-                            'application/pdf',
-                            'image/jpeg',
-                            'image/png'
-                        ];
+                            const files=Array.from(input.files);
 
-                        const files=Array.from(input.files);
+                            if(files.length===0){
+                                return;
+                            }
 
-                        if(files.length===0){
-                            return;
+                            for(const file of files){
+
+                                const ext=file.name.split('.').pop().toLowerCase();
+
+                                if(
+                                    !allowedExtensions.includes(ext) ||
+                                    !allowedMimeTypes.includes(file.type)
+                                ){
+
+                                    Swal.fire({
+                                        icon:'error',
+                                        title:'Invalid File',
+                                        text:'Only PDF, JPG, JPEG and PNG files are allowed.',
+                                        confirmButtonText:'OK'
+                                    });
+
+                                    input.value='';
+                                    return;
+                                }
+
+                            }
+
+                            addPacValReportFiles(input,'packing_validationReport');
+
                         }
 
-                        for(const file of files){
 
-                            const ext=file.name.split('.').pop().toLowerCase();
+                        function addPacValReportFiles(input,listId){
 
-                            if(
-                                !allowedExtensions.includes(ext) ||
-                                !allowedMimeTypes.includes(file.type)
-                            ){
+                            const fileList=document.getElementById(listId);
 
-                                Swal.fire({
-                                    icon:'error',
-                                    title:'Invalid File',
-                                    text:'Only PDF, JPG, JPEG and PNG files are allowed.',
-                                    confirmButtonText:'OK'
+                            for(const file of input.files){
+
+                                const fileContainer=document.createElement('h6');
+
+                                fileContainer.classList.add(
+                                    'file-container',
+                                    'text-dark'
+                                );
+
+                                fileContainer.style.backgroundColor='rgb(243,242,240)';
+
+                                const fileText=document.createElement('b');
+                                fileText.textContent=file.name;
+
+                                const remove=document.createElement('a');
+                                remove.type='button';
+
+                                remove.innerHTML='<i class="fa-solid fa-circle-xmark" style="color:red;font-size:20px;"></i>';
+
+                                remove.addEventListener('click',function(){
+                                    fileContainer.remove();
                                 });
 
-                                input.value='';
-                                return;
+                                fileContainer.appendChild(fileText);
+                                fileContainer.appendChild(remove);
+
+                                fileList.appendChild(fileContainer);
+
                             }
 
                         }
 
-                        addPacValReportFiles(input,'packing_validationReport');
-
-                    }
-
-
-                    function addPacValReportFiles(input,listId){
-
-                        const fileList=document.getElementById(listId);
-
-                        for(const file of input.files){
-
-                            const fileContainer=document.createElement('h6');
-
-                            fileContainer.classList.add(
-                                'file-container',
-                                'text-dark'
-                            );
-
-                            fileContainer.style.backgroundColor='rgb(243,242,240)';
-
-                            const fileText=document.createElement('b');
-                            fileText.textContent=file.name;
-
-                            const remove=document.createElement('a');
-                            remove.type='button';
-
-                            remove.innerHTML='<i class="fa-solid fa-circle-xmark" style="color:red;font-size:20px;"></i>';
-
-                            remove.addEventListener('click',function(){
-                                fileContainer.remove();
-                            });
-
-                            fileContainer.appendChild(fileText);
-                            fileContainer.appendChild(remove);
-
-                            fileList.appendChild(fileContainer);
-
-                        }
-
-                    }
-
                     </script>
-
-
 
                 </div>
             </div>
@@ -5998,9 +5948,6 @@
             </div>
 
 
-            <!--  -->
-
-
                 <div id="doc-CASP" class="tabcontent">
                     <div class="orig-head">
                     Compressed Air System Protocol
@@ -6074,10 +6021,7 @@
                             </div>
                         </div>
 
-                        <input type="hidden"
-                            id="deleted_compressed_air_sys_protocol"
-                            name="deleted_compressed_air_sys_protocol"
-                            value="">
+                        <input type="hidden" id="deleted_compressed_air_sys_protocol" name="deleted_compressed_air_sys_protocol" value="">
 
 
                         <script>
@@ -6123,18 +6067,9 @@
 
                                 function validateAttachCompNitrogen(input){
 
-                                    const allowedExtensions=[
-                                        'pdf',
-                                        'jpg',
-                                        'jpeg',
-                                        'png'
-                                    ];
+                                    const allowedExtensions=['pdf', 'jpg', 'jpeg', 'png'];
 
-                                    const allowedMimeTypes=[
-                                        'application/pdf',
-                                        'image/jpeg',
-                                        'image/png'
-                                    ];
+                                    const allowedMimeTypes=['application/pdf', 'image/jpeg', 'image/png'];
 
                                     const files=Array.from(input.files);
 
@@ -6151,12 +6086,7 @@
                                             !allowedMimeTypes.includes(file.type)
                                         ){
 
-                                            Swal.fire({
-                                                icon:'error',
-                                                title:'Invalid File',
-                                                text:'Only PDF, JPG, JPEG and PNG files are allowed.',
-                                                confirmButtonText:'OK'
-                                            });
+                                            Swal.fire({icon:'error', title:'Invalid File', text:'Only PDF, JPG, JPEG and PNG files are allowed.', confirmButtonText:'OK'});
 
                                             input.value='';
 
@@ -6178,10 +6108,7 @@
 
                                         let fileContainer=document.createElement('h6');
 
-                                        fileContainer.classList.add(
-                                            'file-container',
-                                            'text-dark'
-                                        );
+                                        fileContainer.classList.add('file-container', 'text-dark');
 
                                         fileContainer.style.backgroundColor='rgb(243,242,240)';
 
@@ -6211,10 +6138,10 @@
                             <button type="button" class="backButton" onclick="previousStep()">Back</button>
                             <button type="button" class="nextButton" onclick="nextStep()">Next</button>
                         </div>
-                 </div>
+                </div>
 
 
-            {{-- bill of material tabs --}}
+                {{-- bill of material tabs --}}
 
                 <div id="doc-billofmaterial" class="tabcontent">
                     <div class="orig-head">
@@ -6280,10 +6207,7 @@
                                 </div>
                             </div>
 
-                            <input type="hidden"
-                                id="deleted_billMatrial"
-                                name="deleted_billMatrial"
-                                value="">
+                            <input type="hidden" id="deleted_billMatrial" name="deleted_billMatrial" value="">
 
                             <script>
 
@@ -6418,7 +6342,6 @@
                 </div>
 
 
-
                 {{-- batch manifacturing  of material tabs --}}
 
                 <div id="doc-manufacturingRecord" class="tabcontent">
@@ -6460,7 +6383,7 @@
                                                         data-file-name="{{ $file }}">
                                                             <i class="fa-solid fa-circle-xmark"
                                                             style="color:red;font-size:20px;"></i>
-                                                        </a>
+                                                        </a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
 
                                                         <input type="hidden"
                                                             name="existing_batchManufacturingBmr[]"
@@ -6479,14 +6402,7 @@
                                                 Add
                                             </label>
 
-                                            <input
-                                                type="file"
-                                                id="batchManufacturingBmr_id"
-                                                name="batchManufacturingBmr[]"
-                                                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                                                onchange="validateBatchManufacturingBmrFiles(this)"
-                                                multiple
-                                                hidden  {{ $isReadOnlyattachemnt  ? 'disabled' : '' }} >
+                                            <input type="file" id="batchManufacturingBmr_id" name="batchManufacturingBmr[]" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onchange="validateBatchManufacturingBmrFiles(this)" multiple hidden  {{ $isReadOnlyattachemnt  ? 'disabled' : '' }} >
 
                                         </div>
 
