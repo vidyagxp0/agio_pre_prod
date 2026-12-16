@@ -235,6 +235,7 @@
                          <table class="fl-table">
                             <thead>
                                 <tr>
+                                    <th style="width: 15%">Record ID</th>
                                     <th style="width: 20%">Document Name</th>
                                     <th style="width: 12%">Document Number</th>
                                    
@@ -247,6 +248,7 @@
                             </thead>
                             <tbody>
                                 <tr>
+                                    <td> {{ Helpers::record($document->id) }}</td>
                                     <td>{{ $document->document_name ?? 'N/A' }}</td>
                                     <td>{{ $documentNumber }}</td>
                                   

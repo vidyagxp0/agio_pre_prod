@@ -195,7 +195,7 @@
                         <div class="grid-block">
                             <div class="group-input">
                                 <label for="scope">Process</label>
-                                <select id="scope" name="form">
+                                <!-- <select id="scope" name="form">
                                     <option value="">All Records</option>
                                      @php
                                          if (!isset($uniqueProcessNames)) {
@@ -203,13 +203,46 @@
                                          }
                                      @endphp
                                      @foreach ($uniqueProcessNames as $ultraprocess)
-                                         <option value={{ $ultraprocess }}>{{ $ultraprocess }}</option>
+                                         <option value="{{ $ultraprocess }}">{{ $ultraprocess }}</option>
                                      @endforeach
-                                </select>
+                                </select> -->
+
+                                <select id="dash_scope">
+                                <option value="">All Records</option>
+                                @php
+                                    // key = row ka type (same rehna chahiye), value = dropdown me dikhne wala naam
+                                    $processOptions = [
+                                'Action-Item' => 'Action Item',
+                                'Audit-Program' => 'Audit Program',
+                              'Capa' => 'CAPA',
+                                'Change-Control' => 'Change Control',
+                                'Change Proposal And Justification' => 'Change Proposal And Justification',
+                               'Deviation' => 'Deviation',
+                                'ERRATA' => 'Errata',
+                                'Effectiveness-Check' => 'Effectiveness Check',
+                                'Extension' => 'Extension',
+                                'External-Audit' => 'External Audit',
+                                'Incident' => 'Incident',
+                                'Internal-Audit' => 'Internal Audit',
+                                'Lab-Incident' => 'Lab Incident',
+                                'Management-Review' => 'Management Review',
+                                'Market Complaint' => 'Market Complaint',
+                                'Observation' => 'Observation',
+                                'OOS/OOT' => 'OOS/OOT',
+                                'Out Of Calibration' => 'Out Of Calibration',
+                                'Resampling' => 'Resampling',
+                                'risk-assesment' => 'Risk Assessment',
+                                'Root-Cause-Analysis' => 'Root Cause Analysis',
+                            ];
+                                @endphp
+                                @foreach ($processOptions as $value => $label)
+                                    <option value="{{ $value }}">{{ $label }}</option>
+                                @endforeach
+                            </select>
                             </div>
                             <div class="group-input">
                                 <label for="query">Criteria</label>
-                                <select id="query" name="stage">
+                               <select id="dash_query">  
                                     <option value="">All Records</option>
                                     <option value="Closed">Closed Records</option>
                                     <option value="Opened">Opened Records</option>
@@ -375,16 +408,13 @@
                                             'Capa' => 'capas',
                                             'CAPA' => 'capas',
                                             'OOS/OOT' => 'o_o_s',
-                                            'OOT' => 'ootcs',
                                             'ERRATA' => 'errata',
                                             'Management-Review' => 'management_reviews',
                                             'Deviation' => 'deviations',
                                             'Failure Investigation' => 'failure_investigations',
                                             'Root-Cause-Analysis' => 'root_cause_analyses',
                                             'Resampling' => 'resamplings',
-                                            'Non Conformance' => 'non_conformances',
-                                            'OOS Microbiology' => 'oos_micros',
-                                        ];
+                                           ];
 
                                         $sortedDashboardData = collect($tablesData)
                                             ->sortByDesc('date_open')
@@ -677,7 +707,8 @@ foreach ($parentIdsByTable as $parentTable => $parentIds) {
                                             $userHasAllowedRole = in_array(1, $userRoles);
                                         @endphp
 
-                                        <tr>
+                                      <tr class="record-row" data-type="{{ $datas->type }}" data-stage="{{ $datas->stage }}">
+    
                                                     <td>
                                                         @if ($datas->type == 'Change-Control')
                                                             <a href="{{ route('CC.show', $datas->id) }}"
@@ -1048,7 +1079,7 @@ foreach ($parentIdsByTable as $parentTable => $parentIds) {
                                                                     </div>
                                                                 </a>
                                                             @endif
-                                                         @elseif($datas->type == 'CAPA')
+                                                         @elseif($datas->type == 'Capa')
                                                             <a href="{{ route('capashow', $datas->id) }}"
                                                               style="display: inline-block; 
                                                         padding: 6px 12px; 
@@ -1466,6 +1497,70 @@ foreach ($parentIdsByTable as $parentTable => $parentIds) {
         </script>
         <script type='text/javascript'>
             $(document).ready(function() {
+
+
+            // DB ke process name aur row ke type me jahan spelling alag hai
+const aliases = {
+    cc: 'changecontrol',
+    riskassessment: 'riskassesment',
+    riskmanagement: 'riskassesment',
+    rca: 'rootcauseanalysis',
+    ooschemical: 'oosoot',
+    oos: 'oosoot',
+    ooc: 'outofcalibration',
+    changeproposaljustification: 'changeproposalandjustification'
+};
+
+function normalize(text) {
+    const key = String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return aliases[key] || key;
+}
+
+function applyFilter() {
+    const process = normalize($('#dash_scope').val());
+    const criteria = $('#dash_query').val();
+    const $rows = $('#searchTable tr.record-row');
+    let visible = 0;
+
+    $rows.each(function () {
+        const type = normalize($(this).attr('data-type'));
+        const stage = String($(this).attr('data-stage') || '').trim().toLowerCase();
+
+        // exact match: "incident" me "labincident" nahi aayega
+        const processMatch = !process || type === process;
+
+        let criteriaMatch = true;
+        if (criteria === 'Opened') criteriaMatch = stage === 'opened';
+        if (criteria === 'Closed') criteriaMatch = stage.startsWith('close') && !stage.includes('cancel');
+        if (criteria === 'Cancelled') criteriaMatch = stage.includes('cancel');
+
+        const show = processMatch && criteriaMatch;
+        $(this).toggle(show);
+        if (show) visible++;
+    });
+
+    $('#noRecordRow').remove();
+    if ($rows.length && visible === 0) {
+        $('#searchTable').append('<tr id="noRecordRow"><td colspan="10" style="text-align:center;">No records found</td></tr>');
+    }
+}
+
+$('#dash_scope, #dash_query').on('change', applyFilter);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 // Dynamic lazy loader for loading remaining records
                 const urlParams = new URLSearchParams(window.location.search);
                 const limit = urlParams.get('limit');

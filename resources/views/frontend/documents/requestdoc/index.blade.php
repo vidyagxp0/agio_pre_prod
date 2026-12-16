@@ -127,7 +127,7 @@
                                 <table class="table table-bordered request-document-table">
                                     <thead>
                                         <tr>
-                                            <th class="sr-no">Sr. No.</th>
+                                            <th class="sr-no">Record Id</th>
                                             <th class="request-id">Request ID</th>
                                             <th class="document-number">Document Number</th>
                                             <th class="request-by">Request By</th>
@@ -147,7 +147,7 @@
                                                 data-document-number="{{ $requestDocument->document_number }}"
                                                 data-request-by="{{ $requestDocument->request_by_name }}"
                                                 data-status="{{ $requestDocument->status ?? 'Opened' }}">
-                                                <td class="sr-no">{{ $loop->remaining + 1 }}</td>
+                                                <td class="sr-no">{{ Helpers::record($loop->remaining + 1) }}</td>
                                                 <td class="request-id">
                                                     <a href="{{ route('document-request.show', $requestDocument->id) }}">
                                                         {{ $requestDocument->request_id }}

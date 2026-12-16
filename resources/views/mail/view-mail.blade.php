@@ -261,13 +261,14 @@
 
                               @if(isset($data->form_type) && $data->form_type == 'Document Issuance Request')
 
-                                    <tr>
-                                        <th style="width: 15%">Request ID</th>
-                                        <th style="width: 20%">Request By</th>
-                                        <th style="width: 25%">Request Department</th>
-                                        <th style="width: 20%">Request To</th>
-                                        <th style="width: 20%">Number of Copies</th>
-                                        <th style="width: 20%">Reason</th>
+                                   <tr>
+                                        <th style="width: 10%">Record ID</th>
+                                        <th style="width: 12%">Request ID</th>
+                                        <th style="width: 14%">Request By</th>
+                                        <th style="width: 19%">Request Department</th>
+                                        <th style="width: 14%">Request To</th>
+                                        <th style="width: 14%">Number of Copies</th>
+                                        <th style="width: 17%">Reason</th>
                                     </tr>
 
                                 @else
@@ -288,6 +289,7 @@
                                 
                                 @if(isset($data->form_type) && $data->form_type == 'Document Issuance Request')
                                     <tr>
+                                         <td>{{ Helpers::record($data->id) }}</td>
                                         <td>{{ $data->request_id }}</td>
                                         <td>{{ Helpers::getInitiatorName($data->request_by) }}</td>
                                         <td>{{ $data->department }}</td>
