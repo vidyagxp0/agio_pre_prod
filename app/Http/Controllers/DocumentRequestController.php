@@ -50,7 +50,10 @@ class DocumentRequestController extends Controller
     
     public function create()
     {
-        $documents = Document::select('id', 'document_number')
+        // $documents = Document::select('id', 'document_number')->orderBy('document_number', 'asc')->get();
+        $documents = Document::select('id', 'document_number', 'status', 'stage')
+            ->where('status', 'Effective')
+            ->where('stage', 11)
             ->orderBy('document_number', 'asc')
             ->get();
 
@@ -58,9 +61,7 @@ class DocumentRequestController extends Controller
 
         $record = $lastRecord ? $lastRecord->record + 1 : 1;
 
-        return view(
-            'frontend.documents.requestdoc.create_req',
-            compact('documents', 'record')
+        return view('frontend.documents.requestdoc.create_req', compact('documents', 'record')
         );
     }
 
@@ -72,10 +73,7 @@ class DocumentRequestController extends Controller
 
         $initiationDate = Carbon::now();
 
-        $requestId =
-            $initiationDate->format('dmy')
-            . '-T'
-            . str_pad($record, 3, '0', STR_PAD_LEFT);
+        $requestId = $initiationDate->format('dmy') . str_pad($record, 3, '0', STR_PAD_LEFT);
 
         $data = new DocumentRequest();
 
@@ -99,7 +97,6 @@ class DocumentRequestController extends Controller
         $data->form_type = 'Document Issuance Request';
         
         $data->stage = 1;
-
 
         $data->save();
 
@@ -146,7 +143,6 @@ class DocumentRequestController extends Controller
             $audit->save();
         }
 
-
         toastr()->success('Document Request created successfully');
 
         return redirect('/document-request-list');
@@ -162,7 +158,6 @@ class DocumentRequestController extends Controller
         }
 
         $documents = Document::orderBy('id', 'desc')->get();
-
 
         return view('frontend.documents.requestdoc.view_req', compact('data', 'documents')
         );
@@ -193,18 +188,16 @@ class DocumentRequestController extends Controller
 
 
         // Document
-            if ($lastopenState->document_id != $data->document_id || !empty($request->document_id_comment)) {
+        if ($lastopenState->document_id != $data->document_id || !empty($request->document_id_comment)) {
 
             $history = new DocumentRequestAuditTrial();
 
             $history->document_request_id = $id;
             $history->activity_type = 'Document';
 
-            $history->previous = Document::where('id', $lastopenState->document_id)
-                ->value('document_name');
+            $history->previous = Document::where('id', $lastopenState->document_id)->value('document_name');
 
-            $history->current = Document::where('id', $data->document_id)
-                ->value('document_name');
+            $history->current = Document::where('id', $data->document_id)->value('document_name');
 
             $history->comment = $request->document_id_comment;
             $history->user_id = Auth::id();
@@ -459,7 +452,6 @@ class DocumentRequestController extends Controller
                 return back();
             }
 
-
             if ($data->stage == 2) {
 
                 if (empty($data->comment))
@@ -509,36 +501,7 @@ class DocumentRequestController extends Controller
                 } else {
                     $history->action_name = 'Update';
                 }
-                $history->save();
-
-
-                //  $list = Helpers::getQAUserList($data->division_id);
-
-                //         foreach ($list as $u) {
-                //             $email = Helpers::getUserEmail($u->user_id);
-                        
-                //             if ($email !== null) {
-                //                 try {
-                //                     $DataEmail = [
-                //                         'data' => $data,
-                //                         'site' => "Document Issuance Request",
-                //                         'history' => "Approved",
-                //                         'process' => 'Document Issuance Request',
-                //                         'comment' => $request->comment,
-                //                         'user'=> Auth::user()->name
-                //                     ];
-
-                //                     SendMail::dispatch($DataEmail, $email, $data, 'Document Issuance Request');
-
-                //                 } catch (\Exception $e) {
-                //                     \Log::error('Mail Error: ' . $e->getMessage());
-                //                 }
-                //             }
-                //         }
-
-
-                // Get QA Users
-                  
+                $history->save();                  
 
              // Get QA Users of Document Issuance Request process
                 $qaUsers = Helpers::getQAUserList($data->division_id);
@@ -630,10 +593,8 @@ class DocumentRequestController extends Controller
                 }
                 $history->save();
 
-
              
-
-              $list = Helpers::getQAUserList($data->division_id);
+                $list = Helpers::getQAUserList($data->division_id);
 
                 foreach ($list as $u) {
 
@@ -671,7 +632,6 @@ class DocumentRequestController extends Controller
                 return back();
             }
 
-
         } else {
             toastr()->error('E-signature Not match');
             return back();
@@ -686,7 +646,6 @@ class DocumentRequestController extends Controller
             $data = DocumentRequest::find($id);
             $lastDocument = DocumentRequest::find($id);
 
-            
             if ($data->stage == 2) {
             
                 $data->stage = "1";
@@ -695,19 +654,10 @@ class DocumentRequestController extends Controller
                 $data->stagebackfirst_on = Carbon::now()->format('d-M-Y');
                 $data->stagebackfirst_comment = $request->comment;
 
-
-
-
-
-
-
-
-                ///
-
                 $history = new DocumentRequestAuditTrial();
                 $history->document_request_id = $id;
 
-                 $history->previous = "Not Applicable";
+                $history->previous = "Not Applicable";
                 $history->activity_type = 'Not Applicable';
                 $history->current = "Not Applicable";
                 $history->comment = $request->comment;
@@ -723,7 +673,6 @@ class DocumentRequestController extends Controller
               
                 $history->save();
                 
-
                 // Get Request By user email
                     $email = Helpers::getUserEmail($data->request_by);
 
@@ -767,7 +716,6 @@ class DocumentRequestController extends Controller
         if ($request->username == Auth::user()->emp_code && Hash::check($request->password, Auth::user()->password)) {
             $data = DocumentRequest::find($id);
             $lastDocument = DocumentRequest::find($id);
-
             
             if ($data->stage == 1) {
             
@@ -777,84 +725,26 @@ class DocumentRequestController extends Controller
                 $data->stagecancelfirst_on = Carbon::now()->format('d-M-Y');
                 $data->stagecancelfirst_comment = $request->comment;
 
-
-
-
-
-
-
-
-                ///
-
                 $history = new DocumentRequestAuditTrial();
-               
+                
+                $history->action = "Cancel";
+                $history->document_request_id = $id;
+                $history->activity_type = 'Activity Log';
+                $history->current = $data->stagecancelfirstby;
+                $history->comment = $request->comment;
+                $history->user_id = Auth::user()->id;
+                $history->user_name = Auth::user()->name;
+                $history->user_role = RoleGroup::where('id', Auth::user()->role)->value('name');
+                $history->origin_state = $lastDocument->status;
+                $history->change_to = "Cancelled";
+                $history->change_from = $lastDocument->status;
+                $history->stage = "Cancelled";
+                $history->save();
 
-             $history->action = "Cancel";
-            $history->document_request_id = $id;
-            $history->activity_type = 'Activity Log';
-            $history->current = $data->stagecancelfirstby;
-            $history->comment = $request->comment;
-            $history->user_id = Auth::user()->id;
-            $history->user_name = Auth::user()->name;
-            $history->user_role = RoleGroup::where('id', Auth::user()->role)->value('name');
-            $history->origin_state = $lastDocument->status;
-            $history->change_to = "Cancelled";
-            $history->change_from = $lastDocument->status;
-            $history->stage = "Cancelled";
-            $history->save();
-
-
-
-            //  $list = Helpers::getInitiatorName($data->division_id);
-            
-             
-            //     foreach ($list as $u) {
-
-            //         $email = Helpers::getUserEmail($u->user_id);
-
-            //         if ($email !== null) {
-
-            //             try {
-
-            //                 $DataEmail = [
-            //                     'data' => $data,
-            //                     'site' => "Document Issuance Request",
-            //                     'history' => "Approved",
-            //                     'process' => 'Document Issuance Request',
-            //                     'comment' => $request->comment,
-            //                     'user' => Auth::user()->name
-            //                 ];
-
-            //                 SendMail::dispatch(
-            //                     $DataEmail,
-            //                     $email,
-            //                     $data,
-            //                     'Document Issuance Request'
-            //                 );
-
-            //             } catch (\Exception $e) {
-
-            //                 \Log::error('Mail Error: ' . $e->getMessage());
-
-            //             }
-            //         }
-            //     }
-
-
-
-            $qaUsers = Helpers::getQAUserList($data->division_id);
+                $qaUsers = Helpers::getQAUserList($data->division_id);
 
                 // Combine QA users + Request By
-                $recipientUserIds = collect($qaUsers)
-                    ->pluck('user_id')
-
-                    // Add Request By user
-                    ->push($data->request_by)
-
-                    // Remove null, empty and duplicate IDs
-                    ->filter()
-                    ->unique()
-                    ->values();
+                $recipientUserIds = collect($qaUsers)->pluck('user_id')->push($data->request_by)->filter()->unique()->values();
 
                 // Send mail to all recipients
                 foreach ($recipientUserIds as $userId) {
@@ -891,12 +781,6 @@ class DocumentRequestController extends Controller
                     }
                 }
 
-            // Get Request By user email
-            
-
-               
-               
-
                 $data->update();
                 return back();
             }
@@ -907,13 +791,13 @@ class DocumentRequestController extends Controller
     {
        
         $audit = DocumentRequestAuditTrial::where('document_request_id', $id)->orderByDesc('id')->paginate(5);
-        //  dd($audit);
+        
         $today = Carbon::now()->format('d-m-y');
         $document = DocumentRequest::where('id', $id)->first();
-        // dd($document);/
+        
         $document->initiator = User::where('id', $document->initiator)->value('name');
         $users = User::all();
-        // dd($document);
+        
         return view('frontend.documents.requestdoc.auditTrial', compact('audit', 'document', 'today', 'users'));
     }
 

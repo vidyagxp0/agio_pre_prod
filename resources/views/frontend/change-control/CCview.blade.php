@@ -679,13 +679,9 @@
                                                 <div class="group-input">
                                                     <label for="rls">Record Number</label>
                                           
-
-
-
                                                     <input type="hidden" name="record_number">
 
-                                                <input disabled type="text"
-                                                    value="{{ Helpers::getDivisionName($data->division_id) }}/CC/{{ date('Y') }}/{{ str_pad($data->record, 4, '0', STR_PAD_LEFT) }}">
+                                                    <input disabled type="text" value="{{ Helpers::getDivisionName($data->division_id) }}/CC/{{ date('Y') }}/{{ str_pad($data->record, 4, '0', STR_PAD_LEFT) }}">
 
                                                 </div>
                                             </div>
@@ -700,8 +696,7 @@
                                             <div class="col-lg-6">
                                                 <div class="group-input">
                                                     <label for="Initiator">Initiator</label>
-                                                    <div class="static"><input disabled type="text"
-                                                            value="{{ Helpers::getInitiatorName($data->initiator_id) }}"></div>
+                                                    <div class="static"><input disabled type="text" value="{{ Helpers::getInitiatorName($data->initiator_id) }}"></div>
                                                 </div>
                                             </div>
 
@@ -712,39 +707,7 @@
                                                 </div>
                                             </div>
 
-                                            <!-- <div class="col-md-6">
-                                                <div class="group-input">
-                                                    <label for="search">
-                                                        Assigned To
-                                                    </label>
-                                                    <select placeholder="Select..." name="assign_to" required>
-                                                        <option value="">Select a value</option>
-                                                        @foreach ($users as $datas)
-                                                            @if (Helpers::checkUserRolesassign_to($datas))
-                                                                <option value="{{ $datas->id }}"
-                                                                    {{ $data->assign_to == $datas->id ? 'selected' : '' }}
-                                                                    {{-- @if ($data->assign_to == $datas->id) selected @endif --}}>
-                                                                    {{ $datas->name }}
-                                                                </option>
-                                                            @endif
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-
-
-                                            <div class="col-lg-6">
-                                                <div class="group-input">
-                                                    <label for="Microbiology">CFT Reviewer</label>
-                                                    <select name="Microbiology">
-                                                        <option value="">-- Select --</option>
-                                                        <option value="yes" selected>Yes</option>
-                                                        <option value="no">No</option>
-                                                    </select>
-                                                </div>
-                                            </div> -->
-
-
+                                            
                                             <div class="col-lg-6 new-date-data-field">
                                                 <div class="group-input input-date">
                                                     <label for="Due Date"> Due Date
@@ -805,130 +768,104 @@
                                                 </div>
                                             </div>
 
-                                            {{--  <script>
+                                            <script>
                                                 $(document).ready(function() {
-                                                    function toggleRiskAssessmentButton() {
+                                                    function toggleRiskAssessmentAndJustification() {
                                                         var riskAssessmentRequired = $('#risk_assessment_required').val();
+
                                                         if (riskAssessmentRequired === 'yes') {
                                                             $('#riskAssessmentButton').show();
+                                                            $('#justification_div').hide();
+                                                            $('#justification').val('').removeAttr('required'); // Clear value and remove required
+                                                            $('#justification_error').hide();
+                                                            $('#risk_assessment_related_record').attr('required', 'required');
+                                                            $('#migration_action').attr('required', 'required');
+                                                        } else if (riskAssessmentRequired === 'no') {
+                                                            $('#riskAssessmentButton').hide();
+                                                            $('#justification_div').show();
+                                                            $('#justification').attr('required', 'required'); // Make justification required
                                                         } else {
                                                             $('#riskAssessmentButton').hide();
+                                                            $('#justification_div').hide();
+                                                            $('#justification').removeAttr('required');
+                                                            $('#justification_error').hide();
                                                         }
                                                     }
-                                                    toggleRiskAssessmentButton();
 
-                                                    // Call the function on dropdown change
+                                                    toggleRiskAssessmentAndJustification(); // Initial call
+
                                                     $('#risk_assessment_required').change(function() {
-                                                        toggleRiskAssessmentButton();
+                                                        toggleRiskAssessmentAndJustification();
+                                                    });
+
+                                                    $('form').submit(function(event) {
+                                                        if ($('#risk_assessment_required').val() === 'no' && !$('#justification').val().trim()) {
+                                                            $('#justification_error').show();
+                                                            event.preventDefault(); // Prevent form submission
+                                                        }
                                                     });
                                                 });
-                                            </script>  --}}
+                                            </script>
 
-                                                <script>
-                                                    $(document).ready(function() {
-                                                        function toggleRiskAssessmentAndJustification() {
-                                                            var riskAssessmentRequired = $('#risk_assessment_required').val();
+                                            <script>
+                                                $(document).ready(function() {
+                                                    function toggleButtons() {
+                                                        var selectedValue = $('#RA_head_required').val();
 
-                                                            if (riskAssessmentRequired === 'yes') {
-                                                                $('#riskAssessmentButton').show();
-                                                                $('#justification_div').hide();
-                                                                $('#justification').val('').removeAttr('required'); // Clear value and remove required
-                                                                $('#justification_error').hide();
-                                                                $('#risk_assessment_related_record').attr('required', 'required');
-                                                                $('#migration_action').attr('required', 'required');
-                                                            } else if (riskAssessmentRequired === 'no') {
-                                                                $('#riskAssessmentButton').hide();
-                                                                $('#justification_div').show();
-                                                                $('#justification').attr('required', 'required'); // Make justification required
-                                                            } else {
-                                                                $('#riskAssessmentButton').hide();
-                                                                $('#justification_div').hide();
-                                                                $('#justification').removeAttr('required');
-                                                                $('#justification_error').hide();
-                                                            }
+                                                        console.log("Selected value:", selectedValue); // Debugging output
+
+                                                        if (selectedValue === 'Yes') {
+                                                            $('#actionButton').show();
+                                                            $('#pendingRAApproval').show();
+                                                            console.log("show"); // Debugging output
+                                                        } else {
+                                                            $('#actionButton').hide();
+                                                            $('#pendingRAApproval').hide();
+                                                            console.log("hide"); // Debugging output
                                                         }
+                                                    }
 
-                                                        toggleRiskAssessmentAndJustification(); // Initial call
-
-                                                        $('#risk_assessment_required').change(function() {
-                                                            toggleRiskAssessmentAndJustification();
-                                                        });
-
-                                                        $('form').submit(function(event) {
-                                                            if ($('#risk_assessment_required').val() === 'no' && !$('#justification').val().trim()) {
-                                                                $('#justification_error').show();
-                                                                event.preventDefault(); // Prevent form submission
-                                                            }
-                                                        });
-                                                    });
-                                                </script>
-
-                                                <script>
-                                                    $(document).ready(function() {
-                                                        function toggleButtons() {
-                                                            var selectedValue = $('#RA_head_required').val();
-
-                                                            console.log("Selected value:", selectedValue); // Debugging output
-
-                                                            if (selectedValue === 'Yes') {
-                                                                $('#actionButton').show();
-                                                                $('#pendingRAApproval').show();
-                                                                console.log("show"); // Debugging output
-                                                            } else {
-                                                                $('#actionButton').hide();
-                                                                $('#pendingRAApproval').hide();
-                                                                console.log("hide"); // Debugging output
-                                                            }
-                                                        }
-
-                                                        // Handle change event
-                                                        $('#RA_head_required').on('change', function() {
-                                                            toggleButtons();
-                                                        });
-
-                                                        // Handle initial state
+                                                    // Handle change event
+                                                    $('#RA_head_required').on('change', function() {
                                                         toggleButtons();
                                                     });
-                                                </script>
 
-                                                <div class="col-lg-6">
-                                                    <div class="group-input">
-                                                        <label for="risk_assessment_required">Risk Assessment Required?
-                                                            <span class="text-danger">{{ $data->stage == 1 ? '*' : '' }}</span>
-                                                        </label>
+                                                    // Handle initial state
+                                                    toggleButtons();
+                                                });
+                                            </script>
 
-                                                       <select
-                                                            name="risk_assessment_required"
-                                                            id="risk_assessment_required"
-                                                            @if ($lockdatafileds1)
-                                                                disabled
-                                                                style="background-color: #e9ecef;"
-                                                            @endif
-                                                            required
-                                                                        >
-                                                            <option value="">-- Select --</option>
-                                                            <option value="yes" {{ $data->risk_assessment_required == 'yes' ? 'selected' : '' }}>Yes</option>
-                                                            <option value="no" {{ $data->risk_assessment_required == 'no' ? 'selected' : '' }}>No</option>
-                                                        </select>
-
-                                                        @if ($lockdatafileds1)
-                                                            <input
-                                                                type="hidden"
-                                                                name="risk_assessment_required"
-                                                                value="{{ $data->risk_assessment_required }}"
-                                                            >
-                                                        @endif
-
-
-                                                    </div>
-                                                </div>
-
-                                            <!-- <div class="col-lg-12">
+                                            <div class="col-lg-6">
                                                 <div class="group-input">
-                                                    <label for="Risk Assessment Required">Justification </label>
-                                                    <textarea name="train_comments" id="">{{ $data->train_comments }}</textarea>
+                                                    <label for="risk_assessment_required">Risk Assessment Required?
+                                                        <span class="text-danger">{{ $data->stage == 1 ? '*' : '' }}</span>
+                                                    </label>
+
+                                                    <select
+                                                        name="risk_assessment_required"
+                                                        id="risk_assessment_required"
+                                                        @if ($lockdatafileds1)
+                                                            disabled
+                                                            style="background-color: #e9ecef;"
+                                                        @endif
+                                                        required
+                                                                    >
+                                                        <option value="">-- Select --</option>
+                                                        <option value="yes" {{ $data->risk_assessment_required == 'yes' ? 'selected' : '' }}>Yes</option>
+                                                        <option value="no" {{ $data->risk_assessment_required == 'no' ? 'selected' : '' }}>No</option>
+                                                    </select>
+
+                                                    @if ($lockdatafileds1)
+                                                        <input
+                                                            type="hidden"
+                                                            name="risk_assessment_required"
+                                                            value="{{ $data->risk_assessment_required }}"
+                                                        >
+                                                    @endif
+
+
                                                 </div>
-                                            </div> -->
+                                            </div>
 
                                             <div class="col-lg-6" id="justification_div" style="display:none;">
                                                 <div class="group-input">
@@ -983,14 +920,6 @@
                                                 </div>
                                             </div>
 
-
-
-                                            {{-- <div class="col-12">
-                                                <div class="group-input">
-                                                    <label for="short-desc">Short Description</label>
-                                                    <textarea name="short_description">{{ $data->short_description }}</textarea>
-                                                </div>
-                                            </div>  --}}
                                             <div class="col-12">
                                                 <div class="group-input">
                                                     <label for="Short Description">Short Description <span
@@ -1073,25 +1002,17 @@
                                                         <input type="hidden" name="severity" value="{{ $data->severity }}">
                                                     @endif
 
-
                                                 </div>
                                             </div>
 
 
                                             
-                                               
-                                                  
-
-
-
                                             <!-- Textbox for 'Other' option -->
                                             <div class="col-lg-6" id="other_specify_div" style="display:none;">
                                                 <div class="group-input">
                                                     <label for="other_specify">Please specify<span class="text-danger">{{ $data->stage == 1 ? '*' : '' }}</span></label>
                                                     <input type="text" name="Occurance" id="other_specify" value="{{ $data->Occurance ?? '' }}" placeholder="Specify if Other is selected" {{ $data->stage == 1 ? '' : 'readonly' }}>
-                                                    <!-- @error('other_specify')
-                                                        <div class="text-danger">{{ $message }}</div>
-                                                    @enderror -->
+                                      
                                                 </div>
                                             </div>
 
@@ -1209,31 +1130,6 @@
                                             </script>
 
 
-                                            {{-- <div class="col-lg-6">
-                                                <div class="group-input">
-                                                    <label for="repeat">Repeat</label>
-                                                    <div><small class="text-primary">Please select yes if it is has
-                                                            recurred in past six months</small></div>
-                                                    <select name="repeat"
-                                                        onchange="otherController(this.value, 'yes', 'repeat_nature')"  {{ $data->stage == 0 || $data->stage == 13 ? 'disabled' : '' }}>
-                                                        <option value="">Enter Your Selection Here</option>
-                                                        <option @if ($data->repeat == 'yes') selected @endif
-                                                            value="yes">Yes</option>
-                                                        <option @if ($data->repeat == 'no') selected @endif
-                                                            value="no">No</option>
-                                                        <option @if ($data->repeat == 'na') selected @endif
-                                                            value="na">NA</option>
-                                                    </select>
-                                                </div>
-                                            </div> --}}
-                                            {{-- <div class="col-lg-6">
-                                                <div class="group-input" id="repeat_nature">
-                                                    <label for="repeat_nature">Repeat Nature<span
-                                                            class="text-danger d-none">*</span></label>
-                                                    <textarea name="repeat_nature"  {{ $data->stage == 0 || $data->stage == 13 ? 'disabled' : '' }}>{{ $data->repeat_nature }}</textarea>
-                                                </div>
-                                            </div> --}}
-
                                             <div class="col-lg-12">
                                                 <div class="group-input">
                                                     <label for="nature-change">Nature Of Change</label>
@@ -1281,7 +1177,7 @@
                                                 @endforeach
                                             @endif
 
-                                            <div class="col-12">
+                                <div class="col-12">
                                     <div class="group-input">
                                         <label for="in_attachment">Initial Attachment</label>
                                         <div><small class="text-primary">Please Attach all relevant or supporting documents</small></div>
@@ -1441,8 +1337,6 @@
                                         </div>
 
 
-
-
                                             <div class="col-12">
                                                 <div class="group-input">
                                                     <label for="migration-action">Comments
@@ -1542,14 +1436,7 @@
                                                     <textarea name="other_comment"  {{ $lockdatafileds1 ? 'readonly' : 'required' }} >{{ $docdetail->other_comment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-12">
-                                                <div class="group-input">
-                                                    <label for="supervisor_comment">
-                                                        Supervisor Comments
-                                                    </label>
-                                                    <textarea name="supervisor_comment"  {{ $data->stage == 0 || $data->stage == 13 ? 'disabled' : '' }}>{{ $docdetail->supervisor_comment }}</textarea>
-                                                </div>
-                                            </div> -->
+               
                                             <div class="col-12">
                                                 <div class="group-input">
                                                     <label for="change_details_attachments">Change Details Attachments</label>
@@ -1944,52 +1831,6 @@
                                     <div class="inner-block-content">
                                         <div class="row">
 
-
-                                            <!-- <div class="col-lg-6">
-                                                <div class="group-input">
-                                                    <label for="Microbiology-Person">CFT Reviewer Person </label>
-                                                    <select multiple name="reviewer_person_value[]"
-                                                        placeholder="Select CFT Reviewers" data-search="false"
-                                                        data-silent-initial-value-set="true" id="reviewer_person_value"  {{   $data->stage == 0 || $data->stage == 13 ? 'disabled' : '' }}>
-
-                                                        @foreach ($cft as $data1)
-                                                            @if (Helpers::checkUserRolesMicrobiology_Person($data1))
-                                                                @if (in_array($data1->id, $cftReviewerIds))
-                                                                    <option value="{{ $data1->id }}" {{ in_array($data1->id, $cftReviewerIds) ? 'selected' : '' }}>
-                                                                        {{ $data1->name }}</option>
-                                                                @else
-                                                                    <option value="{{ $data1->id }}">
-                                                                        {{ $data1->name }}</option>
-                                                                @endif
-                                                            @endif
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div> -->
-
-                                            {{--  <div class="col-12">
-                                                <div class="group-input">
-                                                    <label for="cft_reviewer">Related Records</label>
-                                                    <select{{ $data->stage == 0  $data->stage == 13 ? 'disabled' : '' }}
-                                                        multiple id="cft_reviewer" name="cft_reviewer[]"
-                                                        placeholder="Select Reference Records" data-search="false"
-                                                        data-silent-initial-value-set="true">
-                                                        @foreach ($pre as $prix)
-                                                            <option value="{{ $prix->id }}" {{ in_array($prix->id, $previousRelated) ? 'selected' : '' }}>
-                                                                {{ Helpers::getDivisionName($prix->division_id) }}/Change-Control/{{ Helpers::year($prix->created_at) }}/{{ Helpers::record($prix->record) }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>  --}}
-
-                                            <!-- <div class="col-lg-6">
-                                                <div class="group-input">
-                                                    <label for="due_days"> Due Days </label>
-                                                    <input type="number" {{ $data->stage == 0 || $data->stage == 8 || $data->stage == 13 ? 'disabled' : '' }} name="due_days" id="due_days" value="{{ $data->due_days }}" >
-                                                </div>
-                                            </div> -->
-
                                             <div class="col-lg-12">
                                                 <div class="group-input">
                                                     <label for="severity-level">Classification of Change
@@ -2065,7 +1906,7 @@
 
                                     <div class="col-12">
                                     <div class="group-input">
-                                        <label for="qa_head">QA/CQA     s</label>
+                                        <label for="qa_head">QA/CQA Initial Attachments</label>
                                         <div><small class="text-primary">Please Attach all relevant or supporting documents</small></div>
                                         <div class="file-attachment-field">
                                             <div class="file-attachment-list" id="qa_head">
@@ -2721,8 +2562,6 @@
                                                     <input readonly type="text" value="{{ $data1->Production_Table_By }}"
                                                         name="Production_Table_By"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="Production_Table_By">
-
-
                                                 </div>
                                             </div>
 
@@ -2754,14 +2593,6 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Table_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Table_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -2822,9 +2653,7 @@
                                                 <div class="col-md-12 mb-3 productionTable">
                                                     <div class="group-input">
                                                         <label for="Production Tablet assessment">Impact Assessment(By Production (Tablet/Capsule/Powder))
-                                                            <!-- <span
-                                                                                                                                            id="asteriskInvi12" style="display: none"
-                                                                                                                                            class="text-danger">*</span> -->
+
                                                         </label>
                                                         <div><small class="text-primary">Please insert "NA" in the data field if it
                                                                 does not require completion</small></div>
@@ -2836,24 +2665,14 @@
                                                 <div class="col-md-12 mb-3 productionTable">
                                                     <div class="group-input">
                                                         <label for="Production Tablet assessment">Impact Assessment(By Production (Tablet/Capsule/Powder))
-                                                            <!-- <span
-                                                                                                                                            id="asteriskInvi12" style="display: none"
-                                                                                                                                            class="text-danger">*</span> -->
+                                                            
                                                         </label>
                                                         <div><small class="text-primary">Please insert "NA" in the data field if it
                                                                 does not require completion</small></div>
                                                         <textarea disabled class="tiny" name="Production_Table_Assessment" id="summernote-17">{{ $data1->Production_Table_Assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 productionTable">
-                                                    <div class="group-input">
-                                                        <label for="Production Tablet feedback">Production Tablet/Capsule/Powder Feedback
-                                                                               </label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="Production_Table_Feedback" id="summernote-18">{{ $data1->Production_Table_Feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+
                                             @endif
                                             <div class="col-12 productionTable">
                                                 <div class="group-input">
@@ -2890,8 +2709,6 @@
                                                     <label for="Production Tablet Completed By">Production Tablet/Capsule/Powder Review Completed By</label>
                                                     <input readonly type="text" value="{{ $data1->Production_Table_By }}" name="Production_Table_By"
                                                         id="Production_Table_By">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-6 mb-3 productionTable new-date-data-field">
@@ -2996,17 +2813,7 @@
                                                     @if ($data->stage == 3 || (isset($data1->ProductionLiquid_person) && Auth::user()->name != $data1->ProductionLiquid_person) || $data1->ProductionLiquid_on !=null) readonly @endif name="ProductionLiquid_assessment" id="summernote-17">{{ $data1->ProductionLiquid_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 productionLiquid">
-                                                <div class="group-input">
-                                                    <label for="Production Liquid feedback">Production Liquid/Ointment Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->ProductionLiquid_Review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote ProductionLiquid_feedback"  @if ($data->stage == 3 || (isset($data1->ProductionLiquid_person) && Auth::user()->name != $data1->ProductionLiquid_person)) readonly @endif
-                                                        name="ProductionLiquid_feedback" id="summernote-18" @if ($data1->ProductionLiquid_Review == 'yes' && $data->stage == 4) required @endif>{{ $data1->ProductionLiquid_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+                        
                                             <div class="col-12 productionLiquid">
                                                 <div class="group-input">
                                                     <label for="Production Liquid attachment">Production Liquid/Ointment Attachments</label>
@@ -3040,7 +2847,7 @@
                                             </div>
 
 
-                                            <div class="col-md-6 mb-3 productionLiquid">
+                                    <div class="col-md-6 mb-3 productionLiquid">
                                         <div class="group-input">
                                             <label for="Production Liquid Completed By">Production Liquid/Ointment Review Completed By</label>
                                             <input readonly type="text" value="{{ $data1->ProductionLiquid_by }}"
@@ -3078,14 +2885,6 @@
                                             for (var i = 0; i < facilityNameInputs.length; i++) {
                                                 inputsToToggle.push(facilityNameInputs[i]);
                                             }
-                                            // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                            // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                            //     inputsToToggle.push(facilityNameInputs[i]);
-                                            // }
-                                            // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                            // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                            //     inputsToToggle.push(facilityNameInputs[i]);
-                                            // }
 
                                             selectField.addEventListener('change', function() {
                                                 var isRequired = this.value === 'yes';
@@ -3169,14 +2968,7 @@
                                                         <textarea disabled class="tiny" name="ProductionLiquid_assessment" id="summernote-17">{{ $data1->ProductionLiquid_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 productionLiquid">
-                                                    <div class="group-input">
-                                                        <label for="Production Liquid feedback">Production Liquid/Ointment Feedback </label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="ProductionLiquid_feedback" id="summernote-18">{{ $data1->ProductionLiquid_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+      
                                             @endif
                                             <div class="col-12 productionLiquid">
                                                 <div class="group-input">
@@ -3237,8 +3029,6 @@
                                     </div>
 
                                         @endif
-
-
 
 
                                         <div class="sub-head">
@@ -3322,17 +3112,7 @@
                                                         @if ($data->stage == 3 || (isset($data1->Production_Injection_Person) && Auth::user()->name != $data1->Production_Injection_Person) || $data1->Production_Injection_On != null) readonly @endif name="Production_Injection_Assessment" id="summernote-17">{{ $data1->Production_Injection_Assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 productionInjection">
-                                                <div class="group-input">
-                                                    <label for="Production Injection feedback">Production Injection Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->Production_Injection_Review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote Production_Injection_Feedback" @if ($data->stage == 3 || (isset($data1->Production_Injection_Person) && Auth::user()->name != $data1->Production_Injection_Person)) readonly @endif
-                                                        name="Production_Injection_Feedback" id="summernote-18" @if ($data1->Production_Injection_Review == 'yes' && $data->stage == 4) required @endif>{{ $data1->Production_Injection_Feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+             
                                             <div class="col-12 productionInjection">
                                                 <div class="group-input">
                                                     <label for="Production Injection attachment">Production Injection Attachments</label>
@@ -3371,8 +3151,6 @@
                                                     <input readonly type="text" value="{{ $data1->Production_Injection_By }}"
                                                         name="Production_Injection_By"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="Production_Injection_By">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 productionInjection">
@@ -3410,14 +3188,7 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
+
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -3490,9 +3261,7 @@
                                                 <div class="col-md-12 mb-3 productionInjection">
                                                     <div class="group-input">
                                                         <label for="Production Injection assessment">Impact Assessment (By Production Injection)
-                                                            <!-- <span
-                                                                            id="asteriskInvi12" style="display: none"
-                                                                            class="text-danger">*</span> -->
+                     
                                                         </label>
                                                         <div><small class="text-primary">Please insert "NA" in the data field if it
                                                                 does not require completion</small></div>
@@ -3537,8 +3306,6 @@
                                                         By</label>
                                                     <input readonly type="text" value="{{ $data1->Production_Injection_By }}"
                                                         name="Production_Injection_By" id="Production_Injection_By">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 productionInjection">
@@ -3632,9 +3399,10 @@
                                                         class="Store_person" id="Store_person">
                                                         <option value="">-- Select --</option>
                                                         @foreach (Helpers::getUserDetailsActive($data1->Store_person, $userRoleIds) as $user)
-                                                                <option value="{{ $user->name }}" @if ($user->name == $data1->Store_person) selected @endif>
-                                                                    {{ $user->name }}</option>
-                                                            @endforeach
+                                                        <option value="{{ $user->name }}" @if ($user->name == $data1->Store_person) selected @endif>
+                                                            {{ $user->name }}
+                                                        </option>
+                                                        @endforeach
                                                     </select>
                                                 </div>
                                             </div>
@@ -3650,17 +3418,7 @@
                                                     @if ($data->stage == 3 || (isset($data1->Store_person) && Auth::user()->name != $data1->Store_person) || $data1->Store_on !=null) readonly @endif name="Store_assessment" id="summernote-17">{{ $data1->Store_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 store">
-                                                <div class="group-input">
-                                                    <label for="store feedback">store Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->Store_Review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote Store_feedback" @if ($data->stage == 3 || (isset($data1->Store_person) && Auth::user()->name != $data1->Store_person)) readonly @endif
-                                                        name="Store_feedback" id="summernote-18" @if ($data1->Store_Review == 'yes' && $data->stage == 4) required @endif>{{ $data1->Store_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+
                                             <div class="col-12 store">
                                                 <div class="group-input">
                                                     <label for="Store attachment">Store Attachments</label>
@@ -3700,7 +3458,6 @@
                                                         name="Store_by"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="Store_by">
 
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 store">
@@ -3738,14 +3495,7 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
+       
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -3809,14 +3559,7 @@
                                                         <textarea class="tiny" name="Store_assessment" id="summernote-17">{{ $data1->Store_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 store">
-                                                    <div class="group-input">
-                                                        <label for="Store feedback">Store Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="Store_feedback" id="summernote-18">{{ $data1->Store_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+      
                                             @else
                                                 <div class="col-md-12 mb-3 store">
                                                     <div class="group-input">
@@ -3826,14 +3569,7 @@
                                                         <textarea disabled class="tiny" name="Store_assessment" id="summernote-17">{{ $data1->Store_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 store">
-                                                    <div class="group-input">
-                                                        <label for="Store feedback">Store Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="Store_feedback" id="summernote-18">{{ $data1->Store_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+ 
                                             @endif
                                             <div class="col-12 store">
                                                 <div class="group-input">
@@ -3872,7 +3608,6 @@
                                                     <input readonly type="text" value="{{ $data1->Store_by }}"
                                                         name="Store_by" id="Store_by">
 
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 store">
@@ -3901,8 +3636,6 @@
                                             </div>
 
                                         @endif
-
-
 
 
                                         <div class="sub-head">
@@ -3987,17 +3720,7 @@
                                                     @if ($data->stage == 3 || (isset($data1->Quality_Control_Person) && Auth::user()->name != $data1->Quality_Control_Person) || $data1->Quality_Control_on != null) readonly @endif name="Quality_Control_assessment" id="summernote-17">{{ $data1->Quality_Control_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 qualityControl">
-                                                <div class="group-input">
-                                                    <label for="Quality Control feedback">Quality Control Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->Quality_review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote Quality_Control_feedback" @if ($data->stage == 3 || (isset($data1->Quality_Control_Person) && Auth::user()->name != $data1->Quality_Control_Person)) readonly @endif
-                                                        name="Quality_Control_feedback" id="summernote-18" @if ($data1->Quality_review == 'yes' && $data->stage == 4) required @endif>{{ $data1->Quality_Control_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+                    
                                             <div class="col-12 qualityControl">
                                                 <div class="group-input">
                                                     <label for="Quality Control attachment">Quality Control Attachments</label>
@@ -4036,8 +3759,6 @@
                                                     <input readonly type="text" value="{{ $data1->Quality_Control_by }}"
                                                         name="Quality_Control_by"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="Quality_Control_by">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 qualityControl">
@@ -4075,14 +3796,7 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
+      
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -4146,14 +3860,7 @@
                                                         <textarea class="tiny" name="Quality_Control_assessment" id="summernote-17">{{ $data1->Quality_Control_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 qualityControl">
-                                                    <div class="group-input">
-                                                        <label for="Quality Control feedback">Quality Control Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="Quality_Control_feedback" id="summernote-18">{{ $data1->Quality_Control_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+          
                                             @else
                                                 <div class="col-md-12 mb-3 qualityControl">
                                                     <div class="group-input">
@@ -4163,14 +3870,7 @@
                                                         <textarea disabled class="tiny" name="Quality_Control_assessment" id="summernote-17">{{ $data1->Quality_Control_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 qualityControl">
-                                                    <div class="group-input">
-                                                        <label for="Quality Control feedback">Quality Control Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="Quality_Control_feedback" id="summernote-18">{{ $data1->Quality_Control_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                            
                                             @endif
                                             <div class="col-12 qualityControl">
                                                 <div class="group-input">
@@ -4208,7 +3908,6 @@
                                                         By</label>
                                                     <input readonly type="text" value="{{ $data1->Quality_Control_by }}"
                                                         name="Quality_Control_by" id="Quality_Control_by">
-
 
                                                 </div>
                                             </div>
@@ -4321,20 +4020,7 @@
                                                                 (isset($data1->ResearchDevelopment_person) && Auth::user()->name != $data1->ResearchDevelopment_person) || $data1->ResearchDevelopment_on != null ) readonly @endif name="ResearchDevelopment_assessment" id="summernote-17">{{ $data1->ResearchDevelopment_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 researchDevelopment">
-                                                <div class="group-input">
-                                                    <label for="Research Development feedback">Research & Development Feedback <span
-                                                            id="asteriskPT2"
-                                                            style="display: {{ $data1->ResearchDevelopment_Review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote ResearchDevelopment_feedback" @if (
-                                                        $data->stage == 3 ||
-                                                            (isset($data1->ResearchDevelopment_person) && Auth::user()->name != $data1->ResearchDevelopment_person)) readonly @endif
-                                                        name="ResearchDevelopment_feedback" id="summernote-18" @if ($data1->ResearchDevelopment_Review == 'yes' && $data->stage == 4) required @endif>{{ $data1->ResearchDevelopment_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+                             
 
                                             <div class="col-12 researchDevelopment">
                                                 <div class="group-input">
@@ -4374,8 +4060,6 @@
                                                     <input readonly type="text" value="{{ $data1->ResearchDevelopment_by }}"
                                                         name="ResearchDevelopment_by"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="ResearchDevelopment_by">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 researchDevelopment">
@@ -4413,14 +4097,6 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -4486,14 +4162,7 @@
                                                         <textarea class="tiny" name="ResearchDevelopment_assessment" id="summernote-17">{{ $data1->ResearchDevelopment_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 researchDevelopment">
-                                                    <div class="group-input">
-                                                        <label for="Research Development feedback">Research & Development Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="ResearchDevelopment_feedback" id="summernote-18">{{ $data1->ResearchDevelopment_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+
                                             @else
                                                 <div class="col-md-12 mb-3 researchDevelopment">
                                                     <div class="group-input">
@@ -4503,14 +4172,7 @@
                                                         <textarea disabled class="tiny" name="ResearchDevelopment_assessment" id="summernote-17">{{ $data1->ResearchDevelopment_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 researchDevelopment">
-                                                    <div class="group-input">
-                                                        <label for="Research Development feedback">Research & Development Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="ResearchDevelopment_feedback" id="summernote-18">{{ $data1->ResearchDevelopment_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+
                                             @endif
                                             <div class="col-12 researchDevelopment">
                                                 <div class="group-input">
@@ -4663,17 +4325,7 @@
                                                         @if ($data->stage == 3 || (isset($data1->Engineering_person) && Auth::user()->name != $data1->Engineering_person) || $data1->Engineering_on !=null) readonly @endif name="Engineering_assessment" id="summernote-17">{{ $data1->Engineering_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 Engineering">
-                                                <div class="group-input">
-                                                    <label for="Engineering feedback">Engineering Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->Engineering_review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote Engineering_feedback" @if ($data->stage == 3 || (isset($data1->Engineering_person) && Auth::user()->name != $data1->Engineering_person)) readonly @endif
-                                                        name="Engineering_feedback" id="summernote-18" @if ($data1->Engineering_review == 'yes' && $data->stage == 4) required @endif>{{ $data1->Engineering_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+            
                                             <div class="col-12 Engineering">
                                                 <div class="group-input">
                                                     <label for="Engineering attachment">Engineering Attachments</label>
@@ -4712,8 +4364,6 @@
                                                     <input readonly type="text" value="{{ $data1->Engineering_by }}"
                                                         name="Engineering_by"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="Engineering_by">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 Engineering">
@@ -4751,14 +4401,6 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -4822,14 +4464,7 @@
                                                         <textarea class="tiny" name="Engineering_assessment" id="summernote-17">{{ $data1->Engineering_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 Engineering">
-                                                    <div class="group-input">
-                                                        <label for="Engineering feedback">Engineering Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="Engineering_feedback" id="summernote-18">{{ $data1->Engineering_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+    
                                             @else
                                                 <div class="col-md-12 mb-3 Engineering">
                                                     <div class="group-input">
@@ -4839,14 +4474,7 @@
                                                         <textarea disabled class="tiny" name="Engineering_assessment" id="summernote-17">{{ $data1->Engineering_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 Engineering">
-                                                    <div class="group-input">
-                                                        <label for="Engineering feedback">Engineering Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="Engineering_feedback" id="summernote-18">{{ $data1->Engineering_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                  
                                             @endif
                                             <div class="col-12 Engineering">
                                                 <div class="group-input">
@@ -4884,8 +4512,6 @@
                                                         By</label>
                                                     <input readonly type="text" value="{{ $data1->Engineering_by }}"
                                                         name="Engineering_by" id="Engineering_by">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 Engineering">
@@ -4914,8 +4540,6 @@
                                             </div>
 
                                         @endif
-
-
 
 
                                         <div class="sub-head">
@@ -4999,17 +4623,7 @@
                                                     @if ($data->stage == 3 || (isset($data1->Human_Resource_person) && Auth::user()->name != $data1->Human_Resource_person) || $data1->Human_Resource_on !=null ) readonly @endif name="Human_Resource_assessment" id="summernote-17">{{ $data1->Human_Resource_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 Human_Resource">
-                                                <div class="group-input">
-                                                    <label for="Human Resource feedback">Human Resource Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->Human_Resource_review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote Human_Resource_feedback" @if ($data->stage == 3 || (isset($data1->Human_Resource_person) && Auth::user()->name != $data1->Human_Resource_person)) readonly @endif
-                                                        name="Human_Resource_feedback" id="summernote-18" @if ($data1->Human_Resource_review == 'yes' && $data->stage == 4) required @endif>{{ $data1->Human_Resource_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+                              
                                             <div class="col-12 Human_Resource">
                                                 <div class="group-input">
                                                     <label for="Human Resource attachment">Human Resource Attachment</label>
@@ -5048,8 +4662,6 @@
                                                     <input readonly type="text" value="{{ $data1->Human_Resource_by }}"
                                                         name="Human_Resource_by"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="Human_Resource_by">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 Human_Resource">
@@ -5997,17 +5609,7 @@
                                                     @if ($data->stage == 3 || (isset($data1->CorporateQualityAssurance_person) && Auth::user()->name != $data1->CorporateQualityAssurance_person) || $data1->CorporateQualityAssurance_on !=null ) readonly @endif name="CorporateQualityAssurance_assessment" id="summernote-17">{{ $data1->CorporateQualityAssurance_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 CQA">
-                                                <div class="group-input">
-                                                    <label for="Corporate Quality Assurance feedback">Corporate Quality Assurance Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->CorporateQualityAssurance_Review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote CorporateQualityAssurance_feedback" @if ($data->stage == 3 || (isset($data1->CorporateQualityAssurance_person) && Auth::user()->name != $data1->CorporateQualityAssurance_person)) readonly @endif
-                                                        name="CorporateQualityAssurance_feedback" id="summernote-18" @if ($data1->CorporateQualityAssurance_Review == 'yes' && $data->stage == 4) required @endif>{{ $data1->CorporateQualityAssurance_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+
                                             <div class="col-12 CQA">
                                                 <div class="group-input">
                                                     <label for="Corporate Quality Assurance attachment">Corporate Quality Assurance Attachments</label>
@@ -6085,14 +5687,7 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
+                            
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -6156,14 +5751,7 @@
                                                         <textarea class="tiny" name="CorporateQualityAssurance_assessment" id="summernote-17">{{ $data1->CorporateQualityAssurance_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 CQA">
-                                                    <div class="group-input">
-                                                        <label for="Corporate Quality Assurance feedback">Corporate Quality Assurance Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="CorporateQualityAssurance_feedback" id="summernote-18">{{ $data1->CorporateQualityAssurance_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                                   
                                             @else
                                                 <div class="col-md-12 mb-3 CQA">
                                                     <div class="group-input">
@@ -6173,14 +5761,7 @@
                                                         <textarea disabled class="tiny" name="CorporateQualityAssurance_assessment" id="summernote-17">{{ $data1->CorporateQualityAssurance_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 CQA">
-                                                    <div class="group-input">
-                                                        <label for="Corporate Quality Assurance feedback">Corporate Quality Assurance Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="CorporateQualityAssurance_feedback" id="summernote-18">{{ $data1->CorporateQualityAssurance_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                                              
                                             @endif
                                             <div class="col-12 CQA">
                                                 <div class="group-input">
@@ -6332,17 +5913,7 @@
                                                     @if ($data->stage == 3 || (isset($data1->Environment_Health_Safety_person) && Auth::user()->name != $data1->Environment_Health_Safety_person) || $data->Environment_Health_Safety_on !=null) readonly @endif name="Health_Safety_assessment" id="summernote-17">{{ $data1->Health_Safety_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 safety">
-                                                <div class="group-input">
-                                                    <label for="Safety feedback">Safety Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->Environment_Health_review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote Health_Safety_feedback" @if ($data->stage == 3 || (isset($data1->Environment_Health_Safety_person) && Auth::user()->name != $data1->Environment_Health_Safety_person)) readonly @endif
-                                                        name="Health_Safety_feedback" id="summernote-18" @if ($data1->Environment_Health_review == 'yes' && $data->stage == 4) required @endif>{{ $data1->Health_Safety_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+                                           
                                             <div class="col-12 safety">
                                                 <div class="group-input">
                                                     <label for="Safety attachment">Safety Attachments</label>
@@ -6381,8 +5952,6 @@
                                                     <input readonly type="text" value="{{ $data1->Environment_Health_Safety_by }}"
                                                         name="Environment_Health_Safety_by"{{ $data->stage == 0 || $data->stage == 7 ? 'readonly' : '' }}
                                                         id="Environment_Health_Safety_by">
-
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 safety">
@@ -6420,14 +5989,7 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
+                                              
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -6491,14 +6053,7 @@
                                                         <textarea class="tiny" name="Health_Safety_assessment" id="summernote-17">{{ $data1->Health_Safety_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 safety">
-                                                    <div class="group-input">
-                                                        <label for="Safety feedback">Safety Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="Health_Safety_feedback" id="summernote-18">{{ $data1->Health_Safety_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                                              
                                             @else
                                                 <div class="col-md-12 mb-3 safety">
                                                     <div class="group-input">
@@ -6508,14 +6063,7 @@
                                                         <textarea disabled class="tiny" name="Health_Safety_assessment" id="summernote-17">{{ $data1->Health_Safety_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 safety">
-                                                    <div class="group-input">
-                                                        <label for="Safety feedback">Safety Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="Health_Safety_feedback" id="summernote-18">{{ $data1->Health_Safety_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                                              
                                             @endif
                                             <div class="col-12 safety">
                                                 <div class="group-input">
@@ -6554,7 +6102,6 @@
                                                     <input readonly type="text" value="{{ $data1->Environment_Health_Safety_by }}"
                                                         name="Environment_Health_Safety_by" id="Environment_Health_Safety_by">
 
-
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 safety">
@@ -6583,8 +6130,6 @@
                                             </div>
 
                                         @endif
-
-
 
 
                                         <div class="sub-head">
@@ -6749,14 +6294,7 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
+
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -6820,14 +6358,7 @@
                                                         <textarea class="tiny" name="Information_Technology_assessment" id="summernote-17">{{ $data1->Information_Technology_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 Information_Technology">
-                                                    <div class="group-input">
-                                                        <label for="Information Technology feedback">Information Technology Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="Information_Technology_feedback" id="summernote-18">{{ $data1->Information_Technology_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+  
                                             @else
                                                 <div class="col-md-12 mb-3 Information_Technology">
                                                     <div class="group-input">
@@ -6837,14 +6368,7 @@
                                                         <textarea disabled class="tiny" name="Information_Technology_assessment" id="summernote-17">{{ $data1->Information_Technology_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 Information_Technology">
-                                                    <div class="group-input">
-                                                        <label for="Information Technology feedback">Information Technology Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="Information_Technology_feedback" id="summernote-18">{{ $data1->Information_Technology_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                                    
                                             @endif
                                             <div class="col-12 Information_Technology">
                                                 <div class="group-input">
@@ -6997,17 +6521,7 @@
                                                     @if ($data->stage == 3 || (isset($data1->ContractGiver_person) && Auth::user()->name != $data1->ContractGiver_person) || $data1->ContractGiver_on != null) readonly @endif name="ContractGiver_assessment" id="summernote-17">{{ $data1->ContractGiver_assessment }}</textarea>
                                                 </div>
                                             </div>
-                                            <!-- <div class="col-md-12 mb-3 ContractGiver">
-                                                <div class="group-input">
-                                                    <label for="Contract Giver feedback">Contract Giver Feedback <span id="asteriskPT2"
-                                                            style="display: {{ $data1->ContractGiver_Review == 'yes' && $data->stage == 4 ? 'inline' : 'none' }}"
-                                                            class="text-danger">*</span></label>
-                                                    <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                            does not require completion</small></div>
-                                                    <textarea class="summernote ContractGiver_feedback" @if ($data->stage == 3 || (isset($data1->ContractGiver_person) && Auth::user()->name != $data1->ContractGiver_person)) readonly @endif
-                                                        name="ContractGiver_feedback" id="summernote-18" @if ($data1->ContractGiver_Review == 'yes' && $data->stage == 4) required @endif>{{ $data1->ContractGiver_feedback }}</textarea>
-                                                </div>
-                                            </div> -->
+                                     
                                             <div class="col-12 ContractGiver">
                                                 <div class="group-input">
                                                     <label for="Contract Giver attachment">Contract Giver Attachments</label>
@@ -7077,14 +6591,7 @@
                                                     for (var i = 0; i < facilityNameInputs.length; i++) {
                                                         inputsToToggle.push(facilityNameInputs[i]);
                                                     }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Assessment');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
-                                                    // var facilityNameInputs = document.getElementsByClassName('Production_Injection_Feedback');
-                                                    // for (var i = 0; i < facilityNameInputs.length; i++) {
-                                                    //     inputsToToggle.push(facilityNameInputs[i]);
-                                                    // }
+                                        
 
                                                     selectField.addEventListener('change', function() {
                                                         var isRequired = this.value === 'yes';
@@ -7151,14 +6658,7 @@
                                                         <textarea class="tiny" name="ContractGiver_assessment" id="summernote-17">{{ $data1->ContractGiver_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 ContractGiver">
-                                                    <div class="group-input">
-                                                        <label for="Contract Giver feedback">Contract Giver Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea class="tiny" name="ContractGiver_feedback" id="summernote-18">{{ $data1->ContractGiver_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                                               
                                             @else
                                                 <div class="col-md-12 mb-3 ContractGiver">
                                                     <div class="group-input">
@@ -7168,14 +6668,7 @@
                                                         <textarea disabled class="tiny" name="ContractGiver_assessment" id="summernote-17">{{ $data1->ContractGiver_assessment }}</textarea>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12 mb-3 ContractGiver">
-                                                    <div class="group-input">
-                                                        <label for="Contract Giver feedback">Contract Giver Feedback</label>
-                                                        <div><small class="text-primary">Please insert "NA" in the data field if it
-                                                                does not require completion</small></div>
-                                                        <textarea disabled class="tiny" name="ContractGiver_feedback" id="summernote-18">{{ $data1->ContractGiver_feedback }}</textarea>
-                                                    </div>
-                                                </div> -->
+                                            
                                             @endif
                                             <div class="col-12 ContractGiver">
                                                 <div class="group-input">
@@ -7236,11 +6729,6 @@
                                     </div>
 
                                     @endif
-
-
-
-
-
 
 
                                 <div class="sub-head">
@@ -7309,47 +6797,39 @@
                                     </div>
                                 </div>
 
-                                <!-- <div class="col-md-12 mb-3 other1_reviews">
-                                    <div class="group-input">
-                                        <label for="Feedback1">Other's 1 Feedback</label>
-                                        <textarea class="tiny" name="Other1_feedback" id="summernote-42" @if ($data->stage != 4 || Auth::user()->name != $data1->Other1_person) readonly @endif>{{ $data1->Other1_feedback }}</textarea>
-                                    </div>
-                                </div> -->
-
-
 
                                 <div class="col-12 other1_reviews ">
-                                        <div class="group-input">
-                                            <label for="Audit Attachments">Other's 1 Attachments</label>
-                                            <div><small class="text-primary">Please Attach all relevant or supporting
-                                                    documents</small></div>
-                                            <div class="file-attachment-field">
-                                                <div disabled class="file-attachment-list" id="Other1_attachment">
-                                                    @if ($data1->Other1_attachment)
-                                                        @foreach (json_decode($data1->Other1_attachment) as $file)
-                                                            <h6 type="button" class="file-container text-dark"
-                                                                style="background-color: rgb(243, 242, 240);">
-                                                                <b>{{ $file }}</b>
-                                                                <a href="{{ asset('upload/' . $file) }}"
-                                                                    target="_blank"><i class="fa fa-eye text-primary"
-                                                                        style="font-size:20px; margin-right: 4px;"></i></a>
-                                                                <a type="button" class="remove-file"
-                                                                    data-file-name="{{ $file }}"><i
-                                                                        class="fa-solid fa-circle-xmark"
-                                                                        style="color:red; font-size:20px;"></i></a>
-                                                            </h6>
-                                                        @endforeach
-                                                    @endif
-                                                </div>
-                                                <div class="add-btn">
-                                                    <div>Add</div>
-                                                    <input {{ $data->stage == 0 || $data->stage == 6 ? 'disabled' : '' }}
-                                                        type="file" id="myfile" name="Other1_attachment[]"
-                                                        oninput="addMultipleFiles(this, 'Other1_attachment')" multiple>
-                                                </div>
+                                    <div class="group-input">
+                                        <label for="Audit Attachments">Other's 1 Attachments</label>
+                                        <div><small class="text-primary">Please Attach all relevant or supporting
+                                                documents</small></div>
+                                        <div class="file-attachment-field">
+                                            <div disabled class="file-attachment-list" id="Other1_attachment">
+                                                @if ($data1->Other1_attachment)
+                                                    @foreach (json_decode($data1->Other1_attachment) as $file)
+                                                        <h6 type="button" class="file-container text-dark"
+                                                            style="background-color: rgb(243, 242, 240);">
+                                                            <b>{{ $file }}</b>
+                                                            <a href="{{ asset('upload/' . $file) }}"
+                                                                target="_blank"><i class="fa fa-eye text-primary"
+                                                                    style="font-size:20px; margin-right: 4px;"></i></a>
+                                                            <a type="button" class="remove-file"
+                                                                data-file-name="{{ $file }}"><i
+                                                                    class="fa-solid fa-circle-xmark"
+                                                                    style="color:red; font-size:20px;"></i></a>
+                                                        </h6>
+                                                    @endforeach
+                                                @endif
+                                            </div>
+                                            <div class="add-btn">
+                                                <div>Add</div>
+                                                <input {{ $data->stage == 0 || $data->stage == 6 ? 'disabled' : '' }}
+                                                    type="file" id="myfile" name="Other1_attachment[]"
+                                                    oninput="addMultipleFiles(this, 'Other1_attachment')" multiple>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
                                 <div class="col-md-6 mb-3 other1_reviews">
                                     <div class="group-input">
@@ -10096,7 +9576,7 @@
 
 
 
-     <script>
+    <script>
 
         document.addEventListener('DOMContentLoaded', function() {
             var signatureForm = document.getElementById('signatureModalForm2');

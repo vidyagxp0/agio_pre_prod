@@ -1,11 +1,11 @@
-{{-- @if ($data->Otherdata_data_filed)
+@if ($data->Otherdata_data_filed)
     @foreach (json_decode($data->Otherdata_data_filed) as $file)
         <iframe src="{{ secure_asset('upload/' . $file) }}#toolbar=0&navpanes=0&scrollbar=0" width="100%" height="600px" style="border: none;"></iframe>
     @endforeach
-@endif --}}
+@endif
 
 
-@if (!empty($data->Otherdata_data_filed))
+{{-- @if (!empty($data->Otherdata_data_filed))
     @foreach ((array) json_decode($data->Otherdata_data_filed, true) as $file)
         <iframe
             src="{{ route('documents.attachment.preview', [
@@ -17,4 +17,4 @@
             style="border: none;">
         </iframe>
     @endforeach
-@endif
+@endif  --}}

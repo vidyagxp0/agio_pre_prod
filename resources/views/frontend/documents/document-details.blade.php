@@ -474,12 +474,12 @@
                                 
                             @else
 
-                                    <iframe
-                                        src="{{ route('view.attachments', $document->id) }}"
-                                        width="100%"
-                                        height="700"
-                                        frameborder="0">
-                                    </iframe>
+                                <iframe
+                                    src="{{ route('view.attachments', $document->id) }}"
+                                    width="100%"
+                                    height="700"
+                                    frameborder="0">
+                                </iframe>
                                
                                 @if(in_array($document->document_type_id, ['SOP','FPS', 'IPS','CVS','RMS','PMS','PIAS','MFPS','MFPSTP','FPSTP','IPSTP','CVSTP','RMSTP','SPEC','STP','TDS','GTP']))
                 
@@ -652,38 +652,38 @@
                             
                             <!-- Reviewer Comments Section -->
                             @if ($document->stage == 1 || $document->stage == 4 || $document->stage == 5)
-                                    <div class="col-12 mt-3">
-                                        <div class="orig-head">
-                                            <label for="reviewer_comments"><b style="color:#4274da;">Reviewer Comments Given By</b></label>
-                                        </div>
+                                <div class="col-12 mt-3">
+                                    <div class="orig-head">
+                                        <label for="reviewer_comments"><b style="color:#4274da;">Reviewer Comments Given By</b></label>
+                                    </div>
 
+                                    @php
+                                        $assignedReviewers = explode(",", $document->reviewers);
+                                        $reviewerComments = $document->reviewer_comments ? json_decode($document->reviewer_comments, true) : [];
+                                        $currentUserId = auth()->id();
+                                    @endphp
+
+                                    @foreach ($assignedReviewers as $reviewerId)
                                         @php
-                                            $assignedReviewers = explode(",", $document->reviewers);
-                                            $reviewerComments = $document->reviewer_comments ? json_decode($document->reviewer_comments, true) : [];
-                                            $currentUserId = auth()->id();
+                                            $reviewerUser = DB::table('users')->where('id', $reviewerId)->first();
                                         @endphp
 
-                                        @foreach ($assignedReviewers as $reviewerId)
-                                            @php
-                                                $reviewerUser = DB::table('users')->where('id', $reviewerId)->first();
-                                            @endphp
+                                        @if ($reviewerUser)
+                                            <div class="comment-box">
+                                                <label><b>{{ $reviewerUser->name }} Comments</b></label>
+                                                <textarea class="form-control reviewer-comment" 
+                                                    name="reviewer_comments[{{ $reviewerUser->id }}]" 
+                                                    placeholder="Enter your comment..." 
+                                                    rows="3" 
+                                                    @if($currentUserId != $reviewerUser->id) disabled @endif>{{ old('reviewer_comments.' . $reviewerUser->id, $reviewerComments[$reviewerUser->id] ?? '') }}</textarea>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
 
-                                            @if ($reviewerUser)
-                                                <div class="comment-box">
-                                                    <label><b>{{ $reviewerUser->name }} Comments</b></label>
-                                                    <textarea class="form-control reviewer-comment" 
-                                                        name="reviewer_comments[{{ $reviewerUser->id }}]" 
-                                                        placeholder="Enter your comment..." 
-                                                        rows="3" 
-                                                        @if($currentUserId != $reviewerUser->id) disabled @endif>{{ old('reviewer_comments.' . $reviewerUser->id, $reviewerComments[$reviewerUser->id] ?? '') }}</textarea>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    </div>
-
-                                    <div class="col-12 mt-3">
-                                        <button type="submit" class="btn btn-primary">Submit</button>
-                                    </div>
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </div>
                             @endif
                             
                             <!-- Approver Comments Section -->
@@ -721,88 +721,11 @@
                                 </div>
                             @endif
                             
-                            <!-- Submit Button -->
-                            <!-- <div class="col-12 mt-3">
-                                <button type="submit" class="btn btn-primary">Submit</button>
-                            </div> -->
                         </form>
 
                         </div>
                     </div>
                     @endif
-                    {{-- <div class="col-12">
-                        <div class="inner-block doc-overview">
-
-                        <form method="POST" action="{{ route('documentReviewComment', $document->id) }}" enctype="multipart/form-data">
-                                @csrf
-                                <!-- Reviewer Comments Section -->
-                                <div class="col-12 mt-3">
-                                    <div class="orig-head">
-                                        <label for="reviewer_comments"><b style="color:#4274da;">Reviewer Comments Given By</b></label>
-                                    </div>
-                                    
-                                    @php
-                                        $assignedReviewers = explode(",", $document->reviewers);
-                                        $reviewerComments = $document->reviewer_comments ? json_decode($document->reviewer_comments, true) : [];
-                                        $currentUserId = auth()->id();
-                                    @endphp
-                                    
-                                    @foreach ($assignedReviewers as $reviewerId)
-                                        @php
-                                            $reviewerUser = DB::table('users')->where('id', $reviewerId)->first();
-                                        @endphp
-                                        
-                                        @if ($reviewerUser)
-                                            <div class="comment-box">
-                                                <label><b>{{ $reviewerUser->name }} Reviewer Comments</b></label>
-                                                <input type="text" class="form-control reviewer-comment" 
-                                                    name="reviewer_comments[{{ $reviewerUser->id }}]" 
-                                                    value="{{ old('reviewer_comments.' . $reviewerUser->id, $reviewerComments[$reviewerUser->id] ?? '') }}"
-                                                    placeholder="Enter your comment..."
-                                                    @if($currentUserId != $reviewerUser->id) disabled @endif>
-                                            </div>
-                                        @endif
-                                    @endforeach
-                                </div>
-                                
-                                <!-- Approver Comments Section -->
-                                <div class="col-12 mt-3">
-                                    <div class="orig-head">
-                                        <label for="approver_comments"><b style="color:#4274da;">Approver Comments Given By</b></label>
-                                    </div>
-                                    
-                                    @php
-                                        $assignedApprovers = explode(",", $document->approvers);
-                                        $approverComments = $document->approver_comments ? json_decode($document->approver_comments, true) : [];
-                                    @endphp
-                                    
-                                    @foreach ($assignedApprovers as $approverId)
-                                        @php
-                                            $approverUser = DB::table('users')->where('id', $approverId)->first();
-                                        @endphp
-                                        
-                                        @if ($approverUser)
-                                            <div class="comment-box">
-                                                <label><b>{{ $approverUser->name }} Approver Comments</b></label>
-                                                <input type="text" class="form-control approver-comment" 
-                                                    name="approver_comments[{{ $approverUser->id }}]" 
-                                                    value="{{ old('approver_comments.' . $approverUser->id, $approverComments[$approverUser->id] ?? '') }}"
-                                                    placeholder="Enter your comment..."
-                                                    @if($currentUserId != $approverUser->id) disabled @endif>
-                                            </div>
-                                        @endif
-                                    @endforeach
-                                </div>
-                                
-                                <!-- Submit Button -->
-                                <div class="col-12 mt-3">
-                                    <button type="submit" class="btn btn-primary">Submit</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div> --}}
-
-
                 </div>
             </div>
         </div>
@@ -872,8 +795,6 @@
                                         @else
                                             <td>HOD Review Pending</td>
                                         @endif
-                                        {{-- <td><a
-                                                href="{{ url('audit-individual/') }}/{{ $document->id }}/{{ $user->id }}"><button type="button">Audit Trial</button></a></td> --}}
                                     </tr>
                                 @endfor
 
@@ -940,27 +861,7 @@
                                         <tr>
                                             <td>
                                                 <div>{{ $user->name ?? 'N/A' }}</div>
-                                                {{-- @if (count($users) > 0)
-                                            <ul>
-                                                @for ($j = 0; $j < count($users); $j++)
-                                                    @php
-                                                        $userdata = DB::table('users')
-                                                            ->where('id', $users[$j])
-                                                            ->first();
-                                                        $userdata->department = DB::table('departments')
-                                                            ->where('id', $userdata->departmentid)
-                                                            ->value('name');
-                                                        $userdata->approval = DB::table('stage_manages')
-                                                            ->where('document_id', $document->id)
-                                                            ->where('user_id', $users[$j])
-                                                            ->latest()
-                                                            ->first();
-                                                    @endphp
-                                                    <li><small>{{ $userdata->name }}</small></li>
-                                    @endfor
-
-                                    </ul>
-                                    @endif --}}
+                                               
                                             </td>
 
                                             <td>{{ $user->department ?? 'N/A' }}
@@ -1076,7 +977,6 @@
 
 
                     <!-- Modal body -->
-
                     <div class="modal-body">
                         @if ($document->stage <= 2)
                             <div class="add-reviewer">
@@ -1164,9 +1064,7 @@
                                             @else
                                                 <td>Under Checking</td>
                                             @endif
-                                            <td><a
-                                                    href="{{ url('audit-individual/') }}/{{ $document->id }}/{{ $user->id }}"><button
-                                                        type="button">Audit Trial</button></a></td>
+                                            <td><a href="{{ url('audit-individual/') }}/{{ $document->id }}/{{ $user->id }}"><button type="button">Audit Trial</button></a></td>
                                         </tr>
                                     @endfor
 
@@ -1239,7 +1137,6 @@
                                             <tr>
                                                 <td>
                                                     <div>{{ $user->name }}</div>
-                                                  
                                                 </td>
 
                                                 <td>{{ $user->department }}
@@ -1310,26 +1207,25 @@
                                                                 type="button">Audit</button></a></td>
 
                                                 @endif
+                                                @endfor
+
+                                                </ul>
+                                                @endif
+                                                </td>
+                                            @else
+                                                <td>Review Pending</td>
+                                                @endif
+                                            </tr>
                                         @endfor
 
-                                        </ul>
+                                    </tbody>
+                                </table>
+                            </div>
                         @endif
-                        </td>
-                    @else
-                        <td>Review Pending</td>
-                        @endif
-                        </tr>
-                        @endfor
-
-                        </tbody>
-                        </table>
                     </div>
-                    @endif
-                </div>
 
                 <!-- Modal footer -->
                 <div class="modal-footer">
-
                     <button type="button" data-bs-dismiss="modal">Close</button>
                 </div>
         </form>
@@ -1359,21 +1255,21 @@
                                         @foreach ($approvers as $lan)
                                             <option value="{{ $lan->id }}"
                                                 @if ($document->reviewers_group) @php
-                                $data = explode(",",$document->approvers);
-                                $count = count($data);
-                                $i=0;
-                                @endphp
-                                @for ($i = 0; $i < $count; $i++) @if ($data[$i] == $lan->id)
-                                    selected @endif
-                                                @endfor
-                                        @endif>
-                                        {{ $lan->name }}
-                                        </option>
-                                    @endforeach
+                                            $data = explode(",",$document->approvers);
+                                            $count = count($data);
+                                            $i=0;
+                                            @endphp
+                                            @for ($i = 0; $i < $count; $i++) @if ($data[$i] == $lan->id)
+                                                selected @endif 
+                                            @endfor
+                                                @endif>
+                                                {{ $lan->name }}
+                                            </option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
                         @endif
-                        </select>
-                    </div>
-                    @endif
                     <div class="reviewer-table table-responsive">
                         <table class="table table-bordered">
                             <thead>
@@ -1447,22 +1343,21 @@
                                     @foreach ($approversgroup as $lan)
                                         <option value="{{ $lan->id }}"
                                             @if ($document->approver_group) @php
-                            $data = explode(",",$document->approver_group);
-                            $count = count($data);
-                            $i=0;
-                            @endphp
-                            @for ($i = 0; $i < $count; $i++) @if ($data[$i] == $lan->id)
-                                selected @endif
-                                            @endfor
-                                    @endif>
-                                    {{ $lan->name }}
-                                    </option>
-                                @endforeach
+                                            $data = explode(",",$document->approver_group);
+                                            $count = count($data);
+                                            $i=0;
+                                            @endphp
+                                        @for ($i = 0; $i < $count; $i++) @if ($data[$i] == $lan->id)
+                                            selected @endif
+                                        @endfor
+                                                @endif>
+                                                {{ $lan->name }}
+                                        </option>
+                                    @endforeach
+                                @endif
+                            </select>
+                        </div>
                     @endif
-
-                    </select>
-                </div>
-                @endif
                 @if ($document->approver_group)
                     <div class="reviewer-table table-responsive">
                         <table class="table table-bordered">
@@ -1559,39 +1454,34 @@
                                                             @else
                                             <td>Approval Pending</td>
 
+                                                @endif
+                                            <td><a href="{{ url('audit-individual/') }}/{{ $document->id }}/{{ $user->id }}"><button type="button">Audit</button></a></td>
+                                                        @endfor
+
+                                                    </ul>
                                         @endif
-                                        <td><a
-                                                href="{{ url('audit-individual/') }}/{{ $document->id }}/{{ $user->id }}"><button
-                                                    type="button">Audit</button></a></td>
+                                            </td>
+                                        @else
+                                            <td>Approval Pending</td>
+                                            @endif
+                                            <td><a href="{{ url('audit-individual/') }}/{{ $document->id }}/{{ $user->id }}"><button type="button">Audit</button></a></td>
+                                        </tr>
+                                        @endfor
 
-                                @endfor
-
-                                </ul>
+                            </tbody>
+                        </table>
+                    </div>
                 @endif
-                </td>
-            @else
-                <td>Approval Pending</td>
-                @endif
-                <td><a href="{{ url('audit-individual/') }}/{{ $document->id }}/{{ $user->id }}"><button
-                            type="button">Audit</button></a></td>
-
-                </tr>
-                @endfor
-
-                </tbody>
-                </table>
             </div>
-            @endif
-    </div>
 
-    <!-- Modal footer -->
-    <div class="modal-footer">
-        {{-- @if ($document->stage != 1)
-            <button type="submit">Update</button>
-        @endif --}}
-        <button type="button" data-bs-dismiss="modal">Close</button>
-    </div>
-    </form>
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                {{-- @if ($document->stage != 1)
+                    <button type="submit">Update</button>
+                @endif --}}
+                <button type="button" data-bs-dismiss="modal">Close</button>
+            </div>
+        </form>
     </div>
     </div>
     </div>
@@ -1714,11 +1604,8 @@
                         @endif
                     @endif
                 
-                
                 @endif
-                   
-                   
-
+                
                     <!-- Modal footer -->
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-secondary">Submit</button>
@@ -2570,12 +2457,7 @@
 
 
                         {{-- Request record backend ke liye hidden --}}
-                        <input
-                            type="hidden"
-                            id="request_record"
-                            name="request_record"
-                        >
-
+                        <input type="hidden" id="request_record" name="request_record">
 
                         {{-- ================================================= --}}
                         {{-- Issued By --}}
@@ -2587,19 +2469,9 @@
                                 Issued By
                             </label>
 
-                            <input
-                                type="text"
-                                id="Document_Printed_By"
-                                class="form-control w-100 modal-readonly-field"
-                                value="{{ Auth::user()->name }}"
-                                readonly
-                            >
+                            <input type="text" id="Document_Printed_By" class="form-control w-100 modal-readonly-field" value="{{ Auth::user()->name }}" readonly>
 
-                            <input
-                                type="hidden"
-                                name="user_id"
-                                value="{{ Auth::id() }}"
-                            >
+                            <input type="hidden" name="user_id" value="{{ Auth::id() }}">
 
                         </div>
 
@@ -2620,28 +2492,10 @@
                                 <div class="calenderauditee">
 
                                     {{-- Display date field --}}
-                                    <input
-                                        type="text"
-                                        id="issued_date_display"
-                                        placeholder="DD-MMM-YYYY"
-                                        class="form-control w-100"
-                                        readonly
-                                        required
-                                        onclick="openIssuedDatePicker()"
-                                    >
+                                    <input type="text" id="issued_date_display" placeholder="DD-MMM-YYYY" class="form-control w-100" readonly required onclick="openIssuedDatePicker()">
 
                                     {{-- Actual date field --}}
-                                    <input
-                                        type="date"
-                                        id="issued_date"
-                                        name="issued_date"
-                                        class="hide-input"
-                                        required
-                                        oninput="handleDateInput(
-                                            this,
-                                            'issued_date_display'
-                                        )"
-                                    >
+                                    <input type="date" id="issued_date" name="issued_date" class="hide-input" required oninput="handleDateInput(this, 'issued_date_display')">
 
                                 </div>
 
@@ -2661,15 +2515,7 @@
                                 <span class="text-danger">*</span>
                             </label>
 
-                            <input
-                                type="number"
-                                id="issued_copies"
-                                name="issued_copies"
-                                min="1"
-                                class="form-control w-100 modal-readonly-field"
-                                readonly
-                                required
-                            >
+                            <input type="number" id="issued_copies" name="issued_copies" min="1" class="form-control w-100 modal-readonly-field" readonly required>
 
                         </div>
 
@@ -2684,14 +2530,7 @@
                                 <span class="text-danger">*</span>
                             </label>
 
-                            <input
-                                type="number"
-                                id="page_no"
-                                name="page_no"
-                                min="1"
-                                class="form-control w-100"
-                                placeholder="Enter page number to print"
-                            >
+                            <input type="number" id="page_no" name="page_no" min="1" class="form-control w-100" placeholder="Enter page number to print">
 
                             <small class="text-muted">
                                 Only this page will be printed for all copies.
@@ -2711,15 +2550,7 @@
                                 <span class="text-danger">*</span>
                             </label>
 
-                            <textarea
-                                id="print_reason"
-                                name="print_reason"
-                                class="form-control w-100 modal-readonly-field"
-                                maxlength="255"
-                                rows="3"
-                                readonly
-                                required
-                            ></textarea>
+                            <textarea id="print_reason" name="print_reason" class="form-control w-100 modal-readonly-field" maxlength="255" rows="3" readonly required></textarea>
 
                         </div>
 
@@ -2736,20 +2567,10 @@
                             </label>
 
                             {{-- Display user name --}}
-                            <input
-                                type="text"
-                                id="issuance_to_name"
-                                class="form-control w-100 modal-readonly-field"
-                                readonly
-                                required
-                            >
+                            <input type="text" id="issuance_to_name" class="form-control w-100 modal-readonly-field" readonly required>
 
                             {{-- Actual user ID --}}
-                            <input
-                                type="hidden"
-                                id="issuance_to"
-                                name="issuance_to"
-                            >
+                            <input type="hidden" id="issuance_to" name="issuance_to">
 
                         </div>
 
@@ -2764,18 +2585,9 @@
                                 Issued To Department
                             </label>
 
-                            <input
-                                type="text"
-                                id="department_name"
-                                class="form-control w-100 modal-readonly-field"
-                                readonly
-                            >
+                            <input type="text" id="department_name" class="form-control w-100 modal-readonly-field" readonly>
 
-                            <input
-                                type="hidden"
-                                id="department"
-                                name="department"
-                            >
+                            <input type="hidden" id="department" name="department">
 
                         </div>
 
@@ -2807,22 +2619,11 @@
                     {{-- Modal Footer --}}
                     <div class="modal-footer">
 
-                        <button
-                            type="submit"
-                            class="btn btn-primary rounded"
-                            {{ $documentRequests->isEmpty()
-                                ? 'disabled'
-                                : ''
-                            }}
-                        >
+                        <button type="submit" class="btn btn-primary rounded" {{ $documentRequests->isEmpty() ? 'disabled' : ''}}>
                             Submit
                         </button>
 
-                        <button
-                            type="button"
-                            class="btn btn-secondary"
-                            data-bs-dismiss="modal"
-                        >
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                             Close
                         </button>
 
@@ -2841,30 +2642,21 @@
          */
         function fillDocumentRequestDetails(select) {
 
-            const option =
-                select.options[select.selectedIndex];
+            const option = select.options[select.selectedIndex];
 
-            const requestRecord =
-                option.dataset.requestRecord || '';
+            const requestRecord = option.dataset.requestRecord || '';
 
-            const department =
-                option.dataset.department || '';
+            const department = option.dataset.department || '';
 
-            const requestTo =
-                option.dataset.requestTo || '';
+            const requestTo = option.dataset.requestTo || '';
 
-            const requestToName =
-                option.dataset.requestToName || '';
+            const requestToName = option.dataset.requestToName || '';
 
-            const numberOfCopies =
-                option.dataset.numberOfCopies || '';
+            const numberOfCopies = option.dataset.numberOfCopies || '';
 
-            const reason =
-                option.dataset.reason || '';
+            const reason = option.dataset.reason || '';
 
-            const printSopType =
-                option.dataset.printSopType || '';    
-
+            const printSopType = option.dataset.printSopType || '';    
 
             /*
             |--------------------------------------------------------------------------
@@ -2872,9 +2664,7 @@
             |--------------------------------------------------------------------------
             */
 
-            document
-                .getElementById('request_record')
-                .value = requestRecord;
+            document.getElementById('request_record').value = requestRecord;
 
 
             /*
@@ -2883,9 +2673,7 @@
             |--------------------------------------------------------------------------
             */
 
-            document
-                .getElementById('issued_copies')
-                .value = numberOfCopies;
+            document.getElementById('issued_copies').value = numberOfCopies;
 
 
             /*
@@ -2894,9 +2682,7 @@
             |--------------------------------------------------------------------------
             */
 
-            document
-                .getElementById('print_reason')
-                .value = reason;
+            document.getElementById('print_reason').value = reason;
 
 
             /*
@@ -2905,13 +2691,9 @@
             |--------------------------------------------------------------------------
             */
 
-            document
-                .getElementById('issuance_to')
-                .value = requestTo;
+            document.getElementById('issuance_to').value = requestTo;
 
-            document
-                .getElementById('issuance_to_name')
-                .value = requestToName;
+            document.getElementById('issuance_to_name').value = requestToName;
 
 
             /*
@@ -2920,13 +2702,9 @@
             |--------------------------------------------------------------------------
             */
 
-            document
-                .getElementById('department_name')
-                .value = department;
+            document.getElementById('department_name').value = department;
 
-            document
-                .getElementById('department')
-                .value = department;
+            document.getElementById('department').value = department;
 
                     /*
             |--------------------------------------------------------------------------
@@ -2934,11 +2712,9 @@
             |--------------------------------------------------------------------------
             */
 
-            const pageNoWrapper =
-                document.getElementById('page_no_wrapper');
+            const pageNoWrapper = document.getElementById('page_no_wrapper');
 
-            const pageNoInput =
-                document.getElementById('page_no');
+            const pageNoInput = document.getElementById('page_no');
 
             if (printSopType === 'single_page_print') {
 
@@ -2962,17 +2738,13 @@
          */
         function openIssuedDatePicker() {
 
-            const dateInput =
-                document.getElementById('issued_date');
+            const dateInput = document.getElementById('issued_date');
 
             if (!dateInput) {
                 return;
             }
 
-            if (
-                typeof dateInput.showPicker ===
-                'function'
-            ) {
+            if (typeof dateInput.showPicker === 'function') {
                 dateInput.showPicker();
             } else {
                 dateInput.click();
@@ -2983,13 +2755,9 @@
         /**
          * YYYY-MM-DD date ko DD-MMM-YYYY me show karega.
          */
-        function handleDateInput(
-            dateInput,
-            displayId
-        ) {
+        function handleDateInput(dateInput, displayId) {
 
-            const displayInput =
-                document.getElementById(displayId);
+            const displayInput = document.getElementById(displayId);
 
             if (!displayInput) {
                 return;
@@ -3002,27 +2770,15 @@
                 return;
             }
 
-            const [year, month, day] =
-                dateInput.value.split('-');
+            const [year, month, day] = dateInput.value.split('-');
 
-            const selectedDate =
-                new Date(
-                    Number(year),
-                    Number(month) - 1,
-                    Number(day)
-                );
+            const selectedDate = new Date(Number(year), Number(month) - 1, Number(day));
 
-            displayInput.value =
-                selectedDate
-                    .toLocaleDateString(
-                        'en-GB',
-                        {
+            displayInput.value = selectedDate.toLocaleDateString('en-GB',{
                             day: '2-digit',
                             month: 'short',
                             year: 'numeric'
-                        }
-                    )
-                    .replace(/ /g, '-');
+                        }).replace(/ /g, '-');
         }
 
 
@@ -3033,10 +2789,7 @@
             'DOMContentLoaded',
             function () {
 
-                const form =
-                    document.getElementById(
-                        'document-download-form'
-                    );
+                const form = document.getElementById('document-download-form');
 
                 if (!form) {
                     return;
@@ -3046,14 +2799,11 @@
                     'submit',
                     function (event) {
 
-                        const requestId =
-                            document.getElementById('document_request_id').value;
+                        const requestId = document.getElementById('document_request_id').value;
 
-                        const issuedDate =
-                            document.getElementById('issued_date').value;
+                        const issuedDate = document.getElementById('issued_date').value;
 
-                        const issuedCopies =
-                            document.getElementById('issued_copies').value;
+                        const issuedCopies = document.getElementById('issued_copies').value;
 
                         const issuanceTo = document.getElementById('issuance_to').value;
 
@@ -3069,9 +2819,7 @@
 
                                 event.preventDefault();
 
-                                alert(
-                                    'Please enter a valid Page No.'
-                                );
+                                alert('Please enter a valid Page No.');
 
                                 return;
                             }
@@ -3098,19 +2846,11 @@
                         }
 
 
-                        if (
-                            !issuedCopies ||
-                            parseInt(
-                                issuedCopies,
-                                10
-                            ) < 1
-                        ) {
+                        if (!issuedCopies || parseInt(issuedCopies, 10) < 1) {
 
                             event.preventDefault();
 
-                            alert(
-                                'Invalid number of copies.'
-                            );
+                            alert('Invalid number of copies.');
 
                             return;
                         }
@@ -3120,9 +2860,7 @@
 
                             event.preventDefault();
 
-                            alert(
-                                'Issued To user is not available.'
-                            );
+                            alert('Issued To user is not available.');
 
                             return;
                         }
