@@ -201,7 +201,6 @@ class CCController extends Controller
             $files = [];
             if ($request->hasfile('initial_update_attach')) {
                 foreach ($request->file('initial_update_attach') as $file) {
-                    // $name = $request->name . 'initial_update_attach' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'initial_update_attach' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -214,7 +213,6 @@ class CCController extends Controller
             $files = [];
             if ($request->hasfile('hod_assessment_attach')) {
                 foreach ($request->file('hod_assessment_attach') as $file) {
-                    // $name = $request->name . 'hod_assessment_attach' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'hod_assessment_attach' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -240,7 +238,6 @@ class CCController extends Controller
             $files = [];
             if ($request->hasfile('risk_assessment_atch')) {
                 foreach ($request->file('risk_assessment_atch') as $file) {
-                    // $name = "CC" . '-risk_assessment_atch' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = "CC-risk_assessment_atch" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -751,30 +748,6 @@ class CCController extends Controller
 
         $docdetail = new Docdetail();
 
-        // $docdetail->cc_id = $openState->id;
-        // if (!empty($request->serial_number)) {
-        //     $docdetail->sno = serialize($request->serial_number);
-        // }
-        // if (!empty($request->current_doc_number)) {
-        //     $docdetail->current_doc_no = serialize($request->current_doc_number);
-        // }
-        // if (!empty($request->current_version)) {
-        //     $docdetail->current_version_no = serialize($request->current_version);
-        // }
-        // if (!empty($request->new_doc_number)) {
-        //     $docdetail->new_doc_no = serialize($request->new_doc_number);
-        // }
-        // if (!empty($request->new_version)) {
-        //     $docdetail->new_version_no = serialize($request->new_version);
-        // }
-        // $docdetail->current_practice = $request->current_practice;
-        // $docdetail->proposed_change = $request->proposed_change;
-        // $docdetail->reason_change = $request->reason_change;
-        // $docdetail->other_comment = $request->other_comment;
-        // $docdetail->supervisor_comment = $request->supervisor_comment;
-        // $docdetail->save();
-
-
 
         $review = new Qareview();
         $review->cc_id = $openState->id;
@@ -788,7 +761,6 @@ class CCController extends Controller
             $files = [];
             if ($request->hasfile('qa_head')) {
                 foreach ($request->file('qa_head') as $file) {
-
 
                     $name = "CC" . '-qa_head' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
@@ -832,22 +804,10 @@ class CCController extends Controller
              $info->Microbiology = $request->Microbiology;
 
          }
-        //  if ($request->Microbiology_Person) {
-        //      $info->Microbiology_Person = implode(',', $request->Microbiology_Person);
-        //  } else {
-        //      toastr()->warning('CFT reviewers can not be empty');
-        //      return back();
-        //  }
 
         if ($request->Microbiology == "yes") {
             $info->Microbiology = $request->Microbiology;
         }
-        // if ($request->Microbiology_Person) {
-        //     $info->Microbiology_Person = implode(',', $request->Microbiology_Person);
-        // } else {
-        //     toastr()->warning('CFT reviewers can not be empty');
-        //     return back();
-        // }
 
         $info->bd_domestic = $request->bd_domestic;
         $info->Bd_Person = $request->Bd_Person;
@@ -980,12 +940,6 @@ class CCController extends Controller
         $closure->save();
 
         //<!------------------------RCMS Documents---------------->
-
-
-
-
-
-
         $history = new RcmDocHistory();
         $history->cc_id = $openState->id;
         $history->activity_type = 'Record Number';
@@ -1019,24 +973,6 @@ class CCController extends Controller
             $history->action_name = 'Create';
             $history->save();
         }
-
-
-        // if (!empty($openState->department_code)) {
-        //     $history = new RcmDocHistory();
-        //     $history->cc_id = $openState->id;
-        //     $history->activity_type = 'Department Code';
-        //     $history->previous = "Null";
-        //     $history->current = Helpers::getDivisionName($openState->department_code);
-        //     $history->comment = "NA";
-        //     $history->user_id = Auth::user()->id;
-        //     $history->user_name = Auth::user()->name;
-        //     $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        //     $history->origin_state = $openState->status;
-        //     $history->change_to =   "Opened";
-        //     $history->change_from = "Initiation";
-        //     $history->action_name = 'Create';
-        //     $history->save();
-        // }
 
 
             $history = new RcmDocHistory;
@@ -1122,7 +1058,7 @@ class CCController extends Controller
             $history->action_name = 'Create';
             $history->save();
 
-            if(!empty($request->refence_change)){
+        if(!empty($request->refence_change)){
             $history = new RcmDocHistory;
             $history->cc_id = $openState->id;
             $history->activity_type = 'Reference Change Proposal and Justification';
@@ -1246,7 +1182,6 @@ class CCController extends Controller
         }
 
 
-
         if(!empty($request->others)){
             $history = new RcmDocHistory;
             $history->cc_id = $openState->id;
@@ -1282,8 +1217,6 @@ class CCController extends Controller
             $history->save();
         }
 
-
-       
 
         if(!empty($request->hod_person)){
             $history = new RcmDocHistory;
@@ -1348,8 +1281,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1808,8 +1741,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1826,12 +1759,10 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
-
-
 
         
         if(!empty($request->risk_identification)){
@@ -1846,8 +1777,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1863,8 +1794,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1880,8 +1811,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1897,8 +1828,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1914,27 +1845,10 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
-
-        // if(!empty($request->supervisor_comment)){
-        //     $history = new RcmDocHistory;
-        //     $history->cc_id = $openState->id;
-        //     $history->activity_type = 'Supervisor Comments';
-        //     $history->previous = "NULL";
-        //     $history->current = $openState->supervisor_comment;
-        //     $history->comment = "Not Applicable";
-        //     $history->user_id = Auth::user()->id;
-        //     $history->user_name = Auth::user()->name;
-        //     $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        //     $history->origin_state = $openState->status;
-        //     $history->change_to =   "Opened";
-        //         $history->change_from = "Initiation";
-        //         $history->action_name = 'Create';
-        //     $history->save();
-        // }
 
         if(!empty($request->type_chnage)){
             $history = new RcmDocHistory;
@@ -1948,8 +1862,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1965,8 +1879,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -1983,8 +1897,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2000,8 +1914,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2035,8 +1949,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2052,8 +1966,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2070,73 +1984,10 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
-
-
-        //---------------------------------------//
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Is Group Review Required?';
-        // $history->previous = "NULL";
-        // $history->current = $openState->goup_review;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Production';
-        // $history->previous = "NULL";
-        // $history->current = $openState->Production;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Production Person';
-        // $history->previous = "NULL";
-        // $history->current = $openState->Production_Person;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Quality Approver';
-        // $history->previous = "NULL";
-        // $history->current = $openState->Quality_Approver;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Quality Approver Person';
-        // $history->previous = "NULL";
-        // $history->current = $openState->Quality_Approver_Person;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
 
         if(!empty($request->Microbiology)){
             $history = new RcmDocHistory;
@@ -2150,8 +2001,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2168,49 +2019,10 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
-
-
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Others';
-        // $history->previous = "NULL";
-        // $history->current = $openState->bd_domestic;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Others Person';
-        // $history->previous = "NULL";
-        // $history->current = $openState->bd_domesticBd_Person;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
-
-        // $history = new RcmDocHistory;
-        // $history->cc_id = $openState->id;
-        // $history->activity_type = 'Additional Attachments';
-        // $history->previous = "NULL";
-        // $history->current = $openState->additional_attachments;
-        // $history->comment = "Not Applicable";
-        // $history->user_id = Auth::user()->id;
-        // $history->user_name = Auth::user()->name;
-        // $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        // $history->origin_state = $openState->status;
-        // $history->save();
-
 
         // ----------------------Group Comments History------------------------
 
@@ -2226,8 +2038,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2243,8 +2055,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2260,8 +2072,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->Engineering_comments)){
@@ -2276,8 +2088,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->Instrumentation_comments)){
@@ -2292,8 +2104,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->Validation_comments)){
@@ -2308,8 +2120,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->Others_comments)){
@@ -2324,8 +2136,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->Group_comments)){
@@ -2340,8 +2152,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2357,8 +2169,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2373,114 +2185,12 @@ class CCController extends Controller
             $history->user_name = Auth::user()->name;
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
-            $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+        $history->change_to =   "Opened";
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
-        // if(!empty($request->severity)){
-        //     $history = new RcmDocHistory;
-        //     $history->cc_id = $openState->id;
-        //     $history->activity_type = 'Severity';
-        //     $history->previous = "NULL";
-
-        //     if($request->severity == 1){
-        //         $history->current = "Negligible";
-        //     } elseif($request->severity == 2){
-        //         $history->current = "Minor";
-        //     } elseif($request->severity == 3){
-        //         $history->current = "Moderate";
-        //     }elseif ($request->severity == 4){
-        //         $history->current = "Major";
-        //     }else {
-        //         $history->current = "Fatel";
-        //     }
-
-        //     $history->comment = "Not Applicable";
-        //     $history->user_id = Auth::user()->id;
-        //     $history->user_name = Auth::user()->name;
-        //     $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        //     $history->origin_state = $openState->status;
-        //     $history->change_to =   "Opened";
-        //     $history->change_from = "Initiation";
-        //     $history->action_name = 'Create';
-        //     $history->save();
-        // }
-
-        // if(!empty($request->Occurance)){
-        //     $history = new RcmDocHistory;
-        //     $history->cc_id = $openState->id;
-        //     $history->activity_type = 'Occurance';
-        //     $history->previous = "NULL";
-
-        //     if($request->Occurance == 1){
-        //         $history->current = "Very Likely";
-        //     } elseif($request->Occurance == 2){
-        //         $history->current = "Likely";
-        //     } elseif($request->Occurance == 3){
-        //         $history->current = "Unlikely";
-        //     }elseif ($request->Occurance == 4){
-        //         $history->current = "Rare";
-        //     }else {
-        //         $history->current = "Extremely Unlikely";
-        //     }
-
-        //     $history->comment = "Not Applicable";
-        //     $history->user_id = Auth::user()->id;
-        //     $history->user_name = Auth::user()->name;
-        //     $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        //     $history->origin_state = $openState->status;
-        //     $history->change_to =   "Opened";
-        //     $history->change_from = "Initiation";
-        //     $history->action_name = 'Create';
-        //     $history->save();
-        // }
-
-        // if(!empty($request->Detection)){
-        //     $history = new RcmDocHistory;
-        //     $history->cc_id = $openState->id;
-        //     $history->activity_type = 'Detection';
-        //     $history->previous = "NULL";
-
-        //     if($request->Detection == 1){
-        //         $history->current = "Likely";
-        //     } elseif($request->Detection == 2){
-        //         $history->current = "Unlikely";
-        //     } elseif($request->Detection == 3){
-        //         $history->current = "Rare";
-        //     } else {
-        //         $history->current = "Impossible";
-        //     }
-
-        //     $history->comment = "Not Applicable";
-        //     $history->user_id = Auth::user()->id;
-        //     $history->user_name = Auth::user()->name;
-        //     $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        //     $history->origin_state = $openState->status;
-        //     $history->change_to =   "Opened";
-        //     $history->change_from = "Initiation";
-        //     $history->action_name = 'Create';
-        //     $history->save();
-        // }
-
-        // if(!empty($request->RPN)){
-        //     $history = new RcmDocHistory;
-        //     $history->cc_id = $openState->id;
-        //     $history->activity_type = 'RPN';
-        //     $history->previous = "NULL";
-        //     $history->current = $openState->RPN;
-        //     $history->comment = "Not Applicable";
-        //     $history->user_id = Auth::user()->id;
-        //     $history->user_name = Auth::user()->name;
-        //     $history->user_role = \Helpers::getRoleName(Auth::user()->role);
-        //     $history->origin_state = $openState->status;
-        //     $history->change_to =   "Opened";
-        //         $history->change_from = "Initiation";
-        //         $history->action_name = 'Create';
-        //     $history->save();
-        // }
-
-
+        
         if(!empty($request->risk_evaluation)){
             $history = new RcmDocHistory;
             $history->cc_id = $openState->id;
@@ -2493,8 +2203,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2510,8 +2220,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->qa_appro_comments)){
@@ -2526,8 +2236,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->feedback)){
@@ -2542,8 +2252,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2559,8 +2269,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2576,8 +2286,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->Effectiveness_checker)){
@@ -2592,8 +2302,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         if(!empty($request->feedbackeffective_check)){
@@ -2608,8 +2318,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2625,8 +2335,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
 
@@ -2642,8 +2352,8 @@ class CCController extends Controller
             $history->user_role = \Helpers::getRoleName(Auth::user()->role);
             $history->origin_state = $openState->status;
             $history->change_to =   "Opened";
-                $history->change_from = "Initiation";
-                $history->action_name = 'Create';
+            $history->change_from = "Initiation";
+            $history->action_name = 'Create';
             $history->save();
         }
         toastr()->success("Record is created Successfully");
@@ -2698,7 +2408,6 @@ class CCController extends Controller
         }
 
 
-
         $data = CC::find($id);
 
 
@@ -2738,42 +2447,13 @@ class CCController extends Controller
 
         $due_date_extension = $data->due_date_extension;
         $impactassement   =  table_cc_impactassement::where('cc_id', $id)->get();
-        return view('frontend.change-control.CCview', compact(
-            'data',
-            'docdetail',
-            // 'productDetailGrid',
-            'cftReviewerIds',
-            'data1',
-            'affetctedDocumnetGrid',
-            'preRiskAssessment',
-            'review',
-            'evaluation',
-            'info',
-            'division',
-            'cc_cfts',
-            'comments',
-            'impactassement',
-            'dataMore',
-            // 'assessment',
-            'approcomments',
-            'closure',
-            "hod",
-            "cft",
-            "due_date_extension",
-            "cc_lid",
-            "pre",
-            "previousRelated",
-        "relatedRecords",
-        "changeProposalRecords"
-        ));
+        return view('frontend.change-control.CCview', compact('data','docdetail','cftReviewerIds','data1','affetctedDocumnetGrid','preRiskAssessment','review','evaluation','info','division','cc_cfts','comments','impactassement','dataMore','approcomments','closure',"hod","cft","due_date_extension","cc_lid","pre","previousRelated","relatedRecords","changeProposalRecords"));
     }
 
     public function update(Request $request, $id)
     {
 
-
         $lastDocCft = CcCft::where('cc_id', $id)->first();
-
 
         $lastDocument = CC::find($id);
         $openState = CC::find($id);
@@ -2834,182 +2514,183 @@ class CCController extends Controller
             }
 
 
-                        if (!empty($request->RA_attachment_second) || !empty($request->deleted_RA_attachment_second)) {
-                            $existingFiles = json_decode($cc_cfts->RA_attachment_second, true) ?? [];
+            if (!empty($request->RA_attachment_second) || !empty($request->deleted_RA_attachment_second)) {
+                $existingFiles = json_decode($cc_cfts->RA_attachment_second, true) ?? [];
 
-                            // Handle deleted files
-                            if (!empty($request->deleted_RA_attachment_second)) {
-                                $filesToDelete = explode(',', $request->deleted_RA_attachment_second);
-                                $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
-                                    return !in_array($file, $filesToDelete);
-                                });
-                            }
+                // Handle deleted files
+                if (!empty($request->deleted_RA_attachment_second)) {
+                    $filesToDelete = explode(',', $request->deleted_RA_attachment_second);
+                    $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
+                        return !in_array($file, $filesToDelete);
+                    });
+                }
 
-                            // Handle new files
-                            $newFiles = [];
-                            if ($request->hasFile('RA_attachment_second')) {
-                                foreach ($request->file('RA_attachment_second') as $file) {
-                                    $name = $request->name . "RA_attachment_second" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                                    $file->move(public_path('upload/'), $name);
-                                    $newFiles[] = $name;
-                                }
-                            }
-
-                            // Merge existing and new files
-                            $allFiles = array_merge($existingFiles, $newFiles);
-                            $cc_cfts->RA_attachment_second = json_encode($allFiles);
-                        }
-
-                        $cc_cfts->update();
-
-                if (!empty($request->qa_final_attach) || !empty($request->deleted_qa_final_attach)) {
-                    $existingFiles = json_decode($Cft->qa_final_attach, true) ?? [];
-
-                    // Handle deleted files
-                    if (!empty($request->deleted_qa_final_attach)) {
-                        $filesToDelete = explode(',', $request->deleted_qa_final_attach);
-                        $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
-                            return !in_array($file, $filesToDelete);
-                        });
+                // Handle new files
+                $newFiles = [];
+                if ($request->hasFile('RA_attachment_second')) {
+                    foreach ($request->file('RA_attachment_second') as $file) {
+                        $name = $request->name . "RA_attachment_second" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                        $file->move(public_path('upload/'), $name);
+                        $newFiles[] = $name;
                     }
+                }
 
-                    // Handle new files
-                    $newFiles = [];
-                    if ($request->hasFile('qa_final_attach')) {
-                        foreach ($request->file('qa_final_attach') as $file) {
-                            $name = $request->name . "qa_final_attach" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                            $file->move(public_path('upload/'), $name);
-                            $newFiles[] = $name;
-                        }
+                // Merge existing and new files
+                $allFiles = array_merge($existingFiles, $newFiles);
+                $cc_cfts->RA_attachment_second = json_encode($allFiles);
+            }
+
+            $cc_cfts->update();
+
+            if (!empty($request->qa_final_attach) || !empty($request->deleted_qa_final_attach)) {
+                $existingFiles = json_decode($Cft->qa_final_attach, true) ?? [];
+
+                // Handle deleted files
+                if (!empty($request->deleted_qa_final_attach)) {
+                    $filesToDelete = explode(',', $request->deleted_qa_final_attach);
+                    $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
+                        return !in_array($file, $filesToDelete);
+                    });
+                }
+
+                // Handle new files
+                $newFiles = [];
+                if ($request->hasFile('qa_final_attach')) {
+                    foreach ($request->file('qa_final_attach') as $file) {
+                        $name = $request->name . "qa_final_attach" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                        $file->move(public_path('upload/'), $name);
+                        $newFiles[] = $name;
                     }
-
-                    // Merge existing and new files
-                    $allFiles = array_merge($existingFiles, $newFiles);
-                    $Cft->qa_final_attach = json_encode($allFiles);
                 }
 
-                $Cft->update();
-
-
-        if (!empty($request->change_details_attachments) || !empty($request->deleted_change_details_attachments)) {
-            $existingFiles = json_decode($cc_cfts->change_details_attachments, true) ?? [];
-
-            // Handle deleted files
-            if (!empty($request->deleted_change_details_attachments)) {
-                $filesToDelete = explode(',', $request->deleted_change_details_attachments);
-                $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
-                    return !in_array($file, $filesToDelete);
-                });
+                // Merge existing and new files
+                $allFiles = array_merge($existingFiles, $newFiles);
+                $Cft->qa_final_attach = json_encode($allFiles);
             }
 
-            // Handle new files
-            $newFiles = [];
-            if ($request->hasFile('change_details_attachments')) {
-                foreach ($request->file('change_details_attachments') as $file) {
-                    $name = $request->name . "change_details_attachments" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                    $file->move(public_path('upload/'), $name);
-                    $newFiles[] = $name;
+            $Cft->update();
+
+
+            if (!empty($request->change_details_attachments) || !empty($request->deleted_change_details_attachments)) {
+                $existingFiles = json_decode($cc_cfts->change_details_attachments, true) ?? [];
+
+                // Handle deleted files
+                if (!empty($request->deleted_change_details_attachments)) {
+                    $filesToDelete = explode(',', $request->deleted_change_details_attachments);
+                    $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
+                        return !in_array($file, $filesToDelete);
+                    });
                 }
-            }
 
-            // Merge existing and new files
-            $allFiles = array_merge($existingFiles, $newFiles);
-            $cc_cfts->change_details_attachments = json_encode($allFiles);
-        }
-        $cc_cfts->save();
-
-
-        if (!empty($request->hod_assessment_attachment) || !empty($request->deleted_hod_assessment_attachment)) {
-            $existingFiles = json_decode($cc_cfts->hod_assessment_attachment, true) ?? [];
-
-            // Handle deleted files
-            if (!empty($request->deleted_hod_assessment_attachment)) {
-                $filesToDelete = explode(',', $request->deleted_hod_assessment_attachment);
-                $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
-                    return !in_array($file, $filesToDelete);
-                });
-            }
-
-            // Handle new files
-            $newFiles = [];
-            if ($request->hasFile('hod_assessment_attachment')) {
-                foreach ($request->file('hod_assessment_attachment') as $file) {
-                    $name = $request->name . "hod_assessment_attachment" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                    $file->move(public_path('upload/'), $name);
-                    $newFiles[] = $name;
+                // Handle new files
+                $newFiles = [];
+                if ($request->hasFile('change_details_attachments')) {
+                    foreach ($request->file('change_details_attachments') as $file) {
+                        $name = $request->name . "change_details_attachments" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                        $file->move(public_path('upload/'), $name);
+                        $newFiles[] = $name;
+                    }
                 }
+
+                // Merge existing and new files
+                $allFiles = array_merge($existingFiles, $newFiles);
+                $cc_cfts->change_details_attachments = json_encode($allFiles);
             }
-
-            // Merge existing and new files
-            $allFiles = array_merge($existingFiles, $newFiles);
-            $cc_cfts->hod_assessment_attachment = json_encode($allFiles);
-        }
-        $cc_cfts->save();
+            $cc_cfts->save();
 
 
-        if (!empty($request->qa_cqa_attach) || !empty($request->deleted_qa_cqa_attach)) {
-            $existingFiles = json_decode($cc_cfts->qa_cqa_attach, true) ?? [];
+            if (!empty($request->hod_assessment_attachment) || !empty($request->deleted_hod_assessment_attachment)) {
+                $existingFiles = json_decode($cc_cfts->hod_assessment_attachment, true) ?? [];
 
-            // Handle deleted files
-            if (!empty($request->deleted_qa_cqa_attach)) {
-                $filesToDelete = explode(',', $request->deleted_qa_cqa_attach);
-                $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
-                    return !in_array($file, $filesToDelete);
-                });
-            }
-
-            // Handle new files
-            $newFiles = [];
-            if ($request->hasFile('qa_cqa_attach')) {
-                foreach ($request->file('qa_cqa_attach') as $file) {
-                    $name = $request->name . "qa_cqa_attach" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                    $file->move(public_path('upload/'), $name);
-                    $newFiles[] = $name;
+                // Handle deleted files
+                if (!empty($request->deleted_hod_assessment_attachment)) {
+                    $filesToDelete = explode(',', $request->deleted_hod_assessment_attachment);
+                    $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
+                        return !in_array($file, $filesToDelete);
+                    });
                 }
-            }
 
-            // Merge existing and new files
-            $allFiles = array_merge($existingFiles, $newFiles);
-            $cc_cfts->qa_cqa_attach = json_encode($allFiles);
-        }
-        $cc_cfts->save();
-
-
-        if (!empty($request->intial_update_attach) || !empty($request->deleted_intial_update_attach)) {
-            $existingFiles = json_decode($cc_cfts->intial_update_attach, true) ?? [];
-
-            // Handle deleted files
-            if (!empty($request->deleted_intial_update_attach)) {
-                $filesToDelete = explode(',', $request->deleted_intial_update_attach);
-                $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
-                    return !in_array($file, $filesToDelete);
-                });
-            }
-
-            // Handle new files
-            $newFiles = [];
-            if ($request->hasFile('intial_update_attach')) {
-                foreach ($request->file('intial_update_attach') as $file) {
-                    $name = $request->name . "intial_update_attach" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                    $file->move(public_path('upload/'), $name);
-                    $newFiles[] = $name;
+                // Handle new files
+                $newFiles = [];
+                if ($request->hasFile('hod_assessment_attachment')) {
+                    foreach ($request->file('hod_assessment_attachment') as $file) {
+                        $name = $request->name . "hod_assessment_attachment" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                        $file->move(public_path('upload/'), $name);
+                        $newFiles[] = $name;
+                    }
                 }
-            }
 
-            // Merge existing and new files
-            $allFiles = array_merge($existingFiles, $newFiles);
-            $cc_cfts->intial_update_attach = json_encode($allFiles);
-        }
-       $cc_cfts->save();
+                // Merge existing and new files
+                $allFiles = array_merge($existingFiles, $newFiles);
+                $cc_cfts->hod_assessment_attachment = json_encode($allFiles);
+            }
+            $cc_cfts->save();
+
+
+            if (!empty($request->qa_cqa_attach) || !empty($request->deleted_qa_cqa_attach)) {
+                $existingFiles = json_decode($cc_cfts->qa_cqa_attach, true) ?? [];
+
+                // Handle deleted files
+                if (!empty($request->deleted_qa_cqa_attach)) {
+                    $filesToDelete = explode(',', $request->deleted_qa_cqa_attach);
+                    $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
+                        return !in_array($file, $filesToDelete);
+                    });
+                }
+
+                // Handle new files
+                $newFiles = [];
+                if ($request->hasFile('qa_cqa_attach')) {
+                    foreach ($request->file('qa_cqa_attach') as $file) {
+                        $name = $request->name . "qa_cqa_attach" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                        $file->move(public_path('upload/'), $name);
+                        $newFiles[] = $name;
+                    }
+                }
+
+                // Merge existing and new files
+                $allFiles = array_merge($existingFiles, $newFiles);
+                $cc_cfts->qa_cqa_attach = json_encode($allFiles);
+            }
+            $cc_cfts->save();
+
+
+            if (!empty($request->intial_update_attach) || !empty($request->deleted_intial_update_attach)) {
+                $existingFiles = json_decode($cc_cfts->intial_update_attach, true) ?? [];
+
+                // Handle deleted files
+                if (!empty($request->deleted_intial_update_attach)) {
+                    $filesToDelete = explode(',', $request->deleted_intial_update_attach);
+                    $existingFiles = array_filter($existingFiles, function($file) use ($filesToDelete) {
+                        return !in_array($file, $filesToDelete);
+                    });
+                }
+
+                // Handle new files
+                $newFiles = [];
+                if ($request->hasFile('intial_update_attach')) {
+                    foreach ($request->file('intial_update_attach') as $file) {
+                        $name = $request->name . "intial_update_attach" . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                        $file->move(public_path('upload/'), $name);
+                        $newFiles[] = $name;
+                    }
+                }
+
+                // Merge existing and new files
+                $allFiles = array_merge($existingFiles, $newFiles);
+                $cc_cfts->intial_update_attach = json_encode($allFiles);
+            }
+            $cc_cfts->save();
+
         // $openState->initiator_id = Auth::user()->id;
         if($openState->stage == 1){
-        $openState->Initiator_Group = $request->Initiator_Group;
-        $openState->initiator_group_code = $request->initiator_group_code;
-        $openState->risk_assessment_required = $request->risk_assessment_required;
-        $openState->short_description = $request->short_description;
-        $openState->refence_change = $request->refence_change;
-        $openState->assign_to = $request->assign_to;
-        $openState->due_date = $request->due_date;
+            $openState->Initiator_Group = $request->Initiator_Group;
+            $openState->initiator_group_code = $request->initiator_group_code;
+            $openState->risk_assessment_required = $request->risk_assessment_required;
+            $openState->short_description = $request->short_description;
+            $openState->refence_change = $request->refence_change;
+            $openState->assign_to = $request->assign_to;
+            $openState->due_date = $request->due_date;
         }
         if ($request->related_records) {
             $openState->related_records = implode(',', $request->related_records);
@@ -3202,13 +2883,10 @@ class CCController extends Controller
         // $openState->form_progress = 'cft';
 
         if ($openState->stage == 3 || $openState->stage == 4 ){
-                // $form_progress = 'cft';
-                // $openState->form_progress = 'cft';
-                // $openState->update();
+
             $Cft = CcCft::where('cc_id', $id)->first();
             if($Cft && $openState->stage == 4 ){
                 // return $Cft;
-
 
                 $Cft->RA_Review = $request->RA_Review == null ? $Cft->RA_Review : $request->RA_Review;
                 $Cft->RA_person = $request->RA_person == null ? $Cft->RA_person : $request->RA_person;
@@ -3427,9 +3105,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('RA_attachment')) {
                     foreach ($request->file('RA_attachment') as $file) {
-
                         $name = $request->name . 'RA_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3453,7 +3129,6 @@ class CCController extends Controller
             if ($request->hasfile('Production_Table_Attachment')) {
                 $files = [];
                 foreach ($request->file('Production_Table_Attachment') as $file) {
-                    //$name = $request->name . 'Production_Table_Attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'Production_Table_Attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3465,7 +3140,6 @@ class CCController extends Controller
             if ($request->hasfile('ProductionLiquid_attachment')) {
                 $files = [];
                 foreach ($request->file('ProductionLiquid_attachment') as $file) {
-                // $name = $request->name . 'ProductionLiquid_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'ProductionLiquid_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3477,9 +3151,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Production_Injection_Attachment')) {
                     foreach ($request->file('Production_Injection_Attachment') as $file) {
-                    //  $name = $request->name . 'Production_Injection_Attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'Production_Injection_Attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3492,9 +3164,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Store_attachment')) {
                     foreach ($request->file('Store_attachment') as $file) {
-                    // $name = $request->name . 'Store_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'Store_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3506,9 +3176,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Quality_Control_attachment')) {
                     foreach ($request->file('Quality_Control_attachment') as $file) {
-                    //  $name = $request->name . 'Quality_Control_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'Quality_Control_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3520,9 +3188,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('ResearchDevelopment_attachment')) {
                     foreach ($request->file('ResearchDevelopment_attachment') as $file) {
-                        //$name = $request->name . 'ResearchDevelopment_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'ResearchDevelopment_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3534,9 +3200,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Engineering_attachment')) {
                     foreach ($request->file('Engineering_attachment') as $file) {
-                    // $name = $request->name . 'Engineering_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                    $name = $request->name . 'Engineering_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                
+                        $name = $request->name . 'Engineering_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3548,9 +3212,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Human_Resource_attachment')) {
                     foreach ($request->file('Human_Resource_attachment') as $file) {
-                    //     $name = $request->name . 'Human_Resource_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                    $name = $request->name . 'Human_Resource_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                
+                        $name = $request->name . 'Human_Resource_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3562,9 +3224,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Microbiology_attachment')) {
                     foreach ($request->file('Microbiology_attachment') as $file) {
-                       // $name = $request->name . 'Microbiology_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                         $name = $request->name . 'Microbiology_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
+                        $name = $request->name . 'Microbiology_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3590,9 +3250,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('CorporateQualityAssurance_attachment')) {
                     foreach ($request->file('CorporateQualityAssurance_attachment') as $file) {
-                       // $name = $request->name . 'CorporateQualityAssurance_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'CorporateQualityAssurance_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3603,11 +3261,9 @@ class CCController extends Controller
             if (!empty ($request->Environment_Health_Safety_attachment)) {
                 $files = [];
                 if ($request->hasfile('Environment_Health_Safety_attachment')) {
-                    foreach ($request->file('Environment_Health_Safety_attachment') as $file) {
-                       // $name = $request->name . 'Environment_Health_Safety_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                      
-                      $name = $request->name . 'Environment_Health_Safety_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                     $file->move('upload/', $name);
+                    foreach ($request->file('Environment_Health_Safety_attachment') as $file) {                      
+                        $name = $request->name . 'Environment_Health_Safety_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                        $file->move('upload/', $name);
                         $files[] = $name;
                     }
                 }
@@ -3618,9 +3274,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Information_Technology_attachment')) {
                     foreach ($request->file('Information_Technology_attachment') as $file) {
-                    //    $name = $request->name . 'Information_Technology_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                      $name = $request->name . 'Information_Technology_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
+                        $name = $request->name . 'Information_Technology_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3632,9 +3286,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('ContractGiver_attachment')) {
                     foreach ($request->file('ContractGiver_attachment') as $file) {
-                        //$name = $request->name . 'ContractGiver_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'ContractGiver_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3646,9 +3298,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Other1_attachment')) {
                     foreach ($request->file('Other1_attachment') as $file) {
-                      //  $name = $request->name . 'Other1_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                       $name = $request->name . 'Other1_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
+                        $name = $request->name . 'Other1_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3660,9 +3310,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Other2_attachment')) {
                     foreach ($request->file('Other2_attachment') as $file) {
-                      //  $name = $request->name . 'Other2_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                       $name = $request->name . 'Other2_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
+                        $name = $request->name . 'Other2_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3674,9 +3322,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Other3_attachment')) {
                     foreach ($request->file('Other3_attachment') as $file) {
-                       // $name = $request->name . 'Other3_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'Other3_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3688,9 +3334,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Other4_attachment')) {
                     foreach ($request->file('Other4_attachment') as $file) {
-                       // $name = $request->name . 'Other4_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
-                       $name = $request->name . 'Other4_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
+                        $name = $request->name . 'Other4_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3703,9 +3347,7 @@ class CCController extends Controller
                 $files = [];
                 if ($request->hasfile('Other5_attachment')) {
                     foreach ($request->file('Other5_attachment') as $file) {
-                      //  $name = $request->name . 'Other5_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                         $name = $request->name . 'Other5_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-       
                         $file->move('upload/', $name);
                         $files[] = $name;
                     }
@@ -3719,11 +3361,10 @@ class CCController extends Controller
             $cftUsers = DB::table('cc_cfts')->where(['cc_id' => $id])->first();
             // Define the column names
 
-
             $columns = ['Quality_Control_Person', 'QualityAssurance_person', 'Engineering_person', 'Environment_Health_Safety_person', 'Human_Resource_person', 'Information_Technology_person', 'Other1_person', 'Other2_person', 'Other3_person', 'Other4_person', 'Other5_person','RA_person', 'Production_Table_Person','ProductionLiquid_person','Production_Injection_Person','Store_person','ResearchDevelopment_person','Microbiology_person','RegulatoryAffair_person','CorporateQualityAssurance_person','ContractGiver_person'];
 
 
-            // Initialize an array to store the values
+                    // Initialize an array to store the values
                     $valuesArray = [];
 
                     foreach ($columns as $index => $column) {
@@ -3740,20 +3381,20 @@ class CCController extends Controller
                     $valuesArray = array_values($valuesArray);
 
                     foreach ($valuesArray as $u) {
-                            $email = Helpers::getInitiatorEmail($u);
-                            if ($email !== null) {
-                                try {
-                                    Mail::send(
-                                        'mail.view-mail',
-                                        ['data' => $openState],
-                                        function ($message) use ($email) {
-                                            $message->to($email)
-                                                ->subject("CFT Assgineed by " . Auth::user()->name);
-                                        }
-                                    );
-                                } catch (\Exception $e) {
-                                    //log error
-                                }
+                        $email = Helpers::getInitiatorEmail($u);
+                        if ($email !== null) {
+                            try {
+                                Mail::send(
+                                    'mail.view-mail',
+                                    ['data' => $openState],
+                                    function ($message) use ($email) {
+                                        $message->to($email)
+                                            ->subject("CFT Assgineed by " . Auth::user()->name);
+                                    }
+                                );
+                            } catch (\Exception $e) {
+                                //log error
+                            }
                         }
                     }
         }
@@ -3769,7 +3410,7 @@ class CCController extends Controller
         $areRdAttachSame = $lastDocCft->ResearchDevelopment_attachment === json_encode($request->ResearchDevelopment_attachment);
         $areEngAttachSame = $lastDocCft->Engineering_attachment === json_encode($request->Engineering_attachment);
         $areHrAttachSame = $lastDocCft->Human_Resource_attachment === json_encode($request->Human_Resource_attachment);
-       $areMicroAttachSame = $lastDocCft->Microbiology_attachment == json_encode($request->Microbiology_attachment);
+        $areMicroAttachSame = $lastDocCft->Microbiology_attachment == json_encode($request->Microbiology_attachment);
 
         $areRegAffairAttachSame = $lastDocCft->RegulatoryAffair_attachment == json_encode($request->RegulatoryAffair_attachment);
         $areCQAAttachSame = $lastDocCft->CorporateQualityAssurance_attachment == json_encode($request->CorporateQualityAssurance_attachment);

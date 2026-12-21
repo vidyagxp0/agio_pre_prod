@@ -889,14 +889,6 @@
                         </div>
                         @endif
 
-                        <!-- <div class="col-lg-6">
-                                            <div class="group-input">
-                                                <label for="Effectiveness check Attachments"><b>Effectiveness check
-                                                        Attachment</b></label>
-                                                <input type="file" id="myfile" name="Effectiveness_check_Attachment"
-                                                    value="{{ $data->Effectiveness_check_Attachment }}">
-                                            </div>
-                                        </div> -->
                         <div class="col-12">
                             <div class="group-input">
                                 <label for="Effectiveness check Attachments">Effectiveness check Attachment</label>
@@ -1003,7 +995,7 @@
                             <div class="group-input">
                                 <label for="Effectiveness Summary">Effectiveness Summary <span
                                 style="color: red;">*</span></label>
-                                <textarea name="effect_summary" {{ $data->stage == 3 && ($data->assign_to == Auth::user()->id) ? '' : 'readonly' }}>{{ $data->effect_summary }}</textarea>
+                                <textarea name="effect_summary" {{ $istab3 ? '' : 'readonly' }}>{{ $data->effect_summary }}</textarea>
                             </div>
                         </div>
                     </div>

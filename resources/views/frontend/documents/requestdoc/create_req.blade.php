@@ -78,14 +78,11 @@
                                             Request Department
                                         </label>
 
-                                        <input
-                                            type="text"
-                                            value="{{ Helpers::getUserDepartmentFromDB(Auth::user()->departmentid) }}"
-                                            readonly>
+                                        <input type="text" value="{{ Helpers::getUserDepartmentFromDB(Auth::user()->departmentid) }}" readonly>
                                     </div>
                                 </div>
 
-                                <div class="col-lg-6">
+                                {{-- <div class="col-lg-6">
                                     <div class="group-input">
                                         <label for="document_id">
                                             Document
@@ -100,6 +97,28 @@
                                                     {{ old('document_id') == $document->id ? 'selected' : '' }}>
                                                     {{ $document->document_number }}
                                                 </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div> --}}
+
+                                <div class="col-lg-6">
+                                    <div class="group-input">
+                                        <label for="document_id">
+                                            Document Number
+                                            <span class="text-danger">*</span>
+                                        </label>
+ 
+                                        <select name="document_id" id="document_id" required>
+                                            <option value="">-- Select Document Number --</option>
+                                            @foreach ($documents as $document)
+                                                @if (strtolower(trim((string) ($document->status ?? ''))) === 'effective' && (int) ($document->stage ?? 0) === 11)
+                                                    <option
+                                                        value="{{ $document->id }}"
+                                                        {{ old('document_id') == $document->id ? 'selected' : '' }}>
+                                                        {{ $document->document_number }}
+                                                    </option>
+                                                @endif
                                             @endforeach
                                         </select>
                                     </div>

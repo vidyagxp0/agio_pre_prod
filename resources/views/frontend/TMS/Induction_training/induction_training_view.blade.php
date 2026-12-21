@@ -491,7 +491,7 @@
                                                                     data-doc-number="{{ $dat->sop_type_short }}/{{ $dat->department_id }}/000{{ $dat->id }}/R{{ $dat->major }}"
                                                                     data-sop-id="{{ $dat->id }}"
                                                                     {{ $inductionTraining->document_number_1 == $dat->id ? 'selected' : '' }}>
-                                                                    {{ $dat->sop_type_short }}/{{ $dat->department_id }}/000{{ $dat->id }}/R{{ $dat->major }}
+                                                                    {{ $dat->document_number}}
                                                                 </option>
                                                             @endforeach
                                                         </select>

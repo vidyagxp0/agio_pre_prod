@@ -2078,7 +2078,6 @@ class DocumentController extends Controller
             $files = [];
             if ($request->hasfile('annex_XI_confi_attachment')) {
                 foreach ($request->file('annex_XI_confi_attachment') as $file) {
-                    // $name = $request->name . 'annex_XI_confi_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'annex_XI_confi_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2097,7 +2096,6 @@ class DocumentController extends Controller
         $files = [];
         if ($request->hasfile('annex_XII_qua_proto_attachment')) {
             foreach ($request->file('annex_XII_qua_proto_attachment') as $file) {
-                // $name = $request->name . 'annex_XII_qua_proto_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                 $name = $request->name . 'annex_XII_qua_proto_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $file->move('upload/', $name);
                 $files[] = $name;
@@ -2114,7 +2112,6 @@ class DocumentController extends Controller
             $files = [];
             if ($request->hasfile('annex_XIII_unit_integ_attachment')) {
                 foreach ($request->file('annex_XIII_unit_integ_attachment') as $file) {
-                    // $name = $request->name . 'annex_XIII_unit_integ_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'annex_XIII_unit_integ_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2131,7 +2128,6 @@ class DocumentController extends Controller
         $files = [];
         if ($request->hasfile('annex_XIV_data_migra_attachment')) {
             foreach ($request->file('annex_XIV_data_migra_attachment') as $file) {
-                // $name = $request->name . 'annex_XIV_data_migra_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $name = $request->name . 'annex_XIV_data_migra_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $file->move('upload/', $name);
                 $files[] = $name;
@@ -2148,7 +2144,6 @@ class DocumentController extends Controller
         $files = [];
         if ($request->hasfile('annex_XV_data_qualif_attachment')) {
             foreach ($request->file('annex_XV_data_qualif_attachment') as $file) {
-                // $name = $request->name . 'annex_XV_data_qualif_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $name = $request->name . 'annex_XV_data_qualif_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $file->move('upload/', $name);
                 $files[] = $name;
@@ -2159,15 +2154,12 @@ class DocumentController extends Controller
 
         // ----------- Annexure XV Data Qualification Protocol end--------------------------
 
-
-
         //rajendra attachment
         if (!empty($request->htspattachement)) {
             $files = [];
             if ($request->hasfile('htspattachement')) {
                 foreach ($request->file('htspattachement') as $file) {
 
-                    // $name = $request->name . 'htspattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'htspattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2182,7 +2174,6 @@ class DocumentController extends Controller
             if ($request->hasfile('pvpattachement')) {
                 foreach ($request->file('pvpattachement') as $file) {
 
-                    // $name = $request->name . 'pvpattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'pvpattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2197,7 +2188,6 @@ class DocumentController extends Controller
             if ($request->hasfile('AIQPattachement')) {
                 foreach ($request->file('AIQPattachement') as $file) {
 
-                    // $name = $request->name . 'AIQPattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'AIQPattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2212,7 +2202,6 @@ class DocumentController extends Controller
             if ($request->hasfile('AOQPattachement')) {
                 foreach ($request->file('AOQPattachement') as $file) {
 
-                    // $name = $request->name . 'AOQPattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'AOQPattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2227,7 +2216,6 @@ class DocumentController extends Controller
             if ($request->hasfile('APQPattachement')) {
                 foreach ($request->file('APQPattachement') as $file) {
 
-                    // $name = $request->name . 'APQPattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'APQPattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2242,7 +2230,6 @@ class DocumentController extends Controller
             if ($request->hasfile('afqpattachement')) {
                 foreach ($request->file('afqpattachement') as $file) {
 
-                    // $name = $request->name . 'afqpattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'afqpattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2256,7 +2243,6 @@ class DocumentController extends Controller
             if ($request->hasfile('afqrattachement')) {
                 foreach ($request->file('afqrattachement') as $file) {
 
-                    // $name = $request->name . 'afqrattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'afqrattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2273,7 +2259,6 @@ class DocumentController extends Controller
             if ($request->hasfile('afursattachement')) {
                 foreach ($request->file('afursattachement') as $file) {
 
-                    // $name = $request->name . 'afursattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'afursattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2289,7 +2274,6 @@ class DocumentController extends Controller
             if ($request->hasfile('aqpattachement')) {
                 foreach ($request->file('aqpattachement') as $file) {
 
-                    // $name = $request->name . 'aqpattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'aqpattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2305,7 +2289,6 @@ class DocumentController extends Controller
             if ($request->hasfile('aqrattachement')) {
                 foreach ($request->file('aqrattachement') as $file) {
 
-                    // $name = $request->name . 'aqrattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'aqrattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2321,7 +2304,6 @@ class DocumentController extends Controller
             if ($request->hasfile('pfmfattachement')) {
                 foreach ($request->file('pfmfattachement') as $file) {
 
-                    // $name = $request->name . 'pfmfattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'pfmfattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2337,7 +2319,6 @@ class DocumentController extends Controller
             if ($request->hasfile('rfmfattachement')) {
                 foreach ($request->file('rfmfattachement') as $file) {
 
-                    // $name = $request->name . 'rfmfattachement' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'rfmfattachement' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2352,7 +2333,6 @@ class DocumentController extends Controller
             if ($request->hasfile('annex_XVI_per_qualif_attachment')) {
                 foreach ($request->file('annex_XVI_per_qualif_attachment') as $file) {
 
-                    // $name = $request->name . 'annex_XVI_per_qualif_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'annex_XVI_per_qualif_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2382,7 +2362,6 @@ class DocumentController extends Controller
             if ($request->hasfile('annex_XVIII_trac_matri_attachment')) {
                 foreach ($request->file('annex_XVIII_trac_matri_attachment') as $file) {
 
-                    // $name = $request->name . 'annex_XVIII_trac_matri_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'annex_XVIII_trac_matri_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2397,7 +2376,6 @@ class DocumentController extends Controller
             if ($request->hasfile('annex_XIX_syst_retir_attachment')) {
                 foreach ($request->file('annex_XIX_syst_retir_attachment') as $file) {
 
-                    // $name = $request->name . 'annex_XIX_syst_retir_attachment' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'annex_XIX_syst_retir_attachment' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -2987,7 +2965,6 @@ class DocumentController extends Controller
             if ($request->hasfile('file_attach')) {
                 foreach ($request->file('file_attach') as $file) {
 
-                    // $name = $request->name . 'file_attach' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'file_attach' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3004,7 +2981,6 @@ class DocumentController extends Controller
             if ($request->hasfile('attach_cvpd')) {
                 foreach ($request->file('attach_cvpd') as $file) {
 
-                    // $name = $request->name . 'attach_cvpd' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'attach_cvpd' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3020,7 +2996,6 @@ class DocumentController extends Controller
             if ($request->hasfile('attachment_srt')) {
                 foreach ($request->file('attachment_srt') as $file) {
 
-                    // $name = $request->name . 'attachment_srt' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'attachment_srt' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3035,7 +3010,6 @@ class DocumentController extends Controller
             if ($request->hasfile('attachment_spt')) {
                 foreach ($request->file('attachment_spt') as $file) {
 
-                    // $name = $request->name . 'attachment_spt' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'attachment_spt' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3050,7 +3024,6 @@ class DocumentController extends Controller
             if ($request->hasfile('attachment_ehtsr')) {
                 foreach ($request->file('attachment_ehtsr') as $file) {
 
-                    // $name = $request->name . 'attachment_ehtsr' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'attachment_ehtsr' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3065,7 +3038,6 @@ class DocumentController extends Controller
             if ($request->hasfile('attachment_ehtsprt')) {
                 foreach ($request->file('attachment_ehtsprt') as $file) {
 
-                    // $name = $request->name . 'attachment_ehtsprt' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'attachment_ehtsprt' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3080,7 +3052,6 @@ class DocumentController extends Controller
             if ($request->hasfile('attach_comp_nitrogen')) {
                 foreach ($request->file('attach_comp_nitrogen') as $file) {
 
-                    // $name = $request->name . 'attach_comp_nitrogen' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'attach_comp_nitrogen' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -3096,7 +3067,6 @@ class DocumentController extends Controller
             if ($request->hasfile('file_attach_qm')) {
                 foreach ($request->file('file_attach_qm') as $file) {
 
-                    // $name = $request->name . 'file_attach_qm' . rand(1, 100) . '.' . $file->getClientOriginalExtension();
                     $name = $request->name . 'file_attach_qm' . date('d-m-Y_H-i-s') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                     $file->move('upload/', $name);
                     $files[] = $name;
@@ -8354,13 +8324,11 @@ class DocumentController extends Controller
         $attachmentFields = [
             'BMR' => 'bmrattachment',
 
-             'QP'=>'otherAttchment',
+            'QP'=>'otherAttchment',
             'QR'=> 'QRAttchment',
             'OA'=>'QPAttchment',
             'CASP'=>'CASPAttachment',
             'CASR'=>'CASRAttachment',     
-         
-
             
             // 'BPR' => 'bprattachment',
             // 'PROTO' => 'protoattachment',
@@ -8418,11 +8386,6 @@ class DocumentController extends Controller
             'SMF' => 'SiteMasterFileatt',
             'VMP' => 'file_attach_vmp',
 
-
-
-            ''
-
-
         ];
     
         $attachments = [];
@@ -8469,12 +8432,53 @@ class DocumentController extends Controller
         | Security: verify file belongs to this document
         |--------------------------------------------------------------------------
         */
+        // $allowedPaths = $this->getNonSopDocumentPdfPaths(
+        //     $document,
+        //     $documentContent
+        // );
+
+        // if (!in_array($sourcePath, $allowedPaths, true)) {
+        //     abort(403, 'This attachment does not belong to this document.');
+        // }
+
         $allowedPaths = $this->getNonSopDocumentPdfPaths(
             $document,
             $documentContent
         );
 
-        if (!in_array($sourcePath, $allowedPaths, true)) {
+        // Normalize Windows/Linux paths before comparison.
+        $normalizePath = function ($path) {
+            $path = str_replace('\\', '/', (string) $path);
+
+            return strtolower(rtrim($path, '/'));
+        };
+
+        $normalizedSourcePath = $normalizePath(realpath($sourcePath));
+
+        $isAllowed = false;
+
+        foreach ($allowedPaths as $allowedPath) {
+
+            $resolvedAllowedPath = realpath($allowedPath);
+
+            if (!$resolvedAllowedPath) {
+                continue;
+            }
+
+            if ($normalizedSourcePath === $normalizePath($resolvedAllowedPath)) {
+                $isAllowed = true;
+                break;
+            }
+        }
+
+        if (!$isAllowed) {
+            \Log::warning('Attachment ownership validation failed', [
+                'document_id' => $id,
+                'requested_file' => $requestedFile,
+                'source_path' => $sourcePath,
+                'allowed_paths' => $allowedPaths,
+            ]);
+
             abort(403, 'This attachment does not belong to this document.');
         }
 
