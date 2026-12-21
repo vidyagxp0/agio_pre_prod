@@ -5638,8 +5638,12 @@ class IncidentController extends Controller
 
                 if ($incident->stage == 1) {
 
+
+                $descriptionIncident = trim(strip_tags($incident->Description_incident ?? ''));
+                 $investigation = trim(strip_tags($incident->investigation ?? ''));
+
                 if (empty($incident->short_description) || empty($incident->short_description_required) || empty($incident->incident_date) || empty($incident->incident_time) || empty($incident->Facility) || empty($incident->incident_reported_date) ||
-                    empty($incident->audit_type) || empty($incident->Facility_Equipment) || empty($incident->Document_Details_Required) || empty($incident->Product_Details_Required) || empty($incident->Description_incident) || empty($incident->investigation) || empty($incident->immediate_correction)) {
+                    empty($incident->audit_type) || empty($incident->Facility_Equipment) || empty($incident->Document_Details_Required) || empty($incident->Product_Details_Required) || empty($descriptionIncident) || empty($investigation) || empty($incident->immediate_correction)) {
                         // Flash message for warning (field not filled)
                         Session::flash('swal', [
                             'title' => 'Mandatory Fields Required!',

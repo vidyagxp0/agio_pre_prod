@@ -117,6 +117,68 @@
     </div>
 
 
+      <style>
+        /* Linear Connected Progress Bar */
+        .progress-bars {
+            display: flex;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            background: #f5f5f5;
+        }
+        
+        .progress-bars div {
+            padding: 8px 12px;
+            font-size: 14px;
+            flex-grow: 1;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border-right: 1px solid #fff;
+        }
+        
+        .progress-bars div:last-child {
+            border-right: none;
+        }
+        
+        /* Completed Stages - Solid Green */
+        .progress-bars div.completed {
+            background-color: #4CAF50;
+            color: black;
+        }
+        
+        /* CURRENT Stage - Animated Blue (Pending Action) */
+        .progress-bars div.current {
+        background-color: #ffc007 !important;
+                color: #000 !important;
+                animation: pulse 1.5s infinite;
+                border-radius: 0px;
+                padding: 5px 10px;
+                font-weight: bold;
+            animation: pulse-blue 1.5s infinite;
+        }
+        
+        /* Pending Stages - Light Gray */
+        .progress-bars div.pending {
+            background-color: #f5f5f5;
+            color: black;
+        }
+        
+        /* Closed States */
+        .progress-bars div.closed {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        /* Blue Pulse Animation */
+        @keyframes pulse-blue {
+            0% { background-color: 0 0 0 0 rgb(255, 193, 7); }
+            50% { background-color: 0 0 0 0 rgba(255, 192, 7, 0.7); }
+            100% { background-color: 0 0 0 0 rgb(255, 193, 7); }
+        }
+    </style>
+
+
     {{-- ======================================
                     DATA FIELDS
     ======================================= --}}
@@ -174,7 +236,29 @@
                             <div class="bg-danger">Closed-Cancelled</div>
                         </div>
                     @else
-                        <div class="progress-bars d-flex">
+
+                       <div class="progress-bars d-flex">
+                            @php
+                                $currentStage = $employee->stage;
+                            @endphp             
+                            <div class="{{ $currentStage > 1 ? 'active' : ($currentStage == 1 ? 'current' : '') }}">Opened</div>
+        
+                            <div class="{{ $currentStage > 2 ? 'active' : ($currentStage == 2 ? 'current' : '') }}">Active</div>
+        
+                            <div class="{{ $currentStage > 3 ? 'active' : ($currentStage == 3 ? 'current' : '') }}">Induction Training</div>
+        
+
+                            
+                            @if ($employee->stage >= 4)
+                                <div class="active bg-danger">Closed - Done</div>
+                            @else
+                                <div class="">Closed - Done</div>
+                            @endif
+                        </div>
+
+
+                
+                        <!-- <div class="progress-bars d-flex">
                             @if ($employee->stage >= 1)
                                 <div class="active">Opened</div>
                             @else
@@ -200,7 +284,7 @@
                     @endif
 
 
-                </div>
+                </div> -->
                 {{-- @endif --}}
             </div>
         </div>
@@ -682,7 +766,7 @@
                             <script>
                                 var config = {
                                     cUrl: 'https://api.countrystatecity.in/v1',
-                                    ckey: 'NHhvOEcyWk50N2Vna3VFTE00bFp3MjFKR0ZEOUhkZlg4RTk1MlJlaA==' // Replace with actual key
+                                    ckey: '7e8579e30959f966f6c5dd55f2fa0a0faa47d6ac6a21395dcdc5f2e29214de1e' // Replace with actual key
                                 };
 
                                 var countrySelect = document.querySelector('.country'),
