@@ -181,6 +181,32 @@
         background-size: 800px 104px;
         animation: shimmer 1.5s infinite linear;
     }
+    #dash_filters {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 12px;
+}
+
+#dash_filters .group-input {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+#dash_filters .group-input select {
+    width: 100%;
+    min-width: 0;
+}
+
+#dash_filters .item-btn {
+    flex: 0 0 120px !important;
+    width: 120px !important;
+    margin: 0 !important;
+    text-align: center;
+    cursor: pointer;
+}
 </style>
 @endif
 @section('rcms_container')
@@ -192,9 +218,10 @@
 
                 <div>
                     <div class="inner-block scope-table" style="height: calc(100vh - 170px); padding: 0;">
-                        <div class="grid-block">
+                        <div class="grid-block" id="dash_filters">
                             <div class="group-input">
                                 <label for="scope">Process</label>
+                                
                                 <!-- <select id="scope" name="form">
                                     <option value="">All Records</option>
                                      @php
@@ -218,7 +245,8 @@
                                 'Change-Control' => 'Change Control',
                                 'Change Proposal And Justification' => 'Change Proposal And Justification',
                                'Deviation' => 'Deviation',
-                                'ERRATA' => 'Errata',
+                                'ERRATA' => 
+                                'Errata',
                                 'Effectiveness-Check' => 'Effectiveness Check',
                                 'Extension' => 'Extension',
                                 'External-Audit' => 'External Audit',
@@ -253,6 +281,16 @@
                                     <option value="">Post Categorization Of Deviation= Minor</option>
                                     <option value="">Post Categorization Of Deviation= Major</option>
                                     <option value="">Post Categorization Of Deviation= Critical</option>
+                                </select>
+                            </div>
+
+                             <div class="group-input">
+                                <label for="dash_year">Year</label>
+                                <select id="dash_year">
+                                    <option value="">All Years</option>
+                                    @for ($y = date('Y') + 1; $y >= 2024; $y--)
+                                        <option value="{{ $y }}">{{ $y }}</option>
+                                    @endfor
                                 </select>
                             </div>
                             <div class="item-btn" onclick="window.print()">Print</div>
@@ -1610,5 +1648,108 @@ $('#dash_scope, #dash_query').on('change', applyFilter);
                 });
             });
         </script>
+
+
+<script type='text/javascript'>
+    $(document).ready(function() {
+
+        // DB ke process name aur row ke type me jahan spelling alag hai
+        const aliases = {
+            cc: 'changecontrol',
+            riskassessment: 'riskassesment',
+            riskmanagement: 'riskassesment',
+            rca: 'rootcauseanalysis',
+            ooschemical: 'oosoot',
+            oos: 'oosoot',
+            ooc: 'outofcalibration',
+            changeproposaljustification: 'changeproposalandjustification'
+        };
+
+        function normalize(text) {
+            const key = String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            return aliases[key] || key;
+        }
+
+        function applyFilter() {
+            const process = normalize($('#dash_scope').val());
+            const criteria = $('#dash_query').val();
+            const year = $('#dash_year').val();
+            const $rows = $('#searchTable tr.record-row');
+            let visible = 0;
+
+            $('#noRecordRow').remove();
+
+            $rows.each(function () {
+                const type = normalize($(this).attr('data-type'));
+                const stage = String($(this).attr('data-stage') || '').trim().toLowerCase();
+
+                // 7th column = Date Opened (created_at), jaise "28-Dec-2026 12:55:28"
+                const dateText = $(this).children('td').eq(6).text();
+                const rowYear = (dateText.match(/\d{4}/) || [''])[0];
+
+                const processMatch = !process || type === process;
+                const yearMatch = !year || rowYear === year;
+
+                let criteriaMatch = true;
+                if (criteria === 'Opened') criteriaMatch = stage === 'opened';
+                if (criteria === 'Closed') criteriaMatch = stage.startsWith('close') && !stage.includes('cancel');
+                if (criteria === 'Cancelled') criteriaMatch = stage.includes('cancel');
+
+                const show = processMatch && criteriaMatch && yearMatch;
+                $(this).toggle(show);
+                if (show) visible++;
+            });
+
+            if ($rows.length && visible === 0) {
+                $('#searchTable').append('<tr id="noRecordRow"><td colspan="10" style="text-align:center; padding:15px;">No records found</td></tr>');
+            }
+        }
+
+        $('#dash_scope, #dash_query, #dash_year').on('change', applyFilter);
+
+        // Background me saare records load karna
+        const urlParams = new URLSearchParams(window.location.search);
+        const limit = urlParams.get('limit');
+        if (!limit || limit == '1' || limit == '50') {
+            $.ajax({
+                url: '/rcms/qms-dashboard?ajax_load=1&_t=' + new Date().getTime(),
+                type: 'GET',
+                success: function(response) {
+                    var htmlContent = (response && response.html) ? response.html : response;
+                    if (typeof htmlContent === 'string' && htmlContent.trim() !== '') {
+                        $('#searchTable').empty().html(htmlContent);
+                        applyFilter(); // load ke baad selected filter dobara lagao
+                    }
+                },
+                error: function() {
+                    $('#searchTable').html('<tr><td colspan="10" style="text-align: center; color: red; font-weight: bold; padding: 15px;">Failed to load records. Please refresh.</td></tr>');
+                }
+            });
+        }
+
+        $('#auditTable').on('click', '.viewdetails', function() {
+            var auditid = $(this).attr('data-id');
+            var formType = $(this).attr('data-type') == "OOS/OOT" ? "OOS_OOT" : $(this).attr('data-type');
+            if (auditid > 0) {
+                var url = "{{ route('ccView', ['id' => ':auditid', 'type' => ':formType']) }}";
+                url = url.replace(':auditid', auditid).replace(':formType', formType);
+
+                if (window.location.href.indexOf('mydemosoftware') !== -1) {
+                    url = url.replace('http:', 'https:');
+                }
+
+                $('#auditTableinfo').empty();
+                $.ajax({
+                    url: url,
+                    dataType: 'json',
+                    success: function(response) {
+                        $('#auditTableinfo').append(response.html);
+                        $('#record-modal').modal('show');
+                    }
+                });
+            }
+        });
+    });
+</script>
     @endif
     @endsection

@@ -59,6 +59,16 @@
         }
     </script>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"
+        integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    @if (Session::has('swal'))
+        <script>
+            swal("{{ Session::get('swal')['title'] }}", "{{ Session::get('swal')['message'] }}",
+                "{{ Session::get('swal')['type'] }}")
+        </script>
+    @endif
 
     <div class="form-field-head">
 
@@ -67,7 +77,66 @@
         </div>
     </div>
 
-
+  <style>
+        /* Linear Connected Progress Bar */
+        .progress-bars {
+            display: flex;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            background: #f5f5f5;
+        }
+        
+        .progress-bars div {
+            padding: 8px 12px;
+            font-size: 14px;
+            flex-grow: 1;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border-right: 1px solid #fff;
+        }
+        
+        .progress-bars div:last-child {
+            border-right: none;
+        }
+        
+        /* Completed Stages - Solid Green */
+        .progress-bars div.completed {
+            background-color: #4CAF50;
+            color: black;
+        }
+        
+        /* CURRENT Stage - Animated Blue (Pending Action) */
+        .progress-bars div.current {
+        background-color: #ffc007 !important;
+                color: #000 !important;
+                animation: pulse 1.5s infinite;
+                border-radius: 0px;
+                padding: 5px 10px;
+                font-weight: bold;
+            animation: pulse-blue 1.5s infinite;
+        }
+        
+        /* Pending Stages - Light Gray */
+        .progress-bars div.pending {
+            background-color: #f5f5f5;
+            color: black;
+        }
+        
+        /* Closed States */
+        .progress-bars div.closed {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        /* Blue Pulse Animation */
+        @keyframes pulse-blue {
+            0% { background-color: 0 0 0 0 rgb(255, 193, 7); }
+            50% { background-color: 0 0 0 0 rgba(255, 192, 7, 0.7); }
+            100% { background-color: 0 0 0 0 rgb(255, 193, 7); }
+        }
+    </style>
 
 
     {{-- ======================================
@@ -152,6 +221,48 @@
                             <div class="bg-danger">Closed-Cancelled</div>
                         </div>
                     @else
+
+
+
+
+
+                         <div class="progress-bars d-flex">
+                            @php
+                                $currentStage = $inductionTraining->stage;
+                            @endphp             
+                            <div class="{{ $currentStage > 1 ? 'active' : ($currentStage == 1 ? 'current' : '') }}">Opened</div>
+        
+                            <div class="{{ $currentStage > 2 ? 'active' : ($currentStage == 2 ? 'current' : '') }}">Employee Answers</div>
+        
+                            <div class="{{ $currentStage > 3 ? 'active' : ($currentStage == 3 ? 'current' : '') }}">Evaluation</div>
+        
+
+                            <div class="{{ $currentStage > 4 ? 'active' : ($currentStage == 4 ? 'current' : '') }}">HR Head Approval</div>
+        
+                       
+                            <div class="{{ $currentStage > 5 ? 'active' : ($currentStage == 5 ? 'current' : '') }}">QA/CQA Head Approval</div>
+        
+                            <div class="{{ $currentStage > 6 ? 'active' : ($currentStage == 6 ? 'current' : '') }}">In HR Final Review</div>
+        
+                            <div class="{{ $currentStage > 7 ? 'active' : ($currentStage == 7 ? 'current' : '') }}">OJT Creation</div>
+
+                          
+        
+                            @if ($inductionTraining->stage >= 8)
+                                <div class="active bg-danger">Closed - Done</div>
+                            @else
+                                <div class="">Closed - Done</div>
+                            @endif
+                        </div>
+
+
+
+
+
+
+
+
+                    {{-- 
                         <div class="progress-bars d-flex">
                             @if ($inductionTraining->stage >= 1)
                                 <div class="active">Opened</div>
@@ -159,11 +270,7 @@
                                 <div class="">Opened</div>
                             @endif
 
-                            {{-- @if ($inductionTraining->stage >= 2)
-                    <div class="active">Question-Answer</div>
-                    @else
-                    <div class="">Question-Answer</div>
-                    @endif --}}
+                           
 
                             @if ($inductionTraining->stage >= 2)
                                 <div class="active">Employee Answers</div>
@@ -204,6 +311,9 @@
                             @else
                                 <div class="">Closed - Done</div>
                             @endif
+                        
+                     --}}
+
                     @endif
 
                 </div>
@@ -240,9 +350,92 @@
 
         </div>
 
+
+         @php
+            $stage = $inductionTraining->stage;
+        @endphp        
+
+        <script>
+                            
+function activateTabBasedOnStage(stage) {
+    const tabContents = document.querySelectorAll('.cctabcontent');
+    const tabLinks = document.querySelectorAll('.cctablinks');
+
+    tabContents.forEach(content => content.style.display = 'none');
+    tabLinks.forEach(link => link.classList.remove('active'));
+
+    let tabToActivate = '';
+
+    if (stage == 1) {
+        tabToActivate = 'CCForm1';
+    } else if (stage == 2) {
+        tabToActivate = 'CCForm1';
+    } else if (stage == 3) {
+        tabToActivate = 'CCForm4';
+    } else if (stage == 4) {
+        tabToActivate = 'CCForm5';
+    } else if (stage == 5) {
+        tabToActivate = 'CCForm6';
+    } else if (stage == 6) {
+        tabToActivate = 'CCForm7';
+    } else if (stage == 7) {
+        tabToActivate = 'CCForm9';
+    } else if (stage == 8 || stage == 9 || stage == 0) {
+        tabToActivate = 'CCForm10';
+    }
+
+    if (tabToActivate) {
+        const tabContent = document.getElementById(tabToActivate);
+
+        const tabLink = document.querySelector(
+            `.cctablinks[onclick*="${tabToActivate}"]`
+        );
+
+        if (tabContent) {
+            tabContent.style.display = 'block';
+        }
+
+        if (tabLink) {
+            tabLink.classList.add('active');
+        }
+    }
+}
+
+function openCity(evt, cityName) {
+    const tabContents = document.querySelectorAll('.cctabcontent');
+
+    tabContents.forEach(content => {
+        content.style.display = 'none';
+    });
+
+    const tabLinks = document.querySelectorAll('.cctablinks');
+
+    tabLinks.forEach(link => {
+        link.classList.remove('active');
+    });
+
+    const selectedTab = document.getElementById(cityName);
+
+    if (selectedTab) {
+        selectedTab.style.display = 'block';
+        evt.currentTarget.classList.add('active');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const currentStage = @json($inductionTraining->stage ?? 1);
+
+    activateTabBasedOnStage(currentStage);
+
+});
+
+                        </script>
+  
+
         <script>
             $(document).ready(function() {
-                <?php if (in_array($inductionTraining->stage, [8])) : ?>
+                <?php if (in_array($stage, [8])) : ?>
                 $("#target :input").prop("disabled", true);
                 <?php endif; ?>
             });

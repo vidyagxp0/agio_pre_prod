@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Employee;
 use App\Models\Induction_training;
 use App\Models\InductionTrainingAudit;
+use Illuminate\Support\Facades\Session;
 use App\Models\RecordNumber;
 use App\Models\JobTraining;
 use App\Models\DocumentTraining;
@@ -845,8 +846,12 @@ class InductionTrainingcontroller extends Controller
                 }
 
                 if ($jobTraining->stage == 2) {
+
                     $jobTraining->stage = "3";
                     $jobTraining->status = "Evaluation";
+
+                    
+                
                     $jobTraining->answer_submit_by = Auth::user()->name;
                     $jobTraining->answer_submit_on = Carbon::now()->format('d-m-Y');
                     $jobTraining->answer_submit_comment = $request->comment;
@@ -869,8 +874,27 @@ class InductionTrainingcontroller extends Controller
                 }
 
                 if ($jobTraining->stage == 3) {
+
+                      if (empty($lastjobTraining->evaluation_comment) ) {
+                        // Flash message for warning (field not filled)
+                        Session::flash('swal', [
+                            'title' => 'Mandatory Fields Required!',
+                            'message' => 'Pls Fill Evaluation Tab Mandatory Fields! to be filled!',
+                            'type' => 'warning',  // Type can be success, error, warning, info, etc.
+                        ]);
+
+                        return redirect()->back();
+                    } else {
+                        // Flash message for success (when the form is filled correctly)
+                        Session::flash('swal', [
+                            'title' => 'Success!',
+                            'message' => 'Sent for HR Head Approval',
+                            'type' => 'success',
+                        ]);
+                    }
                     $jobTraining->stage = "4";
                     $jobTraining->status = "HR Head Approval";
+
                     $jobTraining->evaluation_complete_by = Auth::user()->name;
                     $jobTraining->evaluation_complete_on = Carbon::now()->format('d-m-Y');
                     $jobTraining->evaluation_complete_comment = $request->comment;
@@ -894,6 +918,24 @@ class InductionTrainingcontroller extends Controller
                 }
 
                 if ($jobTraining->stage == 4) {
+
+                  if (empty($lastjobTraining->hr_head_comment) ) {
+                        // Flash message for warning (field not filled)
+                        Session::flash('swal', [
+                            'title' => 'Mandatory Fields Required!',
+                            'message' => 'Pls Fill HR Head Approval Tab Mandatory Fields! to be filled!',
+                            'type' => 'warning',  // Type can be success, error, warning, info, etc.
+                        ]);
+
+                        return redirect()->back();
+                    } else {
+                        // Flash message for success (when the form is filled correctly)
+                        Session::flash('swal', [
+                            'title' => 'Success!',
+                            'message' => 'Sent for HR Head Approval',
+                            'type' => 'success',
+                        ]);
+                    }
                     $jobTraining->stage = "5";
                     $jobTraining->status = "QA/CQA Head Approval";
                     $jobTraining->approval_complete_by = Auth::user()->name;
@@ -919,6 +961,23 @@ class InductionTrainingcontroller extends Controller
                 }
 
                 if ($jobTraining->stage == 5) {
+                     if (empty($lastjobTraining->qa_final_comment) ) {
+                        // Flash message for warning (field not filled)
+                        Session::flash('swal', [
+                            'title' => 'Mandatory Fields Required!',
+                            'message' => 'Pls Fill QA/CQA Head Approval Tab Mandatory Fields! to be filled!',
+                            'type' => 'warning',  // Type can be success, error, warning, info, etc.
+                        ]);
+
+                        return redirect()->back();
+                    } else {
+                        // Flash message for success (when the form is filled correctly)
+                        Session::flash('swal', [
+                            'title' => 'Success!',
+                            'message' => 'Sent for Next Stage',
+                            'type' => 'success',
+                        ]);
+                    }
                     $jobTraining->stage = "6";
                     $jobTraining->status = "In HR Final Review";
                     $jobTraining->qa_head_approval_complete_by = Auth::user()->name;
@@ -943,6 +1002,23 @@ class InductionTrainingcontroller extends Controller
                     return back();
                 }
                 if ($jobTraining->stage == 6) {
+                     if (empty($lastjobTraining->hr_final_comment) ) {
+                        // Flash message for warning (field not filled)
+                        Session::flash('swal', [
+                            'title' => 'Mandatory Fields Required!',
+                            'message' => 'Pls Fill  In HR Final Review Tab Mandatory Fields! to be filled!',
+                            'type' => 'warning',  // Type can be success, error, warning, info, etc.
+                        ]);
+
+                        return redirect()->back();
+                    } else {
+                        // Flash message for success (when the form is filled correctly)
+                        Session::flash('swal', [
+                            'title' => 'Success!',
+                            'message' => 'Sent for Next Stage',
+                            'type' => 'success',
+                        ]);
+                    }
                     $jobTraining->stage = "7";
                     $jobTraining->status = "OJT Creation";
                     $jobTraining->Send_To_OJT_by= Auth::user()->name;
@@ -967,6 +1043,24 @@ class InductionTrainingcontroller extends Controller
                 }
 
                 if ($jobTraining->stage == 7) {
+
+                 if (empty($lastjobTraining->on_the_job_comment) ) {
+                        // Flash message for warning (field not filled)
+                        Session::flash('swal', [
+                            'title' => 'Mandatory Fields Required!',
+                            'message' => 'Pls Fill  On The Job Training Tab Mandatory Fields! to be filled!',
+                            'type' => 'warning',  // Type can be success, error, warning, info, etc.
+                        ]);
+
+                        return redirect()->back();
+                    } else {
+                        // Flash message for success (when the form is filled correctly)
+                        Session::flash('swal', [
+                            'title' => 'Success!',
+                            'message' => 'Sent for Next Stage',
+                            'type' => 'success',
+                        ]);
+                    }
                     $jobTraining->stage = "8";
                     $jobTraining->status = "Closed-done";
                     $jobTraining->creation_complete_by = Auth::user()->name;
