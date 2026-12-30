@@ -23,6 +23,7 @@ use App\Models\ActionItemHistory;
 use App\Models\CCStageHistory;
 use App\Models\RecordNumber;
 use App\Models\CheckEffecVerifi;
+use App\Models\EffectivenessCheck;
 use App\Models\RefInfoComments;
 use App\Models\Taskdetails;
 use Illuminate\Support\Facades\Session;
@@ -117,14 +118,20 @@ class ActionItemController extends Controller
 
     public function store(Request $request)
     {
-        //return dd($request->all());
 
         if (!$request->short_description) {
             toastr()->error("Short description is required");
             return redirect()->back();
         }
-        $lastAi = ActionItem::orderBy('record', 'desc')->first();
-        $record_number = $lastAi ? $lastAi->record + 1 : 1;
+        // $lastAi = ActionItem::orderBy('record', 'desc')->first();
+        // $record_number = $lastAi ? $lastAi->record + 1 : 1;
+
+        $currentYear = date('Y');
+
+        $lastRecord = ActionItem::whereYear('created_at', $currentYear)
+            ->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record_number = ((int) $lastRecord) + 1;
        
         $openState = new ActionItem();
         $openState->cc_id = $request->ccId;

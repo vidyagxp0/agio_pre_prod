@@ -54,20 +54,18 @@ class OOCController extends Controller
             return redirect()->back();
         }
 
-         $lastAirecord = OutOfCalibration::orderBy('record', 'desc')->first();
-        $record = $lastAirecord ? $lastAirecord->record + 1 : 1;
+        // $lastAirecord = OutOfCalibration::orderBy('record', 'desc')->first();
+        // $record = $lastAirecord ? $lastAirecord->record + 1 : 1;
 
+        // $lastAirecord_number = OutOfCalibration::orderBy('record_number', 'desc')->first();
+        // $record_number = $lastAirecord_number ? $lastAirecord_number->record_number + 1 : 1;
 
-        $lastAirecord_number = OutOfCalibration::orderBy('record_number', 'desc')->first();
-        $record_number = $lastAirecord_number ? $lastAirecord_number->record_number + 1 : 1;
+        $lastRecord = OutOfCalibration::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
 
 
         $data = new OutOfCalibration();
         $data->form_type = 'Out Of Calibration';
-      //  $data->record = ((RecordNumber::first()->value('counter')) + 1);
-
-
-
 
         $data->record = $record;
         $data->record_number = $record_number;

@@ -58,29 +58,25 @@ class InternalauditController extends Controller
     }
     public function create(request $request)
     {
-        // return "breaking";
 
-        $lastIA = InternalAudit::orderBy('record', 'desc')->first();
+        // $lastIA = InternalAudit::orderBy('record', 'desc')->first();
+        // $record = $lastIA ? (int) $lastIA->record + 1 : 1;
+        // $lastIA = InternalAudit::orderBy('record_number', 'desc')->first();
+        // $record_number = $lastIA ? (int) $lastIA->record_number + 1 : 1;
+ 
+        $lastRecord = InternalAudit::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
 
-        $record = $lastIA ? (int) $lastIA->record + 1 : 1;
+        $record = $record_number = ((int) $lastRecord) + 1;
 
-         $lastIA = InternalAudit::orderBy('record_number', 'desc')->first();
-
-        $record_number = $lastIA
-                ? (int) $lastIA->record_number + 1
-                : 1;
-    // 
-    //    $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);
-
-       $internalAudit = new InternalAudit();
+        $internalAudit = new InternalAudit();
         $internalAudit->form_type = "Internal-audit";
         $internalAudit->record = $record;
-       $internalAudit->record_number = $record_number;
+        $internalAudit->record_number = $record_number;
         $internalAudit->initiator_id = Auth::user()->id;
         $internalAudit->division_id = $request->division_id;
         // dd($internalAudit);
         $internalAudit->external_agencies = $request->external_agencies;
-       // $internalAudit->severity_level = $request->severity_level_select;
+        // $internalAudit->severity_level = $request->severity_level_select;
         $internalAudit->severity_level_form = $request->severity_level_form;
         $internalAudit->division_code = $request->division_code;
         $internalAudit->parent_id = $request->parent_id;

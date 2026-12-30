@@ -69,10 +69,13 @@ class RiskManagementController extends Controller
         }
         // return 
 
-        $lastCapa = RiskManagement::orderBy('record', 'desc')->first();
+        // $lastCapa = RiskManagement::orderBy('record', 'desc')->first();
+        // $record_number = $lastCapa ? $lastCapa->record + 1 : 1;
 
-        $record_number = $lastCapa ? $lastCapa->record + 1 : 1;
-      //  $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);
+        $lastRecord = RiskManagement::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
+
+        //  $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);
         $data = new RiskManagement();
         $data->form_type = "risk-assesment";
         $data->division_id = $request->division_id;

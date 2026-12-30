@@ -61,10 +61,7 @@ class MarketComplaintController extends Controller
         // $record = ((RecordNumber::first()->value('counter')) + 1);
         // $record = str_pad($record, 4, '0', STR_PAD_LEFT);
         $old_record = MarketComplaint::select('id', 'division_id', 'record')->get();
-        // $lastAi = MarketComplaint::orderBy('record', 'desc')->first();
-        // $record_number = $lastAi ? $lastAi->record + 1 : 1;
-       // $record = str_pad($record_number, 4, '0', STR_PAD_LEFT);
-        // dd($record);
+        
         $currentDate = Carbon::now();
         $formattedDate = $currentDate->addDays(30);
         $due_date = $formattedDate->format('Y-m-d');
@@ -82,10 +79,13 @@ class MarketComplaintController extends Controller
             return redirect()->back()->withInput();
         }
 
-        $lastCapa = MarketComplaint::orderBy('record', 'desc')->first();
+        // $lastCapa = MarketComplaint::orderBy('record', 'desc')->first();
 
-        $record = $lastCapa ? $lastCapa->record + 1 : 1;
+        // $record = $lastCapa ? $lastCapa->record + 1 : 1;
 
+
+        $lastRecord = MarketComplaint::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
 
 
       //  $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);

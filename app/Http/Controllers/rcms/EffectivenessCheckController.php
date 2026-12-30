@@ -50,9 +50,7 @@ class EffectivenessCheckController extends Controller
     {
         //$record_number = ((RecordNumber::first()->value('counter')) + 1);
          $old_record = EffectivenessCheck::select('id', 'division_id', 'record')->get();
-        // $lastAi = EffectivenessCheck::orderBy('record', 'desc')->first();
-        // $record_number = $lastAi ? $lastAi->record + 1 : 1;
-        // $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);
+
         $currentDate = Carbon::now();
         $formattedDate = $currentDate->addDays(30);
         $due_date = $formattedDate->format('Y-m-d');
@@ -85,27 +83,16 @@ class EffectivenessCheckController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
-        // $lasteffectivness = EffectivenessCheck::orderBy('record', 'desc')->first();
-        // $record = $lasteffectivness ? ((int)$lasteffectivness->record + 1) : 1;
-
-        // $lasteffectivness = EffectivenessCheck::orderBy('record_number', 'desc')->first();
-        // $record_number = $lasteffectivness ? ((int)$lasteffectivness->record_number + 1) : 1;
        
+        // $lasteffectivness = EffectivenessCheck::orderByRaw('CAST(record AS UNSIGNED) DESC')->first();
+        // $record = $lasteffectivness ? ((int) $lasteffectivness->record + 1) : 1;
 
-        $lasteffectivness = EffectivenessCheck::orderByRaw('CAST(record AS UNSIGNED) DESC')->first();
+        // $lasteffectivnessNumber = EffectivenessCheck::orderByRaw('CAST(record_number AS UNSIGNED) DESC')->first();
+        // $record_number = $lasteffectivnessNumber ? ((int) $lasteffectivnessNumber->record_number + 1) : 1;
 
-        $record = $lasteffectivness
-            ? ((int) $lasteffectivness->record + 1)
-            : 1;
+        $lastRecord = EffectivenessCheck::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
 
-
-        $lasteffectivnessNumber = EffectivenessCheck::orderByRaw('CAST(record_number AS UNSIGNED) DESC')->first();
-
-        $record_number = $lasteffectivnessNumber
-            ? ((int) $lasteffectivnessNumber->record_number + 1)
-            : 1;
-
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $openState = new EffectivenessCheck();
         // $openState->form_type = "effectiveness-check";

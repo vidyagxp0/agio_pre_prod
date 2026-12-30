@@ -46,8 +46,7 @@ class ManagementReviewController extends Controller
 
     public function meeting()
     {
-        // $old_record = ManagementReview::select('id', 'division_id', 'record')->get();
-        // $record_number = ((RecordNumber::first()->value('counter')) + 1);
+
         $lasteffectivness = ManagementReview::orderBy('record', 'desc')->first();
         $currentDate = Carbon::now();
         $formattedDate = $currentDate->addDays(30);
@@ -59,8 +58,7 @@ class ManagementReviewController extends Controller
 
     public function managestore(Request $request)
     {
-        //$request->dd();
-        //  return $request;
+
         $form_progress = null;
 
         if (!$request->short_description) {
@@ -69,23 +67,19 @@ class ManagementReviewController extends Controller
         }
 
 
-        $lastCapa = ManagementReview::orderBy('record', 'desc')->first();
+        // $lastCapa = ManagementReview::orderBy('record', 'desc')->first();
+        // $lastCaparecord = ManagementReview::orderBy('record', 'desc')->first();
+        // $record = $lastCaparecord ? $lastCaparecord->record + 1 : 1;
 
-        // $record_number = $lastCapa ? $lastCapa->record + 1 : 1;
-        // $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);
-        $lastCaparecord = ManagementReview::orderBy('record', 'desc')->first();
-        $record = $lastCaparecord ? $lastCaparecord->record + 1 : 1;
+        $lastRecord = ManagementReview::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $management = new ManagementReview();
-        //$management->record_number = ($request->record_number);
-        // $management->assign_to = 1;//$request->assign_to;
 
         $management->priority_level = $request->priority_level;
-        //  $management->assign_to= $request->assign_to;
-        // $management->assign_to = implode(',', $request->assign_to);
 
         $management->assign_to = implode(',', $request->assign_to);
-
 
         $management->Operations = $request->Operations;
         $management->requirement_products_services = $request->requirement_products_services;
@@ -97,18 +91,7 @@ class ManagementReviewController extends Controller
         $management->risk_opportunities = $request->risk_opportunities;
         $management->initiator_group_code = $request->initiator_group_code;
         $management->initiator_Group = $request->initiator_Group;
-        // $management->type = $request->type;
-        // $management->serial_number = 1;
-        //json_encode($request->serial_number);
-        //  $management->date =1; //json_encode($request->date);
-        //$management->topic = json_encode($request->topic);
-        // $management->responsible = json_encode ($request->responsible);
 
-        //$management->comment = json_encode($request->comment);
-        //$management->end_time = json_encode($request->end_time);
-        // $management->topic = json_encode($request->topic);
-
-        // $management = new ManagementReview();
         $management->form_type = "Management Review";
         $management->division_id = $request->division_id;
         $management->record = $record;

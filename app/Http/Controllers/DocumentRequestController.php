@@ -67,9 +67,11 @@ class DocumentRequestController extends Controller
 
     public function store(Request $request)
     {
-        $lastRecord = DocumentRequest::orderBy('record', 'desc')->first();
+        // $lastRecord = DocumentRequest::orderBy('record', 'desc')->first();
+        // $record = $lastRecord ? $lastRecord->record + 1 : 1;
 
-        $record = $lastRecord ? $lastRecord->record + 1 : 1;
+        $lastRecord = DocumentRequest::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $initiationDate = Carbon::now();
 

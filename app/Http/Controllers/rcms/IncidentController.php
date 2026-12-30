@@ -95,12 +95,15 @@ class IncidentController extends Controller
             return response()->redirect()->back()->withInput();
         }
 
-         $lastCapa = Incident::orderBy('record', 'desc')->first();
 
-        $lastairecord = Incident::orderBy('record', 'desc')->first();
-        $record = $lastairecord ? $lastairecord->record + 1 : 1;
-        $lastairecord_number = Incident::orderBy('record_number', 'desc')->first();
-        $record_number = $lastairecord_number ? $lastairecord_number->record_number + 1 : 1;
+        // $lastairecord = Incident::orderBy('record', 'desc')->first();
+        // $record = $lastairecord ? $lastairecord->record + 1 : 1;
+        // $lastairecord_number = Incident::orderBy('record_number', 'desc')->first();
+        // $record_number = $lastairecord_number ? $lastairecord_number->record_number + 1 : 1;
+
+        $lastRecord = Incident::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $incident = new Incident();
         $incident->form_type = "Incident";
