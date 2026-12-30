@@ -722,7 +722,7 @@ class Helpers
     /// logs department list
 
 
-    public static function getLogsDepartments()
+        public static function getLogsDepartments()
         {
             return [
                 'CQA'   => 'Corporate Quality Assurance',

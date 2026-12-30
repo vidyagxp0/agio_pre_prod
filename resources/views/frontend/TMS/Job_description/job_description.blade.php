@@ -183,10 +183,6 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                     '][remarks]"></td>' +
                     '</tr>';
 
-                // for (var i = 0; i < users.length; i++) {
-                //     html += '<option value="' + users[i].id + '">' + users[i].name + '</option>';
-                // }
-
 
                 '</tr>';
 
@@ -219,11 +215,6 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                     '<td><input type="text" name="trainer_skill[' + serialNumber +
                     '][remarks]"></td>' +
                     '</tr>';
-
-                // for (var i = 0; i < users.length; i++) {
-                //     html += '<option value="' + users[i].id + '">' + users[i].name + '</option>';
-                // }
-
 
                 '</tr>';
 
@@ -336,8 +327,7 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                 <!-- General information content -->
                 <!-- <div id="CCForm1" class="inner-block cctabcontent"> -->
 
-
-            <div id="CCForm1" class="inner-block cctabcontent">
+                <div id="CCForm1" class="inner-block cctabcontent">
                     <div class="inner-block-content">
                         <div class="row">
                  
@@ -396,18 +386,6 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                                     <input type="number" name="total_experience" id="" >
                                 </div>
                             </div>
-
-                            {{-- <div class="col-6">
-                                <div class="new-date-data-field">
-                                    <div class="group-input input-date">
-                                        <label for="repeat_nature">Date of Joining<span class="text-danger d-none">*</span></label>
-                                        <div class="calenderauditee">
-                                            <input type="text" id="date_joining_displays"  placeholder="DD-MMM-YYYY" />
-                                            <input type="date" name="date_joining" id="date_joinings" class="hide-input" oninput="handleDateInput(this, 'date_joining_display')" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> --}}
 
                             <div class="col-lg-6">
                                 <div class="group-input">
@@ -490,24 +468,18 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                                     <input type="text" name="reason_for_revision" id="reason_for_revision">
                                 </div>
                             </div>
-                            {{-- <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="For Revision">Reason For Revision </label>
-                                    <input type="text" name="reason_for_revision" id="" >
-                                </div>
-                            </div> --}}
 
                             <script>
-                                    document.getElementById('jd_type').addEventListener('change', function() {
-                                        var selectedValue = this.value;
+                                document.getElementById('jd_type').addEventListener('change', function() {
+                                    var selectedValue = this.value;
 
-                                        // Show the revision reason input if "Old" is selected
-                                        if (selectedValue === 'old') {
-                                            document.getElementById('revision_reason_container').style.display = 'block';
-                                        } else {
-                                            document.getElementById('revision_reason_container').style.display = 'none';
-                                        }
-                                    });
+                                    // Show the revision reason input if "Old" is selected
+                                    if (selectedValue === 'old') {
+                                        document.getElementById('revision_reason_container').style.display = 'block';
+                                    } else {
+                                        document.getElementById('revision_reason_container').style.display = 'none';
+                                    }
+                                });
 
                             </script>
 
@@ -558,23 +530,19 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                             </div>
                         </div>
                                         
+                    </div>
 
-    </div>
-
+                            
+                    <div class="button-block">
+                        <button type="submit" id="ChangesaveButton" class="saveButton">Save</button>
+                        <button type="button" class="nextButton" onclick="nextStep()">Next</button>
                 
-
-    <div class="button-block">
-        <button type="submit" id="ChangesaveButton" class="saveButton">Save</button>
-        <button type="button" class="nextButton" onclick="nextStep()">Next</button>
-        {{-- <button type="button"> <a href="{{ url('TMS') }}" class="text-white">
-                Exit </a> </button> --}}
-
-    </div>
-                                </div>      
-                                </div>   
-                                
-                                
-                                <div id="CCForm2" class="inner-block cctabcontent">
+                    </div>
+                </div>      
+                </div>   
+                
+                
+                <div id="CCForm2" class="inner-block cctabcontent">
                     <div class="inner-block-content">
                         <div class="row">
 
@@ -652,8 +620,6 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                     </div>
                 </div>
 
-
-
                 <div id="CCForm5" class="inner-block cctabcontent">
                     <div class="inner-block-content">
                         <div class="row">
@@ -706,153 +672,153 @@ $departments = DB::table('departments')->select('id', 'name')->get();
                     </div>
                 </div>                           
 
-<!-- Activity Log content -->
-<div id="CCForm7" class="inner-block cctabcontent">
-    <div class="inner-block-content">
-        <div class="row">
-            <div class="col-lg-4">
-                <div class="group-input">
-                    <label for="Submitted On">Submitted By</label>
-                    <div class="static"></div>
-                </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="group-input">
-                    <label for="Submitted On">Submitted On</label>
-                    <div class="static"></div>
-                </div>
-            </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Activated On">Submit Comment</label>
-                                <div class="static"></div>
+                <!-- Activity Log content -->
+                <div id="CCForm7" class="inner-block cctabcontent">
+                    <div class="inner-block-content">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submitted On">Submitted By</label>
+                                    <div class="static"></div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for=" Rejected By">Accept JD Complete By</label>
-                                <div class="static"></div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submitted On">Submitted On</label>
+                                    <div class="static"></div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept JD Complete On</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept JD Complete Comment</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept By</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept On</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept Comment</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Approval Complete By</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Approval Complete On</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Approval Complete Comment</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Send To QA By</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Send To QA On</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Send To QA Comment</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Closure By</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Closure On</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Closure Comment</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Reject By</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Reject On</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Reject Comment</label>
-                                <div class="static"></div>
-                            </div>
-                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Activated On">Submit Comment</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for=" Rejected By">Accept JD Complete By</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Accept JD Complete On</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Accept JD Complete Comment</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Accept By</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Accept On</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Accept Comment</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Approval Complete By</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Approval Complete On</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Approval Complete Comment</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Send To QA By</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Send To QA On</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Send To QA Comment</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Closure By</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Closure On</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Closure Comment</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Reject By</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Reject On</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="group-input">
+                                                <label for="Rejected On">Reject Comment</label>
+                                                <div class="static"></div>
+                                            </div>
+                                        </div>
 
+
+                        </div>
+                        <div class="button-block">
+                            <button type="submit" class="saveButton">Save</button>
+                            <!-- <button type="submit">Submit</button> -->
+                            <button type="button"> <a href="{{ url('TMS') }}" class="text-white">
+                                    Exit </a> </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
 
         </div>
-        <div class="button-block">
-            <button type="submit" class="saveButton">Save</button>
-            <!-- <button type="submit">Submit</button> -->
-            <button type="button"> <a href="{{ url('TMS') }}" class="text-white">
-                    Exit </a> </button>
         </div>
-    </div>
-</div>
-
-</div>
-</form>
-
-</div>
-</div>
 
 
 <style>

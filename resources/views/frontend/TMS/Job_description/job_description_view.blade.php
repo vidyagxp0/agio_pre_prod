@@ -67,8 +67,6 @@
     </div>
 
 
-
-
     {{-- ======================================
                     DATA FIELDS
     ======================================= --}}
@@ -120,14 +118,6 @@
                             <button class="button_theme1" data-bs-toggle="modal" data-bs-target="#signature-modal">
                             Send To QA
                             </button>
-                        {{-- @elseif($jobTraining->stage == 6)
-                            <button class="button_theme1" data-bs-toggle="modal" data-bs-target="#signature-modal">
-                            Evaluation Complete
-                            </button>
-                        @elseif($jobTraining->stage == 7)
-                            <button class="button_theme1" data-bs-toggle="modal" data-bs-target="#signature-modal">
-                            QA/CQA Head Review Complete
-                            </button> --}}
                         @elseif($jobTraining->stage == 6)
                             <button class="button_theme1" data-bs-toggle="modal" data-bs-target="#signature-modal">
                             Closure
@@ -165,11 +155,6 @@
                                 <div class="">In Responsible Person Accept</div>
                             @endif
 
-                            {{-- @if ($jobTraining->stage >= 4)
-                                <div class="active">QA/CQA Head Approval</div>
-                            @else
-                                <div class="">QA/CQA Head Approval</div>
-                            @endif --}}
                             @if ($jobTraining->stage >= 4)
                                 <div class="active">QA/CQA Head Approval</div>
                             @else
@@ -185,17 +170,7 @@
                             @else
                                 <div class="">In QA JD Number Allocate</div>
                             @endif
-                            {{-- @if ($jobTraining->stage >= 7)
-                                <div class="active">QA/CQA Head Final Review</div>
-                            @else
-                                <div class="">QA/CQA Head Final Review</div>
-                            @endif
 
-                            @if ($jobTraining->stage >= 8)
-                                <div class="active">Verification and Approval</div>
-                            @else
-                                <div class="">Verification and Approval</div>
-                            @endif --}}
                             @if ($jobTraining->stage >= 9)
                                 <div class="bg-danger">Closed - Done</div>
                             @else
@@ -218,16 +193,9 @@
             <button class="cctablinks " onclick="openCity(event, 'CCForm4')">QA/CQA Approval</button>
             <button class="cctablinks " onclick="openCity(event, 'CCForm5')">Responsible Person Accept Remarks</button>
 
-            {{-- <button class="cctablinks " onclick="openCity(event, 'CCForm5')">Questionaries</button> --}}
-
-            {{-- <button class="cctablinks " onclick="openCity(event, 'CCForm6')">Evaluation</button> --}}
-            {{-- @if ($jobTraining->stage >= 7)
-            <button class="cctablinks" onclick="openCity(event, 'CCForm7')">Certificate</button>
-            @endif --}}
             <button class="cctablinks " onclick="openCity(event, 'CCForm6')">Respected Department Remarks</button>
             <button class="cctablinks " onclick="openCity(event, 'CCForm7')">QA JD Number Remarks</button>
             <button class="cctablinks " onclick="openCity(event, 'CCForm8')">Activity Log</button>
-
 
         </div>
 
@@ -250,322 +218,242 @@
                     <input type="hidden" name="parent_type" value="{{ $parent_type }}">
                 @endif
 
+                <div id="CCForm2" class="inner-block cctabcontent">
+                        <div class="inner-block-content">
+                                <div class="row">
 
+                                        <div class="col-lg-6">
+                                            <div class="group-input">
+                                                <label for="RLS Record Number">Employee Name </label>
+                                                <input type="text" name="name_employee" id="name_employee"
+                                                    value="{{ $jobTraining->name_employee }}" readonly>
+                                            </div>
+                                        </div>
 
-        <div id="CCForm2" class="inner-block cctabcontent">
-                    <div class="inner-block-content">
-                        <div class="row">
-
-                            {{-- <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="select-state">Name of Employee</label>
-                                    <select id="select-state" name="name_employee_disabled" disabled>
-                                        <option value="">Select an employee</option>
-                                        @foreach ($employees as $employee)
-                                            <option value="{{ $employee->id }}" 
-                                                {{ $employee->id == old('name_employee', $jobTraining->name_employee) ? 'selected' : '' }}
-                                                data-name="{{ $employee->employee_name }}">
-                                                {{ $employee->employee_name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    <input type="hidden" name="name_employee" value="{{ old('name_employee', $jobTraining->name_employee) }}">
-                                    @error('employee_id')
-                                        <p class="text-danger">{{ $message }}</p>
-                                    @enderror
-                                </div>
-                            </div> --}}
-
-                                <div class="col-lg-6">
-                                    <div class="group-input">
-                                        <label for="RLS Record Number">Employee Name </label>
-                                        <input type="text" name="name_employee" id="name_employee"
-                                            value="{{ $jobTraining->name_employee }}" readonly>
-                                    </div>
-                                </div>
-
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="employee_id">Job Description Number</label>
-                                    <input type="text" name="job_description_no" value="{{ old('job_description_no', $jobTraining->job_description_no) }}" readonly>
-                                </div>
-                            </div>
-
-              
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="end_date">Effective Date </label>
-                                    <input id="end_date" type="date" value="{{ old('effective_date', $jobTraining->effective_date) }}" name="effective_date" >
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="employee_id">Employee ID </label>
-                                    <input disabled type="text" name="employee_id" value="{{ $jobTraining->employee_id }}" id="employee_ids" readonly>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="department_location">Department</label>
-                                    <input type="text" name="new_department" id="department" value="{{ $jobTraining->new_department }}" readonly>
-                                    {{-- <select  name="new_department">
-                                            <option value="">-- Select Dept --</option>
-                                            @php
-                                                $savedDepartmentId = old('new_department', $jobTraining->new_department);
-                                            @endphp
-
-                                            @foreach (Helpers::getDepartments() as $code => $department)
-                                                <option value="{{ $code }}"
-                                                    @if ($savedDepartmentId == $code) selected @endif>{{ $department }}
-                                                </option>
-                                            @endforeach
-                                    </select> --}}
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="designation">Designation </label>
-                                    <input type="text" name="designation" id="designees" value="{{ $jobTraining->designation }}"  readonly>
-                                </div>
-                            </div>
-                            <input type="hidden" name="employee_name" id="employee_name">
-
-                            <div class="col-6">
-                                <div class="group-input">
-                                    <label for="Short Description">Qualification </label>
-                                    <input id="qualifications" type="text" name="qualification" value="{{ $jobTraining->qualification }}" readonly>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="group-input" id="repeat_nature">
-                                    <label for="repeat_nature">OutSide Experience In Years</label>
-                                    <input type="number" name="total_experience" value="{{ old('total_experience', $jobTraining->total_experience) }}" >
-                                </div>
-                            </div>
-
-                            {{-- <div class="col-6">
-                                <div class="new-date-data-field">
-                                    <div class="group-input input-date">
-                                        <label for="repeat_nature">Date of Joining<span class="text-danger d-none">*</span></label>
-                                        <div class="calenderauditee">
-                                            <input type="text" id="date_joining_displays" readonly placeholder="DD-MMM-YYYY" />
-                                            <input type="date" name="date_joining" id="date_joinings" class="hide-input" oninput="handleDateInput(this, 'date_joining_display')" value="{{ $jobTraining->date_joining }}" >
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="employee_id">Job Description Number</label>
+                                            <input type="text" name="job_description_no" value="{{ old('job_description_no', $jobTraining->job_description_no) }}" readonly>
                                         </div>
                                     </div>
-                                </div>
-                            </div> --}}
 
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="end_date">Date of Joining</label>
-                                    <input id="end_date" type="date" value="{{ old('date_joining', $jobTraining->date_joining) }}" name="date_joining" >
-                                </div>
+                    
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="end_date">Effective Date </label>
+                                            <input id="end_date" type="date" value="{{ old('effective_date', $jobTraining->effective_date) }}" name="effective_date" >
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="employee_id">Employee ID </label>
+                                            <input disabled type="text" name="employee_id" value="{{ $jobTraining->employee_id }}" id="employee_ids" readonly>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="department_location">Department</label>
+                                            <input type="text" name="new_department" id="department" value="{{ $jobTraining->new_department }}" readonly>
+                                    
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="designation">Designation </label>
+                                            <input type="text" name="designation" id="designees" value="{{ $jobTraining->designation }}"  readonly>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="employee_name" id="employee_name">
+
+                                    <div class="col-6">
+                                        <div class="group-input">
+                                            <label for="Short Description">Qualification </label>
+                                            <input id="qualifications" type="text" name="qualification" value="{{ $jobTraining->qualification }}" readonly>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input" id="repeat_nature">
+                                            <label for="repeat_nature">OutSide Experience In Years</label>
+                                            <input type="number" name="total_experience" value="{{ old('total_experience', $jobTraining->total_experience) }}" >
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="end_date">Date of Joining</label>
+                                            <input id="end_date" type="date" value="{{ old('date_joining', $jobTraining->date_joining) }}" name="date_joining" >
+                                        </div>
+                                    </div>
+
+                                    <script>
+
+                                        document.getElementById('select-state').addEventListener('change', function() {
+                                            var selectedOption = this.options[this.selectedIndex];
+                                            var employeeId = selectedOption.value;
+                                            var employeeName = selectedOption.getAttribute('data-name');
+
+                                            if (employeeId) {
+                                                fetch(`/employees/${employeeId}`)
+                                                    .then(response => response.json())
+                                                    .then(data => {
+                                                        document.getElementById('employee_ids').value = data.full_employee_id;
+                                                        document.getElementById('departments').value = data.department;
+                                                        document.getElementById('designees').value = data.job_title;
+                                                        document.getElementById('experience').value = data.experience;
+                                                        document.getElementById('qualifications').value = data.qualification;
+                                                        document.getElementById('date_joinings').value = data.joining_date;
+                                                        document.getElementById('date_joining_displays').value = formatDate(data.joining_date);
+                                                    });
+                                                document.getElementById('employee_name').value = employeeName;
+                                            } else {
+                                                document.getElementById('employee_ids').value = '';
+                                                document.getElementById('departments').value = '';
+                                                document.getElementById('designees').value = '';
+                                                document.getElementById('experience').value = '';
+                                                document.getElementById('qualifications').value = '';
+                                                document.getElementById('employee_name').value = '';
+                                                document.getElementById('date_joinings').value = '';
+                                                document.getElementById('date_joining_displays').value = '';
+                                            }
+                                        });
+
+
+                                        function formatDate(dateString) {
+                                            const date = new Date(dateString);
+                                            const options = {
+                                                year: 'numeric',
+                                                month: 'short',
+                                                day: '2-digit'
+                                            };
+                                            return date.toLocaleDateString('en-GB', options).replace(/ /g, '-');
+                                        }
+                                    </script>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="For Revision">Experience With Agio Pharma </label>
+                                            <input type="number" name="experience_with_agio" value="{{ old('experience_with_agio', $jobTraining->experience_with_agio) }}" >
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="For Revision">Total Years of Experience </label>
+                                            <input type="number" name="experience_if_any" id="" value="{{ $jobTraining->experience_if_any }}" >
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="jd_type">Job Description Status</label>
+                                            <select id="jd_type" name="jd_type" >
+                                                <option value="">Select...</option>
+                                                <option value="new" {{ old('jd_type', $jobTraining->jd_type) === 'new' ? 'selected' : '' }}>New</option>
+                                                <option value="old" {{ old('jd_type', $jobTraining->jd_type) === 'old' ? 'selected' : '' }}>Old</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6" id="revision_reason_div" style="{{ $jobTraining->jd_type === 'old' ? 'display: block;' : 'display: none;' }}">
+                                        <div class="group-input">
+                                            <label for="reason_for_revision">Reason for Revision</label>
+                                            <input type="text" name="reason_for_revision" id="reason_for_revision" value="{{ old('reason_for_revision', $jobTraining->reason_for_revision) }}">
+                                        </div>
+                                    </div>
+
+                                    <script>
+                                        
+                                        document.addEventListener('DOMContentLoaded', function() {
+                                            var statusSelect = document.getElementById('jd_type');
+                                            var selectedValue = statusSelect.value;
+
+                                            if (selectedValue === 'old') {
+                                                document.getElementById('revision_reason_div').style.display = 'block';
+                                            } else {
+                                                document.getElementById('revision_reason_div').style.display = 'none';
+                                            }
+                                        });
+
+                                        document.getElementById('jd_type').addEventListener('change', function() {
+                                            var selectedValue = this.value;
+
+                                            if (selectedValue === 'old') {
+                                                document.getElementById('revision_reason_div').style.display = 'block';
+                                            } else {
+                                                document.getElementById('revision_reason_div').style.display = 'none';
+                                                document.getElementById('reason_for_revision').value = '';
+                                            }
+                                        });
+                                    </script>
+
+                                    <div class="col-lg-6">
+                                        <div class="group-input">
+                                            <label for="For Revision">Delegate</label>
+                                            <select name="delegate" id="hod">
+                                                <option value="">-- Select Delegate --</option>
+                                                @foreach ($users as $user)
+                                                    <option value="{{ $user->id }}"
+                                                        {{ $user->id == old('delegate', $jobTraining->delegate) ? 'selected' : '' }}>
+                                                        {{ $user->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                        
+                            <div class="col-12 sub-head">
+                                Job Responsibilities
                             </div>
-
-                            <script>
-
-                                document.getElementById('select-state').addEventListener('change', function() {
-                                    var selectedOption = this.options[this.selectedIndex];
-                                    var employeeId = selectedOption.value;
-                                    var employeeName = selectedOption.getAttribute('data-name');
-
-                                    if (employeeId) {
-                                        fetch(`/employees/${employeeId}`)
-                                            .then(response => response.json())
-                                            .then(data => {
-                                                document.getElementById('employee_ids').value = data.full_employee_id;
-                                                document.getElementById('departments').value = data.department;
-                                                document.getElementById('designees').value = data.job_title;
-                                                document.getElementById('experience').value = data.experience;
-                                                document.getElementById('qualifications').value = data.qualification;
-                                                document.getElementById('date_joinings').value = data.joining_date;
-                                                document.getElementById('date_joining_displays').value = formatDate(data.joining_date);
-                                            });
-                                        document.getElementById('employee_name').value = employeeName;
-                                    } else {
-                                        document.getElementById('employee_ids').value = '';
-                                        document.getElementById('departments').value = '';
-                                        document.getElementById('designees').value = '';
-                                        document.getElementById('experience').value = '';
-                                        document.getElementById('qualifications').value = '';
-                                        document.getElementById('employee_name').value = '';
-                                        document.getElementById('date_joinings').value = '';
-                                        document.getElementById('date_joining_displays').value = '';
-                                    }
-                                });
-
-
-                                function formatDate(dateString) {
-                                    const date = new Date(dateString);
-                                    const options = {
-                                        year: 'numeric',
-                                        month: 'short',
-                                        day: '2-digit'
-                                    };
-                                    return date.toLocaleDateString('en-GB', options).replace(/ /g, '-');
-                                }
-                            </script>
-
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="For Revision">Experience With Agio Pharma </label>
-                                    <input type="number" name="experience_with_agio" value="{{ old('experience_with_agio', $jobTraining->experience_with_agio) }}" >
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="For Revision">Total Years of Experience </label>
-                                    <input type="number" name="experience_if_any" id="" value="{{ $jobTraining->experience_if_any }}" >
-                                </div>
-                            </div>
-                            {{-- <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="For Revision">Reason For Revision </label>
-                                    <input type="text" name="reason_for_revision" value="{{ old('reason_for_revision', $jobTraining->reason_for_revision) }}" >
-                                </div>
-                            </div> --}}
-
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="jd_type">Job Description Status</label>
-                                    <select id="jd_type" name="jd_type" >
-                                        <option value="">Select...</option>
-                                        <option value="new" {{ old('jd_type', $jobTraining->jd_type) === 'new' ? 'selected' : '' }}>New</option>
-                                        <option value="old" {{ old('jd_type', $jobTraining->jd_type) === 'old' ? 'selected' : '' }}>Old</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6" id="revision_reason_div" style="{{ $jobTraining->jd_type === 'old' ? 'display: block;' : 'display: none;' }}">
-                                <div class="group-input">
-                                    <label for="reason_for_revision">Reason for Revision</label>
-                                    <input type="text" name="reason_for_revision" id="reason_for_revision" value="{{ old('reason_for_revision', $jobTraining->reason_for_revision) }}">
-                                </div>
-                            </div>
-
-                            <script>
-                                
-                                document.addEventListener('DOMContentLoaded', function() {
-                                    var statusSelect = document.getElementById('jd_type');
-                                    var selectedValue = statusSelect.value;
-
-                                    if (selectedValue === 'old') {
-                                        document.getElementById('revision_reason_div').style.display = 'block';
-                                    } else {
-                                        document.getElementById('revision_reason_div').style.display = 'none';
-                                    }
-                                });
-
-                                document.getElementById('jd_type').addEventListener('change', function() {
-                                    var selectedValue = this.value;
-
-                                    if (selectedValue === 'old') {
-                                        document.getElementById('revision_reason_div').style.display = 'block';
-                                    } else {
-                                        document.getElementById('revision_reason_div').style.display = 'none';
-                                        document.getElementById('reason_for_revision').value = '';
-                                    }
-                                });
-                            </script>
-
-
-
-                            <div class="col-lg-6">
-                                <div class="group-input">
-                                    <label for="For Revision">Delegate</label>
-                                    <select name="delegate" id="hod">
-                                            <option value="">-- Select Delegate --</option>
-                                            @foreach ($users as $user)
-                                                <option value="{{ $user->id }}"
-                                                    {{ $user->id == old('delegate', $jobTraining->delegate) ? 'selected' : '' }}>
-                                                    {{ $user->name }}
-                                                </option>
+                            <div class="pt-2 group-input">
+                                <label for="audit-agenda-grid">
+                                    Job Responsibilities
+                                    <button type="button" name="audit-agenda-grid" id="ObservationAdd">+</button>
+                                    <span class="text-primary" data-bs-toggle="modal" data-bs-target="#observation-field-instruction-modal" style="font-size: 0.8rem; font-weight: 400; cursor: pointer;">
+                                        (Launch Instruction)
+                                    </span>
+                                </label>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered" id="job-responsibilty-table" style="width: 100%;">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 5%;">Sr No.</th>
+                                                <th>Job Responsibilities </th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if ($employee_grid_data && is_array($employee_grid_data->data))
+                                            @foreach ($employee_grid_data->data as $index => $employee_grid)
+                                            <tr>
+                                                <td><input disabled type="text" name="jobResponsibilities[{{ $loop->index }}][serial]" value="{{ $loop->index+1 }}"></td>
+                                                <td><input type="text" name="jobResponsibilities[{{ $loop->index }}][job]" value="{{ array_key_exists('job', $employee_grid) ? $employee_grid['job'] : '' }}"></td>
+                                                <td><input type="text" name="jobResponsibilities[{{ $loop->index }}][remarks]" value="{{ array_key_exists('remarks', $employee_grid) ? $employee_grid['remarks'] : '' }}"></td>
+                                            </tr>
                                             @endforeach
-                                        </select>
+                                            @else
+                                            <tr>
+                                                <td><input disabled type="text" name="jobResponsibilities[0][serial]" value="1"></td>
+                                                <td><input type="text" name="jobResponsibilities[0][job]" ></td>
+                                                <td><input type="text" name="jobResponsibilities[0][remarks]"></td>
+                                            </tr>
+                                            @endif
+                                        </tbody>
+                                    </table>
                                 </div>
-                            </div>
+                            </div> 
 
 
-                
-                    <div class="col-12 sub-head">
-                        Job Responsibilities
                     </div>
-                    <div class="pt-2 group-input">
-                        <label for="audit-agenda-grid">
-                            Job Responsibilities
-                            <button type="button" name="audit-agenda-grid" id="ObservationAdd">+</button>
-                            <span class="text-primary" data-bs-toggle="modal" data-bs-target="#observation-field-instruction-modal" style="font-size: 0.8rem; font-weight: 400; cursor: pointer;">
-                                (Launch Instruction)
-                            </span>
-                        </label>
-                        <div class="table-responsive">
-                            <table class="table table-bordered" id="job-responsibilty-table" style="width: 100%;">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 5%;">Sr No.</th>
-                                        <th>Job Responsibilities </th>
-                                        <th>Remarks</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @if ($employee_grid_data && is_array($employee_grid_data->data))
-                                    @foreach ($employee_grid_data->data as $index => $employee_grid)
-                                    <tr>
-                                        <td><input disabled type="text" name="jobResponsibilities[{{ $loop->index }}][serial]" value="{{ $loop->index+1 }}"></td>
-                                        <td><input type="text" name="jobResponsibilities[{{ $loop->index }}][job]" value="{{ array_key_exists('job', $employee_grid) ? $employee_grid['job'] : '' }}"></td>
-                                        <td><input type="text" name="jobResponsibilities[{{ $loop->index }}][remarks]" value="{{ array_key_exists('remarks', $employee_grid) ? $employee_grid['remarks'] : '' }}"></td>
-                                    </tr>
-                                    @endforeach
-                                    @else
-                                    <tr>
-                                        <td><input disabled type="text" name="jobResponsibilities[0][serial]" value="1"></td>
-                                        <td><input type="text" name="jobResponsibilities[0][job]" ></td>
-                                        <td><input type="text" name="jobResponsibilities[0][remarks]"></td>
-                                    </tr>
-                                    @endif
-                                </tbody>
-                            </table>
-                        </div>
-                    </div> 
-
-                    {{-- <div class="col-lg-6">
-                        <div class="group-input">
-                            <label for="Submitted By">Reporting Authority: </label>
-                            <div class="static"></div>
-                        </div>
+                    <div class="button-block">
+                        <button type="submit" id="ChangesaveButton" class="saveButton">Save</button>
+                        <button type="button" class="nextButton" onclick="nextStep()">Next</button>
                     </div>
-                    <div class="col-lg-6">
-                        <div class="group-input">
-                            <label for="Submitted On">Responsible Person/s in absence </label>
-                            <div class="static"></div>
-                        </div>
-                    </div> 
-
-                    <div class="col-lg-6">
-                        <div class="group-input">
-                            <label for="Submitted By">Accepted by (Employee): </label>
-                            <div class="static"></div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="group-input">
-                            <label for="Submitted On">Authorized by (Head QA/CQA):  </label>
-                            <div class="static"></div>
-                        </div>
-                    </div>--}}
-
-            </div>
-            <div class="button-block">
-                <button type="submit" id="ChangesaveButton" class="saveButton">Save</button>
-                <button type="button" class="nextButton" onclick="nextStep()">Next</button>
-            </div>
-        </div>
-        </div>
-
+                </div>
+                </div>
  
 
                 <div id="CCForm3" class="inner-block cctabcontent">
@@ -646,128 +534,127 @@
                     </div>
                 </div>
     
-    <style>
-                .certificate-container {
-                width: 685px;
-                height: 500px;
-                border: 4px solid #3d6186;
-                padding: 18px;
-                background-color: white;
-                position: relative;
-                margin: auto;
-                box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
-            }
-            .certificate-title {
-                font-size: 30px;
-                font-weight: bold;
-                color: #677078;
-                display: flex;
-                justify-content: center;
-            }
-            .certificate-subtitle {
-                font-size: 18px;
-                color: #555;
-            } 
-            .certificate-description {
-                margin-top: 30px;
-                font-size: 18px;
-                color: #333;
-            }
-            .date-container {
-                display: flex;
-                justify-content: space-between;
-                margin-top: 60px;
-                font-size: 18px;
-            }
-            .signature-container {
-                position: absolute;
-                bottom: 40px;
-                right: 50px;
-                text-align: center;
-                font-size: 18px;
-                color: #333;
-            }
+                <style>
+                        .certificate-container {
+                            width: 685px;
+                            height: 500px;
+                            border: 4px solid #3d6186;
+                            padding: 18px;
+                            background-color: white;
+                            position: relative;
+                            margin: auto;
+                            box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+                        }
+                        .certificate-title {
+                            font-size: 30px;
+                            font-weight: bold;
+                            color: #677078;
+                            display: flex;
+                            justify-content: center;
+                        }
+                        .certificate-subtitle {
+                            font-size: 18px;
+                            color: #555;
+                        } 
+                        .certificate-description {
+                            margin-top: 30px;
+                            font-size: 18px;
+                            color: #333;
+                        }
+                        .date-container {
+                            display: flex;
+                            justify-content: space-between;
+                            margin-top: 60px;
+                            font-size: 18px;
+                        }
+                        .signature-container {
+                            position: absolute;
+                            bottom: 40px;
+                            right: 50px;
+                            text-align: center;
+                            font-size: 18px;
+                            color: #333;
+                        }
 
-            @media print {
-                .button-block {
-                    display: none !important;
-                }
+                        @media print {
+                            .button-block {
+                                display: none !important;
+                            }
 
-                body * {
-                    visibility: hidden;
-                }
+                            body * {
+                                visibility: hidden;
+                            }
 
-                #CCForm6, #CCForm6 * {
-                    visibility: visible;
-                }
+                            #CCForm6, #CCForm6 * {
+                                visibility: visible;
+                            }
 
-                #CCForm6 {
-                    position: absolute;
-                    left: 0;
-                    top: 0;
-                    width: 100%;
-                }
-            }
+                            #CCForm6 {
+                                position: absolute;
+                                left: 0;
+                                top: 0;
+                                width: 100%;
+                            }
+                        }
 
-            .button-block {
-                display: flex;
-                justify-content: flex-end;
-                margin-top: 50px;
-            }
+                        .button-block {
+                            display: flex;
+                            justify-content: flex-end;
+                            margin-top: 50px;
+                        }
 
-            .printButton {
-                background-color: #2c3e50;
-                color: white;
-                border: none;
-                padding: 12px 24px;
-                font-size: 16px;
-                cursor: pointer;
-                border-radius: 5px;
-                transition: background-color 0.3s ease;
-                float: right;
-            }
+                        .printButton {
+                            background-color: #2c3e50;
+                            color: white;
+                            border: none;
+                            padding: 12px 24px;
+                            font-size: 16px;
+                            cursor: pointer;
+                            border-radius: 5px;
+                            transition: background-color 0.3s ease;
+                            float: right;
+                        }
 
-            .printButton:hover {
-                background-color: #1a252f;
-            }
+                        .printButton:hover {
+                            background-color: #1a252f;
+                        }
 
-            .printButton i {
-                margin-right: 8px;
-            }
+                        .printButton i {
+                            margin-right: 8px;
+                        }
 
-            @media print {
-                .button-block {
-                    display: none !important;
-                }
+                        @media print {
+                            .button-block {
+                                display: none !important;
+                            }
 
-                body * {
-                    visibility: hidden;
-                }
+                            body * {
+                                visibility: hidden;
+                            }
 
-                #CCForm6, #CCForm6 * {
-                    visibility: visible;
-                }
+                            #CCForm6, #CCForm6 * {
+                                visibility: visible;
+                            }
 
-                #CCForm6 {
-                    position: absolute;
-                    left: 0;
-                    top: 0;
-                    width: 100%;
-                }
-            }
+                            #CCForm6 {
+                                position: absolute;
+                                left: 0;
+                                top: 0;
+                                width: 100%;
+                            }
+                        }
 
-    </style>
-      <script>
-        function printCertificate() {
-            var buttons = document.querySelectorAll(".button-block");
-            buttons.forEach(button => button.style.display = 'none');
+                </style>
+                <script>
+                    function printCertificate() {
+                        var buttons = document.querySelectorAll(".button-block");
+                        buttons.forEach(button => button.style.display = 'none');
 
-            window.print();
+                        window.print();
 
-            buttons.forEach(button => button.style.display = 'flex');
-        }
-    </script>
-
+                        buttons.forEach(button => button.style.display = 'flex');
+                    }
+                </script>
 
                 <div id="CCForm6" class="inner-block cctabcontent">
                     <div class="inner-block-content">
@@ -822,179 +709,179 @@
                 </div>
 
                 <div id="CCForm8" class="inner-block cctabcontent">
-                <div class="inner-block-content">
-                    <div class="row">
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Activated By">Submit By</label>
-                                <div class="static">{{ $jobTraining->submit_by }}</div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Activated On">Submit On</label>
-                                <div class="static">
-                                    {{ $jobTraining->submit_on }}
+                    `<div class="inner-block-content">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Activated By">Submit By</label>
+                                    <div class="static">{{ $jobTraining->submit_by }}</div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Activated On">Submit Comment</label>
-                                <div class="static">
-                                    {{ $jobTraining->submit_comment }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Activated On">Submit On</label>
+                                    <div class="static">
+                                        {{ $jobTraining->submit_on }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for=" Rejected By">Accept JD Complete By</label>
-                                <div class="static">{{ $jobTraining->accept_JD_Complete_by }}</div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept JD Complete On</label>
-                                <div class="static">{{ $jobTraining->accept_JD_Complete_on }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Activated On">Submit Comment</label>
+                                    <div class="static">
+                                        {{ $jobTraining->submit_comment }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept JD Complete Comment</label>
-                                <div class="static">{{ $jobTraining->accept_JD_Complete_comment }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for=" Rejected By">Accept JD Complete By</label>
+                                    <div class="static">{{ $jobTraining->accept_JD_Complete_by }}</div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept By</label>
-                                <div class="static">{{ $jobTraining->accept_by }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Accept JD Complete On</label>
+                                    <div class="static">{{ $jobTraining->accept_JD_Complete_on }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept On</label>
-                                <div class="static">{{ $jobTraining->accept_on }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Accept JD Complete Comment</label>
+                                    <div class="static">{{ $jobTraining->accept_JD_Complete_comment }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Accept Comment</label>
-                                <div class="static">{{ $jobTraining->accept_comment }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Accept By</label>
+                                    <div class="static">{{ $jobTraining->accept_by }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Approval Complete By</label>
-                                <div class="static">{{ $jobTraining->approval_Complete_by }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Accept On</label>
+                                    <div class="static">{{ $jobTraining->accept_on }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Approval Complete On</label>
-                                <div class="static">{{ $jobTraining->approval_Complete_on }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Accept Comment</label>
+                                    <div class="static">{{ $jobTraining->accept_comment }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Approval Complete Comment</label>
-                                <div class="static">{{ $jobTraining->approval_Complete_comment }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Approval Complete By</label>
+                                    <div class="static">{{ $jobTraining->approval_Complete_by }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Send To QA By</label>
-                                <div class="static">{{ $jobTraining->send_to_QA_by }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Approval Complete On</label>
+                                    <div class="static">{{ $jobTraining->approval_Complete_on }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Send To QA On</label>
-                                <div class="static">{{ $jobTraining->send_to_QA_on }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Approval Complete Comment</label>
+                                    <div class="static">{{ $jobTraining->approval_Complete_comment }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Send To QA Comment</label>
-                                <div class="static">{{ $jobTraining->send_to_QA_comment }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Send To QA By</label>
+                                    <div class="static">{{ $jobTraining->send_to_QA_by }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Closure By</label>
-                                <div class="static">{{ $jobTraining->closure_by }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Send To QA On</label>
+                                    <div class="static">{{ $jobTraining->send_to_QA_on }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Closure On</label>
-                                <div class="static">{{ $jobTraining->closure_on }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Send To QA Comment</label>
+                                    <div class="static">{{ $jobTraining->send_to_QA_comment }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Closure Comment</label>
-                                <div class="static">{{ $jobTraining->closure_comment }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Closure By</label>
+                                    <div class="static">{{ $jobTraining->closure_by }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Reject By</label>
-                                <div class="static">{{ $jobTraining->reject_by }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Closure On</label>
+                                    <div class="static">{{ $jobTraining->closure_on }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Reject On</label>
-                                <div class="static">{{ $jobTraining->reject_on }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Closure Comment</label>
+                                    <div class="static">{{ $jobTraining->closure_comment }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="group-input">
-                                <label for="Rejected On">Reject Comment</label>
-                                <div class="static">{{ $jobTraining->reject_comment }}
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Reject By</label>
+                                    <div class="static">{{ $jobTraining->reject_by }}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Reject On</label>
+                                    <div class="static">{{ $jobTraining->reject_on }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Rejected On">Reject Comment</label>
+                                    <div class="static">{{ $jobTraining->reject_comment }}
+                                    </div>
+                                </div>
+                            </div>
 
 
+                        </div>
+                        <div class="button-block">
+                            <button type="submit" class="saveButton"> <a href="{{ url('TMS') }}" class="text-white">
+                                    Save </a></button>
+                            <!-- <a href="/rcms/qms-dashboard"> -->
+                            {{-- <button type="button" class="backButton">Back</button> --}}
+                            </a>
+                            {{-- <button type="submit">Submit</button> --}}
+                            <button type="button" class="backButton" onclick="previousStep()">Back</button>
+                            <button type="button"> <a href="{{ url('TMS') }}" class="text-white">
+                                    Exit </a> </button>
+                        </div>
                     </div>
-                    <div class="button-block">
-                        <button type="submit" class="saveButton"> <a href="{{ url('TMS') }}" class="text-white">
-                                Save </a></button>
-                        <!-- <a href="/rcms/qms-dashboard"> -->
-                        {{-- <button type="button" class="backButton">Back</button> --}}
-                        </a>
-                        {{-- <button type="submit">Submit</button> --}}
-                        <button type="button" class="backButton" onclick="previousStep()">Back</button>
-                        <button type="button"> <a href="{{ url('TMS') }}" class="text-white">
-                                Exit </a> </button>
-                    </div>
-                </div>
-              </div>
+                </div>`
 
            </div>
         </form>
 
     </div>
     </div>
-    <script>
 
+    <script>
 
         function openCity(evt, cityName) {
             var i, cctabcontent, cctablinks;
@@ -1199,35 +1086,34 @@
         });
     </script>
 
-<script>
-    $(document).ready(function() {
-        $('#ObservationAdd').click(function(e) {
-            function generateTableRow(serialNumber) {
+    <script>
+        $(document).ready(function() {
+            $('#ObservationAdd').click(function(e) {
+                function generateTableRow(serialNumber) {
 
-                var html =
-                    '<tr>' +
-                    '<td><input disabled type="text" name="jobResponsibilities[' + serialNumber +
-                    '][serial]" value="' + serialNumber +
-                    '"></td>' +
-                    '<td><input type="text" name="jobResponsibilities[' + serialNumber +
-                    '][job]"></td>' +
-                    '<td><input type="text" class="Document_Remarks" name="jobResponsibilities[' +
-                    serialNumber + '][remarks]"></td>' +
+                    var html =
+                        '<tr>' +
+                        '<td><input disabled type="text" name="jobResponsibilities[' + serialNumber +
+                        '][serial]" value="' + serialNumber +
+                        '"></td>' +
+                        '<td><input type="text" name="jobResponsibilities[' + serialNumber +
+                        '][job]"></td>' +
+                        '<td><input type="text" class="Document_Remarks" name="jobResponsibilities[' +
+                        serialNumber + '][remarks]"></td>' +
 
 
-                    '</tr>';
+                        '</tr>';
 
-                return html;
-            }
+                    return html;
+                }
 
-            var tableBody = $('#job-responsibilty-table tbody');
-            var rowCount = tableBody.children('tr').length;
-            var newRow = generateTableRow(rowCount + 1);
-            tableBody.append(newRow);
+                var tableBody = $('#job-responsibilty-table tbody');
+                var rowCount = tableBody.children('tr').length;
+                var newRow = generateTableRow(rowCount + 1);
+                tableBody.append(newRow);
+            });
         });
-    });
-</script>
-
+    </script>
 
     <div class="modal fade" id="signature-modal">
         <div class="modal-dialog modal-dialog-centered">
@@ -1276,7 +1162,6 @@
             </div>
         </div>
     </div>
-
 
     <div class="modal fade" id="cancel-modal">
         <div class="modal-dialog modal-dialog-centered">

@@ -115,19 +115,6 @@
             querySelect.options.add(new Option('Pending Change Implementation', '5'));
             querySelect.options.add(new Option('Close - Done', '6'));
         }
-        // else if (scopeValue === 'OOS Cemical') {
-        //     querySelect.options.add(new Option('Opened', '1'));
-        //     querySelect.options.add(new Option('Under HOD Review', '2'));
-        //     querySelect.options.add(new Option('Pending QA Review', '3'));
-        //     querySelect.options.add(new Option('CFT Review', '4'));
-        //     querySelect.options.add(new Option('Pending Change Implementation', '5'));
-        //     querySelect.options.add(new Option('Close - Done', '6'));
-        // }
-
-
-
-        // Add more conditions based on other scope values
-
     }
 </script>
 <style>
@@ -143,8 +130,8 @@
     .table-container {
         overflow: auto;
         /* max-height: 350px;
-  max-height: 350px; */
-    }
+    max-height: 350px; */
+        }
 
     .table-header11 {
         position: sticky;
@@ -181,32 +168,21 @@
         background-size: 800px 104px;
         animation: shimmer 1.5s infinite linear;
     }
-    #dash_filters {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center;
-    gap: 12px;
-}
 
-#dash_filters .group-input {
-    flex: 1 1 0 !important;
-    min-width: 0;
-    width: auto !important;
-    margin: 0 !important;
-}
-
-#dash_filters .group-input select {
-    width: 100%;
-    min-width: 0;
-}
-
-#dash_filters .item-btn {
-    flex: 0 0 120px !important;
-    width: 120px !important;
-    margin: 0 !important;
-    text-align: center;
-    cursor: pointer;
-}
+    #rcms-dashboard .scope-table .grid-block {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 15px;
+    }
+    #rcms-dashboard .scope-table .grid-block .group-input {
+        flex: 1;
+        min-width: 180px;
+    }
+    #dash_year {
+        display: block !important;
+        width: 100%;
+    }
 </style>
 @endif
 @section('rcms_container')
@@ -215,53 +191,40 @@
         <div class="container-fluid">
             <div class="dash-grid">
 
-
                 <div>
                     <div class="inner-block scope-table" style="height: calc(100vh - 170px); padding: 0;">
-                        <div class="grid-block" id="dash_filters">
+                        <div class="grid-block">
                             <div class="group-input">
                                 <label for="scope">Process</label>
-                                
-                                <!-- <select id="scope" name="form">
-                                    <option value="">All Records</option>
-                                     @php
-                                         if (!isset($uniqueProcessNames)) {
-                                             $uniqueProcessNames = DB::table('q_m_s_processes')->select('process_name')->distinct()->pluck('process_name');
-                                         }
-                                     @endphp
-                                     @foreach ($uniqueProcessNames as $ultraprocess)
-                                         <option value="{{ $ultraprocess }}">{{ $ultraprocess }}</option>
-                                     @endforeach
-                                </select> -->
+                      
 
                                 <select id="dash_scope">
                                 <option value="">All Records</option>
                                 @php
                                     // key = row ka type (same rehna chahiye), value = dropdown me dikhne wala naam
                                     $processOptions = [
-                                'Action-Item' => 'Action Item',
-                                'Audit-Program' => 'Audit Program',
-                              'Capa' => 'CAPA',
-                                'Change-Control' => 'Change Control',
-                                'Change Proposal And Justification' => 'Change Proposal And Justification',
-                               'Deviation' => 'Deviation',
-                                'ERRATA' => 
-                                'Errata',
-                                'Effectiveness-Check' => 'Effectiveness Check',
-                                'Extension' => 'Extension',
-                                'External-Audit' => 'External Audit',
-                                'Incident' => 'Incident',
-                                'Internal-Audit' => 'Internal Audit',
-                                'Lab-Incident' => 'Lab Incident',
-                                'Management-Review' => 'Management Review',
-                                'Market Complaint' => 'Market Complaint',
-                                'Observation' => 'Observation',
-                                'OOS/OOT' => 'OOS/OOT',
-                                'Out Of Calibration' => 'Out Of Calibration',
-                                'Resampling' => 'Resampling',
-                                'risk-assesment' => 'Risk Assessment',
-                                'Root-Cause-Analysis' => 'Root Cause Analysis',
-                            ];
+                                        'Action-Item' => 'Action Item',
+                                        'Audit-Program' => 'Audit Program',
+                                        'Capa' => 'CAPA',
+                                        'Change-Control' => 'Change Control',
+                                        'Change Proposal And Justification' => 'Change Proposal And Justification',
+                                        'Deviation' => 'Deviation',
+                                        'ERRATA' => 'Errata',
+                                        'Effectiveness-Check' => 'Effectiveness Check',
+                                        'Extension' => 'Extension',
+                                        'External-Audit' => 'External Audit',
+                                        'Incident' => 'Incident',
+                                        'Internal-Audit' => 'Internal Audit',
+                                        'Lab-Incident' => 'Lab Incident',
+                                        'Management-Review' => 'Management Review',
+                                        'Market Complaint' => 'Market Complaint',
+                                        'Observation' => 'Observation',
+                                        'OOS/OOT' => 'OOS/OOT',
+                                        'Out Of Calibration' => 'Out Of Calibration',
+                                        'Resampling' => 'Resampling',
+                                        'risk-assesment' => 'Risk Assessment',
+                                        'Root-Cause-Analysis' => 'Root Cause Analysis',
+                                    ];
                                 @endphp
                                 @foreach ($processOptions as $value => $label)
                                     <option value="{{ $value }}">{{ $label }}</option>
@@ -284,13 +247,13 @@
                                 </select>
                             </div>
 
-                             <div class="group-input">
+                            <div class="group-input">
                                 <label for="dash_year">Year</label>
                                 <select id="dash_year">
                                     <option value="">All Years</option>
-                                    @for ($y = date('Y') + 1; $y >= 2024; $y--)
-                                        <option value="{{ $y }}">{{ $y }}</option>
-                                    @endfor
+                                    @foreach (range(2026, max(2027, (int) date('Y'))) as $yr)
+                                        <option value="{{ $yr }}">{{ $yr }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="item-btn" onclick="window.print()">Print</div>
@@ -631,90 +594,90 @@
                                         */
                                        $parentUniqueIdsByTable = [];
 
-foreach ($parentIdsByTable as $parentTable => $parentIds) {
+                                        foreach ($parentIdsByTable as $parentTable => $parentIds) {
 
-    $parentIds = array_values(
-        array_unique(
-            array_filter($parentIds, function ($value) {
-                return $value !== null && $value !== '';
-            })
-        )
-    );
+                                            $parentIds = array_values(
+                                                array_unique(
+                                                    array_filter($parentIds, function ($value) {
+                                                        return $value !== null && $value !== '';
+                                                    })
+                                                )
+                                            );
 
-    if (
-        empty($parentIds) ||
-        !\Illuminate\Support\Facades\Schema::hasTable($parentTable) ||
-        !\Illuminate\Support\Facades\Schema::hasColumn($parentTable, 'dashboard_unique_id')
-    ) {
-        continue;
-    }
+                                            if (
+                                                empty($parentIds) ||
+                                                !\Illuminate\Support\Facades\Schema::hasTable($parentTable) ||
+                                                !\Illuminate\Support\Facades\Schema::hasColumn($parentTable, 'dashboard_unique_id')
+                                            ) {
+                                                continue;
+                                            }
 
-    $query = DB::table($parentTable)
-        ->select('id', 'dashboard_unique_id');
+                                            $query = DB::table($parentTable)
+                                                ->select('id', 'dashboard_unique_id');
 
-    /*
-    |--------------------------------------------------------------------------
-    | parent_id may contain actual table ID or process record number
-    |--------------------------------------------------------------------------
-    */
-    if (\Illuminate\Support\Facades\Schema::hasColumn($parentTable, 'record')) {
+                                            /*
+                                            |--------------------------------------------------------------------------
+                                            | parent_id may contain actual table ID or process record number
+                                            |--------------------------------------------------------------------------
+                                            */
+                                            if (\Illuminate\Support\Facades\Schema::hasColumn($parentTable, 'record')) {
 
-        $query->addSelect('record');
+                                                $query->addSelect('record');
 
-        $query->where(function ($q) use ($parentIds) {
-            $q->whereIn('id', $parentIds)
-              ->orWhereIn('record', $parentIds);
-        });
+                                                $query->where(function ($q) use ($parentIds) {
+                                                    $q->whereIn('id', $parentIds)
+                                                    ->orWhereIn('record', $parentIds);
+                                                });
 
-    } elseif (\Illuminate\Support\Facades\Schema::hasColumn($parentTable, 'record_number')) {
+                                            } elseif (\Illuminate\Support\Facades\Schema::hasColumn($parentTable, 'record_number')) {
 
-        $query->addSelect('record_number');
+                                                $query->addSelect('record_number');
 
-        $query->where(function ($q) use ($parentIds) {
-            $q->whereIn('id', $parentIds)
-              ->orWhereIn('record_number', $parentIds);
-        });
+                                                $query->where(function ($q) use ($parentIds) {
+                                                    $q->whereIn('id', $parentIds)
+                                                    ->orWhereIn('record_number', $parentIds);
+                                                });
 
-    } else {
+                                            } else {
 
-        $query->whereIn('id', $parentIds);
-    }
+                                                $query->whereIn('id', $parentIds);
+                                            }
 
-    $parentRecords = $query->get();
+                                            $parentRecords = $query->get();
 
-    $parentUniqueIdsByTable[$parentTable] = [];
+                                            $parentUniqueIdsByTable[$parentTable] = [];
 
-    foreach ($parentRecords as $parentRecord) {
+                                            foreach ($parentRecords as $parentRecord) {
 
-        if (empty($parentRecord->dashboard_unique_id)) {
-            continue;
-        }
+                                                if (empty($parentRecord->dashboard_unique_id)) {
+                                                    continue;
+                                                }
 
-        // Mapping when parent_id stores database ID.
-        $parentUniqueIdsByTable[$parentTable][(string) $parentRecord->id]
-            = $parentRecord->dashboard_unique_id;
+                                                // Mapping when parent_id stores database ID.
+                                                $parentUniqueIdsByTable[$parentTable][(string) $parentRecord->id]
+                                                    = $parentRecord->dashboard_unique_id;
 
-        // Mapping when parent_id stores record number.
-        if (
-            isset($parentRecord->record) &&
-            $parentRecord->record !== null &&
-            $parentRecord->record !== ''
-        ) {
-            $parentUniqueIdsByTable[$parentTable][(string) $parentRecord->record]
-                = $parentRecord->dashboard_unique_id;
-        }
+                                                // Mapping when parent_id stores record number.
+                                                if (
+                                                    isset($parentRecord->record) &&
+                                                    $parentRecord->record !== null &&
+                                                    $parentRecord->record !== ''
+                                                ) {
+                                                    $parentUniqueIdsByTable[$parentTable][(string) $parentRecord->record]
+                                                        = $parentRecord->dashboard_unique_id;
+                                                }
 
-        // Some tables use record_number instead of record.
-        if (
-            isset($parentRecord->record_number) &&
-            $parentRecord->record_number !== null &&
-            $parentRecord->record_number !== ''
-        ) {
-            $parentUniqueIdsByTable[$parentTable][(string) $parentRecord->record_number]
-                = $parentRecord->dashboard_unique_id;
-        }
-    }
-}
+                                                // Some tables use record_number instead of record.
+                                                if (
+                                                    isset($parentRecord->record_number) &&
+                                                    $parentRecord->record_number !== null &&
+                                                    $parentRecord->record_number !== ''
+                                                ) {
+                                                    $parentUniqueIdsByTable[$parentTable][(string) $parentRecord->record_number]
+                                                        = $parentRecord->dashboard_unique_id;
+                                                }
+                                            }
+                                        }
                                         $allDivisions = \Illuminate\Support\Facades\Cache::remember('qms_dashboard_divisions', 3600, function () {
                                             return DB::table('q_m_s_divisions')->pluck('name', 'id')->toArray();
                                         });
@@ -745,7 +708,7 @@ foreach ($parentIdsByTable as $parentTable => $parentIds) {
                                             $userHasAllowedRole = in_array(1, $userRoles);
                                         @endphp
 
-                                      <tr class="record-row" data-type="{{ $datas->type }}" data-stage="{{ $datas->stage }}">
+                                                <tr class="record-row" data-type="{{ $datas->type }}" data-stage="{{ $datas->stage }}" data-year="{{ \Carbon\Carbon::parse($datas->date_open)->format('Y') }}">
     
                                                     <td>
                                                         @if ($datas->type == 'Change-Control')
@@ -1538,72 +1501,61 @@ foreach ($parentIdsByTable as $parentTable => $parentIds) {
 
 
             // DB ke process name aur row ke type me jahan spelling alag hai
-const aliases = {
-    cc: 'changecontrol',
-    riskassessment: 'riskassesment',
-    riskmanagement: 'riskassesment',
-    rca: 'rootcauseanalysis',
-    ooschemical: 'oosoot',
-    oos: 'oosoot',
-    ooc: 'outofcalibration',
-    changeproposaljustification: 'changeproposalandjustification'
-};
+            const aliases = {
+                cc: 'changecontrol',
+                riskassessment: 'riskassesment',
+                riskmanagement: 'riskassesment',
+                rca: 'rootcauseanalysis',
+                ooschemical: 'oosoot',
+                oos: 'oosoot',
+                ooc: 'outofcalibration',
+                changeproposaljustification: 'changeproposalandjustification'
+            };
 
-function normalize(text) {
-    const key = String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    return aliases[key] || key;
-}
+            function normalize(text) {
+                const key = String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                return aliases[key] || key;
+            }
 
-function applyFilter() {
-    const process = normalize($('#dash_scope').val());
-    const criteria = $('#dash_query').val();
-    const $rows = $('#searchTable tr.record-row');
-    let visible = 0;
+            function applyFilter() {
+                const process = normalize($('#dash_scope').val());
+                const criteria = $('#dash_query').val();
+                const year = $('#dash_year').val();
+                const $rows = $('#searchTable tr.record-row');
+                let visible = 0;
 
-    $rows.each(function () {
-        const type = normalize($(this).attr('data-type'));
-        const stage = String($(this).attr('data-stage') || '').trim().toLowerCase();
+                $rows.each(function () {
+                    const type = normalize($(this).attr('data-type'));
+                    const stage = String($(this).attr('data-stage') || '').trim().toLowerCase();
 
-        // exact match: "incident" me "labincident" nahi aayega
-        const processMatch = !process || type === process;
+                    // exact match: "incident" me "labincident" nahi aayega
+                    const processMatch = !process || type === process;
 
-        let criteriaMatch = true;
-        if (criteria === 'Opened') criteriaMatch = stage === 'opened';
-        if (criteria === 'Closed') criteriaMatch = stage.startsWith('close') && !stage.includes('cancel');
-        if (criteria === 'Cancelled') criteriaMatch = stage.includes('cancel');
+                    let criteriaMatch = true;
+                    if (criteria === 'Opened') criteriaMatch = stage === 'opened';
+                    if (criteria === 'Closed') criteriaMatch = stage.startsWith('close') && !stage.includes('cancel');
+                    if (criteria === 'Cancelled') criteriaMatch = stage.includes('cancel');
 
-        const show = processMatch && criteriaMatch;
-        $(this).toggle(show);
-        if (show) visible++;
-    });
+                    const yearMatch = !year || $(this).attr('data-year') === year;
 
-    $('#noRecordRow').remove();
-    if ($rows.length && visible === 0) {
-        $('#searchTable').append('<tr id="noRecordRow"><td colspan="10" style="text-align:center;">No records found</td></tr>');
-    }
-}
+                    const show = processMatch && criteriaMatch && yearMatch;
+                    $(this).toggle(show);
+                    if (show) visible++;
+                });
 
-$('#dash_scope, #dash_query').on('change', applyFilter);
+                $('#noRecordRow').remove();
+                if ($rows.length && visible === 0) {
+                    $('#searchTable').append('<tr id="noRecordRow"><td colspan="10" style="text-align:center;">No records found</td></tr>');
+                }
+            }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+            $('#dash_scope, #dash_query, #dash_year').on('change', applyFilter);
 
                 // Dynamic lazy loader for loading remaining records
                 const urlParams = new URLSearchParams(window.location.search);
                 const limit = urlParams.get('limit');
                 if (!limit || limit == '1' || limit == '50') {
-                    // Load full 2000+ records asynchronously in background via AJAX bypassing controller slowness
+                    
                     $.ajax({
                         url: '/rcms/qms-dashboard?ajax_load=1&_t=' + new Date().getTime(),
                         type: 'GET',
@@ -1611,6 +1563,7 @@ $('#dash_scope, #dash_query').on('change', applyFilter);
                             var htmlContent = (response && response.html) ? response.html : response;
                             if (typeof htmlContent === 'string' && htmlContent.trim() !== '') {
                                 $('#searchTable').empty().html(htmlContent);
+                                applyFilter();
                             }
                         },
                         error: function() {
@@ -1621,8 +1574,7 @@ $('#dash_scope, #dash_query').on('change', applyFilter);
 
                 $('#auditTable').on('click', '.viewdetails', function() {
                     var auditid = $(this).attr('data-id');
-                    var formType = $(this).attr('data-type') == "OOS/OOT" ? "OOS_OOT" : $(this).attr(
-                        'data-type');
+                    var formType = $(this).attr('data-type') == "OOS/OOT" ? "OOS_OOT" : $(this).attr('data-type');
                     if (auditid > 0) {
                         // AJAX request
                         var url = "{{ route('ccView', ['id' => ':auditid', 'type' => ':formType']) }}";
@@ -1648,108 +1600,5 @@ $('#dash_scope, #dash_query').on('change', applyFilter);
                 });
             });
         </script>
-
-
-<script type='text/javascript'>
-    $(document).ready(function() {
-
-        // DB ke process name aur row ke type me jahan spelling alag hai
-        const aliases = {
-            cc: 'changecontrol',
-            riskassessment: 'riskassesment',
-            riskmanagement: 'riskassesment',
-            rca: 'rootcauseanalysis',
-            ooschemical: 'oosoot',
-            oos: 'oosoot',
-            ooc: 'outofcalibration',
-            changeproposaljustification: 'changeproposalandjustification'
-        };
-
-        function normalize(text) {
-            const key = String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-            return aliases[key] || key;
-        }
-
-        function applyFilter() {
-            const process = normalize($('#dash_scope').val());
-            const criteria = $('#dash_query').val();
-            const year = $('#dash_year').val();
-            const $rows = $('#searchTable tr.record-row');
-            let visible = 0;
-
-            $('#noRecordRow').remove();
-
-            $rows.each(function () {
-                const type = normalize($(this).attr('data-type'));
-                const stage = String($(this).attr('data-stage') || '').trim().toLowerCase();
-
-                // 7th column = Date Opened (created_at), jaise "28-Dec-2026 12:55:28"
-                const dateText = $(this).children('td').eq(6).text();
-                const rowYear = (dateText.match(/\d{4}/) || [''])[0];
-
-                const processMatch = !process || type === process;
-                const yearMatch = !year || rowYear === year;
-
-                let criteriaMatch = true;
-                if (criteria === 'Opened') criteriaMatch = stage === 'opened';
-                if (criteria === 'Closed') criteriaMatch = stage.startsWith('close') && !stage.includes('cancel');
-                if (criteria === 'Cancelled') criteriaMatch = stage.includes('cancel');
-
-                const show = processMatch && criteriaMatch && yearMatch;
-                $(this).toggle(show);
-                if (show) visible++;
-            });
-
-            if ($rows.length && visible === 0) {
-                $('#searchTable').append('<tr id="noRecordRow"><td colspan="10" style="text-align:center; padding:15px;">No records found</td></tr>');
-            }
-        }
-
-        $('#dash_scope, #dash_query, #dash_year').on('change', applyFilter);
-
-        // Background me saare records load karna
-        const urlParams = new URLSearchParams(window.location.search);
-        const limit = urlParams.get('limit');
-        if (!limit || limit == '1' || limit == '50') {
-            $.ajax({
-                url: '/rcms/qms-dashboard?ajax_load=1&_t=' + new Date().getTime(),
-                type: 'GET',
-                success: function(response) {
-                    var htmlContent = (response && response.html) ? response.html : response;
-                    if (typeof htmlContent === 'string' && htmlContent.trim() !== '') {
-                        $('#searchTable').empty().html(htmlContent);
-                        applyFilter(); // load ke baad selected filter dobara lagao
-                    }
-                },
-                error: function() {
-                    $('#searchTable').html('<tr><td colspan="10" style="text-align: center; color: red; font-weight: bold; padding: 15px;">Failed to load records. Please refresh.</td></tr>');
-                }
-            });
-        }
-
-        $('#auditTable').on('click', '.viewdetails', function() {
-            var auditid = $(this).attr('data-id');
-            var formType = $(this).attr('data-type') == "OOS/OOT" ? "OOS_OOT" : $(this).attr('data-type');
-            if (auditid > 0) {
-                var url = "{{ route('ccView', ['id' => ':auditid', 'type' => ':formType']) }}";
-                url = url.replace(':auditid', auditid).replace(':formType', formType);
-
-                if (window.location.href.indexOf('mydemosoftware') !== -1) {
-                    url = url.replace('http:', 'https:');
-                }
-
-                $('#auditTableinfo').empty();
-                $.ajax({
-                    url: url,
-                    dataType: 'json',
-                    success: function(response) {
-                        $('#auditTableinfo').append(response.html);
-                        $('#record-modal').modal('show');
-                    }
-                });
-            }
-        });
-    });
-</script>
     @endif
     @endsection

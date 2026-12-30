@@ -6,12 +6,12 @@
 
 <style>
    .inner-block {
-    margin-bottom: 20px;
-    padding: 20px;
-    box-shadow: 12px 12px 24px #b2b8c9, -12px -12px 24px #f0f8ff;
-    background: #ffffff;
-    overflow: hidden;
-}
+        margin-bottom: 20px;
+        padding: 20px;
+        box-shadow: 12px 12px 24px #b2b8c9, -12px -12px 24px #f0f8ff;
+        background: #ffffff;
+        overflow: hidden;
+    }
 </style>
 
 
