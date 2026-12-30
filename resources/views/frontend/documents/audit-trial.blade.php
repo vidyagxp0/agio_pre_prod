@@ -10,14 +10,10 @@
             <div class="inner-block">
                 <div class="main-head">
                     <div class="default-name">
-                        <!-- {{ Helpers::getDivisionName($document->division_id) }}
-                        /@if($document->document_type_name){{ $document->document_type_name }} /@endif{{ $document->year }}
-                        /000{{ $document->id }}/R{{$document->major}}.{{$document->minor}} -->
-                        {{$document->sop_type_short}}/{{$document->department_id}}/000{{ $document->id }}/R{{$document->major}}.{{$document->minor}}
 
-                        {{-- {{ $document->division }}
-                        /{{ $document->doctype }} /{{ date('Y') }}
-                        /SOP-000{{ $document->id }} --}}
+                        {{$document->document_number}}
+
+
                     </div>
 
                     <div class="btn-group">
@@ -28,10 +24,8 @@
                     <div class="list-item">
                         <div class="head">Site/Division/Process</div>
                         <div>:</div>
-                        <!-- <div> {{ Helpers::getDivisionName($document->division_id) }}
-                            /@if($document->document_type_name){{ $document->document_type_name }} /@endif{{ $document->year }}
-                            /000{{ $document->id }}/R{{$document->major}}.{{$document->minor}}</div> -->
-                        <div> {{$document->sop_type_short}}/{{$document->department_id}}/000{{ $document->id }}/R{{$document->major}}.{{$document->minor}}</div>
+                        
+                        <div> {{$document->document_number}}</div>
                     </div>
                     <div class="list-item">
                         <div class="head">Document Stage</div>

@@ -8508,6 +8508,17 @@ class DocumentController extends Controller
             // OCR se har page par Batch No. field ki position detect karo.
             $batchPositions = $this->extractBatchNoPositions($sourcePath);
 
+            // No Batch No label detected or OCR failed.
+            // Show original PDF without stamping.
+            if ($this->batchToolFailed || empty($batchPositions)) {
+                return response()->file($sourcePath, [
+                    'Content-Type' => 'application/pdf',
+                    'Content-Disposition' => 'inline; filename="' .
+                        basename($sourcePath) . '"',
+                    'Cache-Control' => 'no-store, no-cache, must-revalidate',
+                ]);
+            }
+
             for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
 
                 $templateId = $pdf->importPage($pageNo);
@@ -10712,11 +10723,10 @@ class DocumentController extends Controller
 
     private array $batchOcrPageSizes = [];
 
-    private function extractBatchNoPositions(
-        string $pdfPath
-    ): array {
 
-        $key = 'batchpos:v7:' . md5_file($pdfPath);
+    private function extractBatchNoPositions(string $pdfPath): array
+    {
+        $key = 'batchpos:v8:' . md5_file($pdfPath);
 
         $cached = Cache::get($key);
 
@@ -10729,89 +10739,72 @@ class DocumentController extends Controller
 
         $result = [];
 
-        $sourcePdf = new \setasign\Fpdi\Fpdi();
+        try {
+            $sourcePdf = new \setasign\Fpdi\Fpdi();
 
-        $pageCount = $sourcePdf->setSourceFile($pdfPath);
+            $pageCount = $sourcePdf->setSourceFile($pdfPath);
 
-        for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+            for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
 
-            $words = $this->ocrPageWords(
-                $pdfPath,
-                $pageNo
-            );
+                $words = $this->ocrPageWords($pdfPath, $pageNo);
 
-            if (
-                empty($words) ||
-                empty($this->batchOcrPageSizes[$pageNo])
-            ) {
-                continue;
-            }
-
-            $pageW = $this->batchOcrPageSizes[$pageNo]['w'];
-            $pageH = $this->batchOcrPageSizes[$pageNo]['h'];
-
-            $items = $this->findBatchLabels(
-                $words,
-                $pageW
-            );
-
-            /*
-            |--------------------------------------------------------------------------
-            | Avoid previous product Batch No. fields
-            |--------------------------------------------------------------------------
-            */
-
-            $items = array_values(array_filter(
-                $items,
-                function ($item) use ($pageNo, $pageH) {
-
-                    // First page par Batch No. body mein bhi ho sakta hai.
-                    if ($pageNo === 1) {
-                        return true;
-                    }
-
-                    // Remaining pages par header field ko priority.
-                    return $item['y1'] <= ($pageH * 0.22);
+                if (
+                    empty($words) ||
+                    empty($this->batchOcrPageSizes[$pageNo])
+                ) {
+                    continue;
                 }
-            ));
 
-            \Log::info('BATCH POSITION DETECTION V5', [
-                'pdf' => basename($pdfPath),
-                'page' => $pageNo,
-                'ocr_width' => $pageW,
-                'ocr_height' => $pageH,
-                'word_count' => count($words),
-                'detected_positions' => $items,
-            ]);
+                $pageW = $this->batchOcrPageSizes[$pageNo]['w'];
+                $pageH = $this->batchOcrPageSizes[$pageNo]['h'];
 
-            if (!empty($items)) {
+                $items = $this->findBatchLabels($words, $pageW);
 
-                $result[$pageNo] = [
-                    'w' => $pageW,
-                    'h' => $pageH,
-                    'items' => $items,
-                ];
+                $items = array_values(array_filter(
+                    $items,
+                    function ($item) use ($pageNo, $pageH) {
+                        if ($pageNo === 1) {
+                            return true;
+                        }
 
-            } else {
+                        return $item['y1'] <= ($pageH * 0.22);
+                    }
+                ));
 
-                \Log::warning('Batch No label not detected', [
+                \Log::info('BATCH POSITION DETECTION V8', [
                     'pdf' => basename($pdfPath),
                     'page' => $pageNo,
+                    'word_count' => count($words),
+                    'detected_positions' => $items,
                 ]);
+
+                if (!empty($items)) {
+                    $result[$pageNo] = [
+                        'w' => $pageW,
+                        'h' => $pageH,
+                        'items' => $items,
+                    ];
+                }
             }
-        }
 
-        if (!$this->batchToolFailed) {
+            // Tool failure par incomplete result cache nahi karenge.
+            if (!$this->batchToolFailed) {
+                Cache::put($key, $result, now()->addDays(30));
+            }
 
-            Cache::put(
-                $key,
-                $result,
-                now()->addDays(30)
-            );
+        } catch (\Throwable $e) {
+
+            \Log::warning('Batch No detection failed; original PDF will be used.', [
+                'pdf' => basename($pdfPath),
+                'error' => $e->getMessage(),
+            ]);
+
+            return [];
         }
 
         return $result;
     }
+
 
     private function extractPdfWords(string $pdfPath): array
     {
