@@ -60,55 +60,27 @@ class LabIncidentController extends Controller
     }
     public function create(request $request)
     {
-        // analyst_sign_date_gi
-        // section_sign_date_gi
-        // return $request->all();
+
         if (!$request->short_desc) {
             toastr()->info("Short Description is required");
             return redirect()->back()->withInput();
         }
-        // if (!$request->name_of_analyst) {
-        //     toastr()->info("Name of Analyst is required");
-        //     return redirect()->back()->withInput();
-        // }
-        // if (!$request->Initiator_Group) {
-        //     toastr()->info("Initiator Group is required");
-        //     return redirect()->back()->withInput();
-        // }
-        // $departments = [
-        //     'CQA' => 'Corporate Quality Assurance',
-        //     'QAB' => 'Quality Assurance Biopharma',
-        //     'CQC' => 'Central Quality Control',
-        //     'PSG' => 'Plasma Sourcing Group',
-        //     'CS' => 'Central Stores',
-        //     'ITG' => 'Information Technology Group',
-        //     'MM' => 'Molecular Medicine',
-        //     'CL' => 'Central Laboratory',
-        //     'TT' => 'Tech Team',
-        //     'QA' => 'Quality Assurance',
-        //     'QM' => 'Quality Management',
-        //     'IA' => 'IT Administration',
-        //     'ACC' => 'Accounting',
-        //     'LOG' => 'Logistics',
-        //     'SM' => 'Senior Management',
-        //     'BA' => 'Business Administration',
-        // ];
 
-        $lastLB = LabIncident::orderBy('record', 'desc')->first();
 
-        $record = $lastLB ? (int) $lastLB->record + 1 : 1;
-
-         $lastLB = LabIncident::orderBy('record_number', 'desc')->first();
-
-        $record_number = $lastLB ? (int) $lastLB->record_number + 1 : 1;
+        // $lastLB = LabIncident::orderBy('record', 'desc')->first();
+        // $record = $lastLB ? (int) $lastLB->record + 1 : 1;
+        // $lastLB = LabIncident::orderBy('record_number', 'desc')->first();
+        // $record_number = $lastLB ? (int) $lastLB->record_number + 1 : 1;
        
-       // $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);
+        $lastRecord = LabIncident::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $data = new LabIncident();
         $data->Form_Type = "lab-incident";
         $data->record = $record;
         $data->record_number = $record_number;
-        // dd($data);
+        
         $data->initiator_id = Auth::user()->id;
         $data->division_id = $request->division_id;
         $data->short_desc = $request->short_desc;

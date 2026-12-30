@@ -127,30 +127,15 @@ class ExtensionNewController extends Controller
            
         ]);
 
-        //  $lastrecordnumber = extension_new::orderBy('record_number', 'desc')->first();
-        // $record_number = $lastrecordnumber ? $lastrecordnumber->record_number + 1 : 1;
-
-
-        // $lastrecord = extension_new::orderBy('record', 'desc')->first();
-        // $record = $lastrecord ? $lastrecord->record + 1 : 1;
-
-
        
-        $lastrecordnumber = extension_new::orderByRaw('CAST(record_number AS UNSIGNED) DESC')->first();
+        // $lastrecordnumber = extension_new::orderByRaw('CAST(record_number AS UNSIGNED) DESC')->first();
+        // $record_number = $lastrecordnumber ? (int) $lastrecordnumber->record_number + 1 : 1;
 
-            $record_number = $lastrecordnumber
-                ? (int) $lastrecordnumber->record_number + 1
-                : 1;
-
-
-            $lastrecord = extension_new::orderByRaw('CAST(record AS UNSIGNED) DESC')->first();
-
-            $record = $lastrecord
-                ? (int) $lastrecord->record + 1
-                : 1;
+        // $lastrecord = extension_new::orderByRaw('CAST(record AS UNSIGNED) DESC')->first();
+        // $record = $lastrecord ? (int) $lastrecord->record + 1 : 1;
        
-
-
+        $lastRecord = extension_new::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $extensionNew = new extension_new();
         $extensionNew->type = "Extension";

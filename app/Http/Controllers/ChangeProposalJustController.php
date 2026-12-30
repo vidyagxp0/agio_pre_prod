@@ -66,8 +66,12 @@ class ChangeProposalJustController extends Controller
         }
 
         
-        $lastCaprecord = ChangeProposalJust::orderBy('record', 'desc')->first();
-        $record = $lastCaprecord ? $lastCaprecord->record + 1 : 1;
+        // $lastCaprecord = ChangeProposalJust::orderBy('record', 'desc')->first();
+        // $record = $lastCaprecord ? $lastCaprecord->record + 1 : 1;
+
+        $lastRecord = ChangeProposalJust::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
+
         // 🔹 Main Save
         $data = new ChangeProposalJust();
         $data->initiator_id = Auth::id();

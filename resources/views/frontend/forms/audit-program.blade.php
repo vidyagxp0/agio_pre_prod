@@ -19,7 +19,7 @@
 </script>
 
 @php
-    $users = DB::table('users')->select('id', 'name')->get();
+    $users = DB::table('users')->orderByRaw('LOWER(name) ASC')->get();
 @endphp
 <script>
     $(document).ready(function () {
@@ -268,9 +268,9 @@
         {{ Helpers::getDivisionName(session()->get('division')) }} / Audit Program
     </div>
 </div>
-@php
+<!-- @php
     $users = DB::table('users')->get();
-@endphp
+@endphp -->
 {{-- ======================================
 DATA FIELDS
 ======================================= --}}
@@ -1399,123 +1399,86 @@ DATA FIELDS
             <div id="CCForm3" class="inner-block cctabcontent">
                 <div class="inner-block-content">
                     <div class="row">
-                    <!-- <div class="col-12">
-                                            <div class="sub-head">Submit</div>
-                                        </div> -->
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Submitted_By..">Submit By</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Submit_On">Submit On</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Submit_On">Submit Comment</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="col-12">
-                                            <div class="sub-head">Approve</div>
-                                        </div> -->
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Approve_By">Approve By</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Approve_On">Approve On</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Submitted_On">Approve Comment</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
+                 
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submitted_By..">Submit By</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submit_On">Submit On</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submit_On">Submit Comment</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
 
-                                        <!-- <div class="col-12">
-                                            <div class="sub-head">More Info Required</div>
-                                        </div> -->
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Approve_By">Approve By</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Approve_On">Approve On</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submitted_On">Approve Comment</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
 
-                                        <!-- <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Rejected_By">More Info Required By</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Rejected_On">More Info Required On</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Submitted_On">More Info Required Comment</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div> -->
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Audit_Completed_By">Audit Completed By</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Audit_Completed_On">Audit Completed On</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submitted_On">Audit Completed Comment</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
 
-                                        <!-- <div class="col-12">
-                                            <div class="sub-head">Audit Completed</div>
-                                        </div> -->
-
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Audit_Completed_By">Audit Completed By</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Audit_Completed_On">Audit Completed On</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Submitted_On">Audit Completed Comment</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-
-                                        <!-- <div class="col-12">
-                                            <div class="sub-head">Cancel</div>
-                                        </div> -->
-
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Cancelled_By">Cancel By</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Cancelled_On">Cancel On</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="group-input">
-                                                <label for="Submitted_On">Cancel Comment</label>
-                                                <div class="static"></div>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Cancelled_By">Cancel By</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Cancelled_On">Cancel On</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="group-input">
+                                    <label for="Submitted_On">Cancel Comment</label>
+                                    <div class="static"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="button-block">
-                        {{-- <button type="submit" class="saveButton on-submit-disable-button">Save</button> --}}
                         <button type="button" class="backButton" onclick="previousStep()">Back</button>
-                        {{-- <button type="submit">Submit</button> --}}
                         <button type="button"> <a href="{{ url('rcms/qms-dashboard') }}" class="text-white">
                                 Exit </a> </button>
                     </div>
@@ -1554,163 +1517,6 @@ DATA FIELDS
     });
 </script>
 
-
-{{--
-<Script>
-    function addAuditProgram(tableId) {
-        var table = document.getElementById(tableId);
-        var currentRowCount = table.rows.length;
-        var newRow = table.insertRow(currentRowCount);
-        newRow.setAttribute("id", "row" + currentRowCount);
-        var cell1 = newRow.insertCell(0);
-        cell1.innerHTML = currentRowCount;
-
-        var cell2 = newRow.insertCell(1);
-        cell2.innerHTML =
-            '<select name="auditees[]"><option value="">-- Select --</option>@foreach ($users as $data)<option value="{{ $data->id }}">{{ $data->name }}</option>@endforeach</select>'
-        var cell3 = newRow.insertCell(2);
-        // cell3.innerHTML = "<input type='date' name='date_start[]'>";
-        cell3.innerHTML =
-            '<td><div class="group-input new-date-data-field mb-0"><div class="input-date "><div class="calenderauditee"> <input type="text" id="start_date' +
-            currentRowCount +
-            '" readonly placeholder="DD-MMM-YYYY" /><input type="date" name="start_date[]"  min="{{ \Carbon\Carbon::now()->format('Y - m - d') }}" id="start_date' +
-                currentRowCount + '_checkdate"  class="hide-input" oninput="handleDateInput(this, `start_date' +
-                currentRowCount + '`);checkDate(`start_date' + currentRowCount + '_checkdate`,`end_date' + currentRowCount +
-                '_checkdate`)" /></div></div></div></td>';
-        var cell4 = newRow.insertCell(3);
-        // cell4.innerHTML = "<input type='date' name='date_end[]'>";
-        cell4.innerHTML =
-            '<td><div class="group-input new-date-data-field mb-0"><div class="input-date "><div class="calenderauditee"> <input type="text" id="end_date' +
-            currentRowCount +
-            '" readonly placeholder="DD-MMM-YYYY" /><input type="date" name="end_date[]"  min="{{ \Carbon\Carbon::now()->format('Y - m - d') }}" id="end_date' +
-                currentRowCount + '_checkdate" class="hide-input" oninput="handleDateInput(this, `end_date' +
-                currentRowCount + '`);checkDate(`start_date' + currentRowCount + '_checkdate`,`end_date' + currentRowCount +
-                '_checkdate`)" /></div></div></div></td>';
-        var cell5 = newRow.insertCell(4);
-        // cell5.innerHTML = "<input type='text' name='lead_investigator'>";
-        cell5.innerHTML =
-            '<select name="lead_investigator[]"><option value="">-- Select --</option>@foreach ($users as $data)<option value="{{ $data->id }}">{{ $data->name }}</option>@endforeach</select>'
-        var cell6 = newRow.insertCell(5);
-        cell6.innerHTML = "<input type='text' name='comment[]'>";
-        for (var i = 1; i < currentRowCount; i++) {
-            var row = table.rows[i];
-            row.cells[0].innerHTML = i;
-        }
-    }
-
-    function removeRow(button) {
-        var row = button.parentNode.parentNode;
-        row.parentNode.removeChild(row);
-        var table = document.getElementById("tableId");
-        var currentRowCount = table.rows.length;
-        for (var i = 1; i < currentRowCount; i++) {
-            var row = table.rows[i];
-            row.cells[0].innerHTML = i;
-        }
-    }
-</Script> --}}
-<!-- <script>
-    $(document).ready(function () {
-        $('#audit_program').click(function (e) {
-            e.preventDefault();
-
-            function generateTableRow(serialNumber) {
-                var html =
-                    '<tr>' +
-                    '<td><input disabled type="text" name="serial[]" value="' + serialNumber +
-                    '"></td>' +
-                    '<td><div class="group-input"><select name="audit_program[' + serialNumber +
-                    '][Auditees]"><option value="">Select a value</option>@foreach ($users as $value)<option value="{{ $value->name }}">{{ $value->name }}</option>@endforeach</select></div></td>' +
-                    '<td><div class="new-date-data-field">' +
-                    '<div class="group-input input-date">' +
-                    '<div class="calenderauditee">' +
-                    '<input class="click_date" id="Due_Date_' + serialNumber +
-                    '" type="text" name="audit_program[' + serialNumber +
-                    '][Due_Date]" placeholder="DD-MMM-YYYY" readonly />' +
-                    '<input type="date" name="audit_program[' + serialNumber +
-                    '][Due_Date]" id="Due_Date_' + serialNumber +
-                    '_input"min="' + new Date().toISOString().split('T')[0] +
-                    '"  class="hide-input show_date" style="position: absolute; top: 0; left: 0; opacity: 0;" onchange="handleDateInput(this, \'Due_Date_' +
-                    serialNumber + '\'); checkDate(\'Due_Date_' + serialNumber +
-                    '_input\', \'End_date_' +
-                    serialNumber + '_input\')" />' +
-                    '</div>' +
-                    '</div>' +
-                    '</div></td>' +
-                    '<td><div class="new-date-data-field">' +
-                    '<div class="group-input input-date">' +
-                    '<div class="calenderauditee">' +
-                    '<input class="click_date" id="End_date_' + serialNumber +
-                    '" type="text" name="audit_program[' + serialNumber +
-                    '][End_date]" placeholder="DD-MMM-YYYY" readonly />' +
-                    '<input type="date" name="audit_program[' + serialNumber +
-                    '][End_date]" id="End_date_' + serialNumber +
-                    '_input" class="hide-input show_date" style="position: absolute; top: 0; left: 0; opacity: 0;" onchange="handleDateInput(this, \'End_date_' +
-                    serialNumber + '\'); checkDate(\'Due_Date_' + serialNumber +
-                    '_input\', \'End_date_' +
-                    serialNumber + '_input\')" />' +
-                    '</div>' +
-                    '</div>' +
-                    '</div></td>' +
-                    '<td><div class="group-input"><select name="audit_program[' + serialNumber +
-                    '][Lead_Investigator]"><option value="">Select a value</option>@foreach ($users as $value)<option value="{{ $value->name }}">{{ $value->name }}</option>@endforeach</select></div></td>' +
-                    '<td><input type="text" name="audit_program[' + serialNumber + '][Comment]"></td>' +
-                    '<td><button type="button" class="removeBtnaid">remove</button></td>' +
-                    '</tr>';
-
-                return html;
-            }
-
-            var tableBody = $('#audit_program-field-instruction-modal tbody');
-            var rowCount = tableBody.children('tr').length;
-            var newRow = generateTableRow(rowCount + 1);
-            tableBody.append(newRow);
-
-            // Reattach date picker event listeners for newly added rows
-            reattachDatePickers();
-        });
-
-        // Attach date picker event listeners for the initial row
-        reattachDatePickers();
-
-        function reattachDatePickers() {
-            $('.click_date').off('click').on('click', function () {
-                $(this).siblings('.show_date').click();
-            });
-        }
-
-        window.handleDateInput = function (input, displayId) {
-            var dateValue = input.value;
-            var displayInput = document.getElementById(displayId);
-            if (displayInput) {
-                displayInput.value = new Date(dateValue).toLocaleDateString('en-GB', {
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric'
-                }).replace(/ /g, '-');
-            }
-        };
-
-        window.checkDate = function (startDateId, endDateId) {
-            var startDateInput = document.getElementById(startDateId);
-            var endDateInput = document.getElementById(endDateId);
-
-            if (startDateInput && endDateInput) {
-                var startDate = new Date(startDateInput.value);
-                if (startDate) {
-                    endDateInput.min = startDate.toISOString().split('T')[0];
-                }
-            }
-        };
-
-        // Initialize the date constraints for existing rows
-        $('input[id^="Due_Date_"]').each(function () {
-            var startDateId = $(this).attr('id') + '_input';
-            var endDateId = $(this).attr('id').replace('Due_Date_', 'End_date_') + '_input';
-            checkDate(startDateId, endDateId);
-        });
-    });
-</script> -->
 <script>
     $(document).ready(function () {
         $('#audit_program').click(function (e) {
@@ -1821,10 +1627,6 @@ DATA FIELDS
     });
 </script>
 
-
-
-
-
 <script>
     $(document).on('click', '.removeBtnaid', function () {
         $(this).closest('tr').remove();
@@ -1910,8 +1712,6 @@ DATA FIELDS
         });
     });
 </script>
-
-
 
 <script>
     $(document).on('click', '.removeBtns', function () {
@@ -2006,6 +1806,7 @@ DATA FIELDS
         }
     }
 </script>
+
 <script>
     document.getElementById('initiator_group').addEventListener('change', function () {
         var selectedValue = this.value;

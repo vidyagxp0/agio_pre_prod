@@ -61,9 +61,11 @@ class ObservationController extends Controller
         }
         
         
-         $lastCapa = Observation::orderBy('record', 'desc')->first();
+        // $lastCapa = Observation::orderBy('record', 'desc')->first();
+        // $record_number = $lastCapa ? $lastCapa->record + 1 : 1;
 
-        $record_number = $lastCapa ? $lastCapa->record + 1 : 1;
+        $lastRecord = Observation::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
      
         $data = new Observation();
         // dd($data);

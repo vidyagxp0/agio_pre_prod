@@ -43,34 +43,21 @@ class AuditProgramController extends Controller
     }
     public function create(request $request)
     {
-        // return $request;
-        // if (!$request->short_description) {
-        //     toastr()->info("Short Description is required");
-        //     return redirect()->back()->withInput();
-        // }
-        // if (!$request->country) {
-        //     toastr()->info("Country is required");
-        //     return redirect()->back()->withInput();
-        // }
-        // if (!$request->state) {
-        //     toastr()->info("State is required");
-        //     return redirect()->back()->withInput();
-        // }
-        // if (!$request->City) {
-        //     toastr()->info("City is required");
-        //     return redirect()->back()->withInput();
-        // }
-        $lastAi = AuditProgram::orderBy('record', 'desc')->first();
-        $record = $lastAi ? $lastAi->record + 1 : 1;
+
+        // $lastAi = AuditProgram::orderBy('record', 'desc')->first();
+        // $record = $lastAi ? $lastAi->record + 1 : 1;
        
-        $lastAi = AuditProgram::orderBy('record_number', 'desc')->first();
-        $record_number = $lastAi ? $lastAi->record_number + 1 : 1;
+        // $lastAi = AuditProgram::orderBy('record_number', 'desc')->first();
+        // $record_number = $lastAi ? $lastAi->record_number + 1 : 1;
+        $lastRecord = AuditProgram::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record = $record_number = ((int) $lastRecord) + 1;
        
 
         $data = new AuditProgram();
         // $data->form_type = "audit-program";
-     //   $data->record = ((RecordNumber::first()->value('counter')) + 1);
-       $data->record = $record;
+        //   $data->record = ((RecordNumber::first()->value('counter')) + 1);
+        $data->record = $record;
         $data->record_number = $record_number;
         $data->initiator_id = Auth::user()->id;
         $data->division_id = $request->division_id;

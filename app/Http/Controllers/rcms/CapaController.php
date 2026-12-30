@@ -118,8 +118,11 @@ class CapaController extends Controller
             return redirect()->back();
         }
 
-        $lastCaparecord = Capa::orderBy('record', 'desc')->first();
-        $record = $lastCaparecord ? $lastCaparecord->record + 1 : 1;
+        // $lastCaparecord = Capa::orderBy('record', 'desc')->first();
+        // $record = $lastCaparecord ? $lastCaparecord->record + 1 : 1;
+
+        $lastRecord = Capa::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         
         $capa = new Capa();

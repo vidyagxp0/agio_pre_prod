@@ -108,12 +108,17 @@ class DeviationController extends Controller
                     break;
             }
 
-         $lastDeviation = Deviation::orderBy('record_number', 'desc')->first();
-        $record_number = $lastDeviation ? $lastDeviation->record_number + 1 : 1;
+        //  $lastDeviation = Deviation::orderBy('record_number', 'desc')->first();
+        // $record_number = $lastDeviation ? $lastDeviation->record_number + 1 : 1;
 
+        //  $lastDeviation = Deviation::orderBy('record', 'desc')->first();
+        // $record = $lastDeviation ? $lastDeviation->record + 1 : 1;
 
-         $lastDeviation = Deviation::orderBy('record', 'desc')->first();
-        $record = $lastDeviation ? $lastDeviation->record + 1 : 1;
+        $currentYear = date('Y');
+
+        $lastRecord = Deviation::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $deviation = new Deviation();
         $deviation->form_type = "Deviation";

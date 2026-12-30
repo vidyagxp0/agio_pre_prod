@@ -2687,8 +2687,6 @@
                                         </div>
 
                                     
-                                      
-
                                         <div class="col-md-12">
                                             @if ($data->stage == 3)
                                                 <div class="group-input">

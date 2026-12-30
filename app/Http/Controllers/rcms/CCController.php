@@ -105,15 +105,38 @@ class CCController extends Controller
         $hod = User::get();
         $cft = User::get();
         $pre = CC::all();
-        return view('frontend.change-control.new-change-control', compact("riskData", "preRiskAssessment", "due_date", "hod", "cft", "pre"));
+
+        $currentYear = date('Y');
+        $lastRecord = CC::whereYear('created_at', date('Y'))->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $changeControlRecord = str_pad(((int) $lastRecord) + 1, 4, '0', STR_PAD_LEFT);
+        
+        return view('frontend.change-control.new-change-control', compact("riskData", "preRiskAssessment", "due_date", "hod", "cft", "pre","changeControlRecord"));
     }
 
     public function store(Request $request)
     {
 
-        $lastAi = CC::orderBy('record', 'desc')->first();
+        // $lastAi = CC::orderBy('record', 'desc')->first();
 
-        $record_number = $lastAi ? $lastAi->record + 1 : 1;
+        // $currentYear = date('Y');
+
+        // if ($lastAi && date('Y', strtotime($lastAi->created_at)) == $currentYear) {
+        //     $record_number = $lastAi->record + 1;
+        // } else {
+        //     $record_number = 1;
+        // }
+
+        $currentYear = date('Y');
+
+        $lastRecord = CC::whereYear('created_at', $currentYear)
+            ->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record_number = ((int) $lastRecord) + 1;
+
+        
+
+
+        // $record_number = $lastAi ? $lastAi->record + 1 : 1;
 
         $openState = new CC();
         $openState->form_type = "CC";

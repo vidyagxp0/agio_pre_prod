@@ -53,7 +53,7 @@ class FailureInvestigationController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+
         $form_progress = null;
 
         if ($request->form_name == 'general')

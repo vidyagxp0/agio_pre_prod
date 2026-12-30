@@ -2,8 +2,7 @@
 @section('container')
 
     @php
-        $users = DB::table('users')->select('id', 'name')->get();
-
+        $users = DB::table('users')->orderByRaw('LOWER(name) ASC')->get();
     @endphp
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>

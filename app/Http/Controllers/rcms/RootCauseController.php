@@ -55,8 +55,11 @@ class RootCauseController extends Controller
             return redirect()->back();
         }
 
-         $lastRCA = RootCauseAnalysis::orderBy('record', 'desc')->first();
-        $record_number = $lastRCA ? $lastRCA->record + 1 : 1;
+        //  $lastRCA = RootCauseAnalysis::orderBy('record', 'desc')->first();
+        // $record_number = $lastRCA ? $lastRCA->record + 1 : 1;
+
+        $lastRecord = RootCauseAnalysis::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
 
         $root = new RootCauseAnalysis();
         $root->form_type = "Root-cause-analysis";

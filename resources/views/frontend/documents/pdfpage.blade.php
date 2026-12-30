@@ -6,7 +6,7 @@
     <style>
         @page { size: A4; margin: 340px 34px 185px 34px; }
 
-        * { font-family: Arial, Helvetica, sans-serif; font-style: normal; }
+        * { font-family: Arial; font-style: normal; }
         html { text-align: left; }
         body { margin: 0; padding: 0; font-size: 12px; line-height: 1.4; }
 

@@ -21,6 +21,7 @@ use PDF;
 use Helpers;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
 
 
 class ErrataController extends Controller
@@ -82,8 +83,12 @@ class ErrataController extends Controller
     public function store(Request $request)
     {
 
-         $lastAi = errata::orderBy('record', 'desc')->first();
-        $record = $lastAi ? $lastAi->record + 1 : 1;
+        //  $lastAi = errata::orderBy('record', 'desc')->first();
+        // $record = $lastAi ? $lastAi->record + 1 : 1;
+
+        $lastRecord = errata::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+        $record = $record_number = ((int) $lastRecord) + 1;
+
         $data = new errata();
        // $data->record = ((RecordNumber::first()->value('counter')) + 1);
         $data->record = $record;

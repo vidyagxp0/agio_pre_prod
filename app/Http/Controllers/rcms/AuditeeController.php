@@ -67,20 +67,20 @@ class AuditeeController extends Controller
 
     public function store(Request $request)
     {
-        //$request->dd();
-        //  return $request->audit_start_date;
-        //  die;
 
         if (!$request->short_description) {
             toastr()->error("Short description is required");
             return redirect()->back()->withInput();
         }
-         $lastCapa = Auditee::orderBy('record', 'desc')->first();
+        $currentYear = date('Y');
+        //  $lastCapa = Auditee::orderBy('record', 'desc')->first();
 
-        // $record_number = $lastCapa ? $lastCapa->record + 1 : 1;
-        // $record_number = str_pad($record_number, 4, '0', STR_PAD_LEFT);
-        $lastairecord = Auditee::orderBy('record', 'desc')->first();
-        $record = $lastairecord ? $lastairecord->record + 1 : 1;
+        // $lastairecord = Auditee::orderBy('record', 'desc')->first();
+        // $record = $lastairecord ? $lastairecord->record + 1 : 1;
+
+        $lastRecord = Auditee::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+
+        $record = $record_number = ((int) $lastRecord) + 1;
 
 
         $internalAudit = new Auditee();
