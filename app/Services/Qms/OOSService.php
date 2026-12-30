@@ -8,6 +8,7 @@ use App\Models\OosAuditTrial;
 use App\Models\RoleGroup;
 use App\Models\RecordNumber;
 use Helpers;
+use Illuminate\Support\Facades\DB;
 use App\Services\FileService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -26,8 +27,11 @@ class OOSService
         $res = Helpers::getDefaultResponse();
 
         try {
-             $lastOOS = OOS::orderBy('record', 'desc')->first();
-            $record_number = $lastOOS ? $lastOOS->record + 1 : 1;
+            // $lastOOS = OOS::orderBy('record', 'desc')->first();
+            // $record_number = $lastOOS ? $lastOOS->record + 1 : 1;
+
+            $lastRecord = OOS::whereYear('created_at', now()->year)->max(DB::raw('CAST(record AS UNSIGNED)'));
+            $record = $record_number = ((int) $lastRecord) + 1;
          
             $input = $request->except(['proposal_for_hypothesis_IB','checklists']);
             $input['form_type'] = "OOS Chemical";
