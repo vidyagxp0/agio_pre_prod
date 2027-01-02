@@ -48,9 +48,7 @@
                                                                 data-bs-target="#division-modal">
                                                                 ID
                                                             </th>   
-                                                            {{-- <th class="division">
-                                                                SOP Type
-                                                            </th> --}}
+                                                        
                                                             <th class="short-desc">
                                                                 Short Description
                                                             </th>
@@ -75,13 +73,10 @@
                                                                 <tr>
                                                                     <td class="pr-id" style="text-decoration:underline"><a
                                                                         href="{{ route('documents.edit', $temp->id) }}">
-                                                                        000{{ $temp->id }}
+                                                                        {{-- {{ $temp->id }} --}}
+                                                                        {{ str_pad($temp->id, 4, '0', STR_PAD_LEFT) }}
                                                                     </a>
                                                                 </td>
-                                                                    {{-- <td class="division">
-                                                                        {{ $temp->type }}
-                                                                    </td> --}}
-
                                                                     <td class="short-desc">
                                                                         {{ $temp->short_description ?? 'NA'}}
                                                                     </td>
@@ -102,12 +97,9 @@
                                                                             <div class="action-down-btn">Action <i
                                                                                     class="fa-solid fa-angle-down"></i></div>
                                                                             <div class="action-block">
-                                                                                <a href="{{ url('doc-details', $temp->id) }}">View
-                                                                                </a>
+                                                                                <a href="{{ url('doc-details', $temp->id) }}">View</a>
 
-                                                                                <a
-                                                                                    href="{{ route('documents.edit', $temp->id) }}">Edit</a>
-
+                                                                                <a href="{{ route('documents.edit', $temp->id) }}">Edit</a>
                                                                             </div>
                                                                         </div>
                                                                     </td>
@@ -135,9 +127,6 @@
                                                                 data-bs-target="#division-modal">
                                                                 ID
                                                             </th>
-                                                            {{-- <th class="division">
-                                                                SOP Type
-                                                            </th> --}}
                                                             <th class="short-desc">
                                                                 Short Description
                                                             </th>
@@ -165,10 +154,6 @@
                                                                         000{{ $temp->id }}
                                                                     </a>
                                                                 </td>
-                                                                    {{-- <td class="division">
-                                                                        {{ $temp->type }}
-                                                                    </td> --}}
-
                                                                     <td class="short-desc">
                                                                         {{ $temp->short_description ?? 'NA' }}
                                                                     </td>
@@ -189,12 +174,9 @@
                                                                             <div class="action-down-btn">Action <i
                                                                                     class="fa-solid fa-angle-down"></i></div>
                                                                             <div class="action-block">
-                                                                                <a href="{{ url('doc-details', $temp->id) }}">View
-                                                                                </a>
+                                                                                <a href="{{ url('doc-details', $temp->id) }}">View</a>
 
-                                                                                <a
-                                                                                    href="{{ route('documents.edit', $temp->id) }}">Edit</a>
-                                                                    
+                                                                                <a href="{{ route('documents.edit', $temp->id) }}">Edit</a>
                                                                             </div>
                                                                         </div>
                                                                     </td>
@@ -222,9 +204,6 @@
                                                                 data-bs-target="#division-modal">
                                                                 ID
                                                             </th>
-                                                            {{-- <th class="division">
-                                                                SOP Type
-                                                            </th> --}}
                                                             <th class="short-desc">
                                                                 Short Description
                                                             </th>
@@ -252,10 +231,6 @@
                                                                         000{{ $temp->id }}
                                                                     </a>
                                                                 </td>
-                                                                    {{-- <td class="division">
-                                                                        {{ $temp->type }}
-                                                                    </td> --}}
-
                                                                     <td class="short-desc">
                                                                         {{ $temp->short_description ?? 'NA'}}
                                                                     </td>
@@ -279,10 +254,7 @@
                                                                                 <a href="{{ url('doc-details', $temp->id) }}">View
                                                                                 </a>
 
-                                                                                <a
-                                                                                    href="{{ route('documents.edit', $temp->id) }}">Edit</a>
-                                                                            
-
+                                                                                <a href="{{ route('documents.edit', $temp->id) }}">Edit</a>
                                                                             </div>
                                                                         </div>
                                                                     </td>
@@ -310,9 +282,6 @@
                                                                 data-bs-target="#division-modal">
                                                                 ID
                                                             </th>
-                                                            {{-- <th class="division">
-                                                                SOP Type
-                                                            </th> --}}
                                                             <th class="short-desc">
                                                                 Short Description
                                                             </th>

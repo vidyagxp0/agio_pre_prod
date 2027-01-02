@@ -1080,7 +1080,7 @@
                                                         <label for="record_number"><b>Record Number</b></label>
                                                         {{-- @if ($data->stage >= 1 || $data->stage == 3) --}}
                                                         <input disabled type="text"
-                                                            value="{{ Helpers::getDivisionName($data->division_id) }}/DEV/{{ date('Y') }}/{{ str_pad($data->record, 4, '0', STR_PAD_LEFT) }}">
+                                                            value="{{ Helpers::getDivisionName($data->division_id) }}/DEV/{{ Helpers::year($data->created_at) }}/{{ str_pad($data->record, 4, '0', STR_PAD_LEFT) }}">
                                                         {{-- @else
                                                             <input disabled type="text" name="record">
                                                         @endif --}}

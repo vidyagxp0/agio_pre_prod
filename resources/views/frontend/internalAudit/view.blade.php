@@ -730,17 +730,13 @@ document.addEventListener("DOMContentLoaded", function () {
                                             <div class="group-input">
                                                 <label for="RLS Record Number"><b>Record Number</b></label>
                                                 <input type="hidden" name="record">
-                                                {{-- <div class="static">QMS-EMEA/IA/{{ Helpers::year($data->created_at) }}/{{ $data->record }}</div> --}}
-                                                <input disabled type="text"
-                                                    value="{{ Helpers::getDivisionName($data->division_id) }}/IA/{{ Helpers::year($data->created_at) }}/{{ $data->record }}">
+                                                <input disabled type="text" value="{{ Helpers::getDivisionName($data->division_id) }}/IA/{{ Helpers::year($data->created_at) }}/{{ $data->record }}">
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="group-input">
                                                 <label for="Division Code"><b>Site/Location Code</b></label>
-                                                <input disabled type="text" name="division_code"
-                                                    value="{{ Helpers::getDivisionName($data->division_id) }}">
-                                                {{-- <div class="static">{{ Helpers::getDivisionName(session()->get('division')) }}</div> --}}
+                                                <input disabled type="text" name="division_code" value="{{ Helpers::getDivisionName($data->division_id) }}">
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
