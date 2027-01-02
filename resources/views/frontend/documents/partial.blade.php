@@ -67,7 +67,7 @@
         @font-face { font-family: 'ArialDoc'; font-weight: bold; font-style: normal;
             src: url("{{ str_replace('\\', '/', public_path('fonts/arialbd.ttf')) }}") format("truetype"); }
 
-        * { font-family: 'ArialDoc', Arial, Helvetica, sans-serif !important; }
+        * { font-family: 'ArialDoc', Arial !important; }
 
         body, .para, table.item td,
         table.table-bordered th, table.table-bordered td,
