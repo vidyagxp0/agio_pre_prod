@@ -8427,19 +8427,6 @@ class DocumentController extends Controller
             abort(404, 'Attachment file not found.');
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Security: verify file belongs to this document
-        |--------------------------------------------------------------------------
-        */
-        // $allowedPaths = $this->getNonSopDocumentPdfPaths(
-        //     $document,
-        //     $documentContent
-        // );
-
-        // if (!in_array($sourcePath, $allowedPaths, true)) {
-        //     abort(403, 'This attachment does not belong to this document.');
-        // }
 
         $allowedPaths = $this->getNonSopDocumentPdfPaths(
             $document,
@@ -8493,12 +8480,45 @@ class DocumentController extends Controller
             ]);
         }
 
+
         $extension = strtolower(pathinfo($sourcePath, PATHINFO_EXTENSION));
 
-        // Abhi PDF attachments process honge.
-        if ($extension !== 'pdf') {
-            abort(415, 'Batch No. preview currently supports PDF attachments only.');
+        // Image attachments: direct image preview
+        if (in_array($extension, ['png', 'jpg', 'jpeg', 'gif', 'webp'], true)) {
+
+            $mimeType = match ($extension) {
+                'png' => 'image/png',
+                'jpg', 'jpeg' => 'image/jpeg',
+                'gif' => 'image/gif',
+                'webp' => 'image/webp',
+            };
+
+            return response()->file($sourcePath, [
+                'Content-Type' => $mimeType,
+                'Content-Disposition' => 'inline; filename="' . basename($sourcePath) . '"',
+                'Cache-Control' => 'no-store, no-cache, must-revalidate',
+            ]);
         }
+
+        // Other non-PDF attachments: serve original file
+        if ($extension !== 'pdf') {
+            return response()->file($sourcePath, [
+                'Content-Disposition' => 'inline; filename="' . basename($sourcePath) . '"',
+            ]);
+        }
+
+        // PDF: Batch No blank ho toh original PDF
+        $batchNo = trim((string) $document->attBatchNo);
+
+        if ($batchNo === '') {
+            return response()->file($sourcePath, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="' . basename($sourcePath) . '"',
+            ]);
+        }
+
+        // PDF with Batch No continues to existing FPDI/OCR stamping logic.
+
 
         $pdf = new Fpdi();
 

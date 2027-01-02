@@ -681,7 +681,7 @@
                                           
                                                     <input type="hidden" name="record_number">
 
-                                                    <input disabled type="text" value="{{ Helpers::getDivisionName($data->division_id) }}/CC/{{ date('Y') }}/{{ str_pad($data->record, 4, '0', STR_PAD_LEFT) }}">
+                                                    <input disabled type="text" value="{{ Helpers::getDivisionName($data->division_id) }}/CC/{{ Helpers::year($data->created_at) }}/{{ str_pad($data->record, 4, '0', STR_PAD_LEFT) }}">
 
                                                 </div>
                                             </div>

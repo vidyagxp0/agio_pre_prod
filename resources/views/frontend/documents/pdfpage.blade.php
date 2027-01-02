@@ -68,6 +68,30 @@
     </style>
 
     @include('frontend.documents.partial')
+
+    <style>
+        @font-face { font-family: 'ArialDoc'; font-weight: normal; font-style: normal;
+            src: url("{{ str_replace('\\', '/', public_path('fonts/arial.ttf')) }}") format("truetype"); }
+        @font-face { font-family: 'ArialDoc'; font-weight: bold; font-style: normal;
+            src: url("{{ str_replace('\\', '/', public_path('fonts/arialbd.ttf')) }}") format("truetype"); }
+
+        * { font-family: 'ArialDoc', Arial, Helvetica, sans-serif !important; }
+
+        body, .para, table.item td,
+        table.table-bordered th, table.table-bordered td,
+        .doc-control th, .doc-control td,
+        .quill-pdf-content, .quill-pdf-content * { font-size: 11pt !important; line-height: 1.3; }
+
+        table.sec td { font-size: 11pt !important; font-weight: bold; }
+
+        .hdr-cell, .hdr-cell p { font-size: 12pt !important; line-height: 1.15; }
+        .hdr-cell p.company { font-size: 14pt !important; }
+        .hdr-cell.pno { vertical-align: top; }
+
+        .foot-cell { font-size: 11pt !important; padding: 2px 4px; line-height: 1.15; }
+        .doc-control .head { font-size: 14pt; }
+        .doc-control .block-head { font-size: 12pt; }
+    </style>
 </head>
 
 <body>
