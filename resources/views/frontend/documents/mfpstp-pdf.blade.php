@@ -6,7 +6,7 @@
     <title>Document</title>
     <style>
         /* @page { size: A4; margin: 130px 34px 120px 34px; } */
-        * { font-family: Arial, Helvetica, sans-serif; font-style: normal; }
+        * { font-family: Arial; font-style: normal; }
         html { text-align: left; }
         body { margin: 0; padding: 0; font-size: 12px; line-height: 1.4; }
 
@@ -72,7 +72,7 @@
         .text-right { text-align: right; }
         .text-justify { text-align: justify; }
         .text-center { text-align: center; }
-        .bold { font-weight: bold; }
+        .bold { font-weight: bold; font-size:14px }
 
         .vertical-baseline { vertical-align: baseline; }
 
@@ -88,7 +88,7 @@
         }
 
         td.title {
-            font-size: 12px;
+            font-size: 14px;
             font-weight: bold;
         }
 
@@ -419,14 +419,14 @@
     </header>
 
 
-    <footer class="footer" style=" font-family: Arial, sans-serif; font-size: 14px; ">
+    <footer class="footer" style=" font-family: Arial; font-size: 12px; ">
             <table class="border" style="width: 100%; border-collapse: collapse; text-align: left;">
                 <thead>
                     <tr style="background-color: #f4f4f4; border-bottom: 2px solid #ddd;">
-                        <th style="padding: 5px; border: 1px solid #ddd; font-size: 16px; font-weight: bold;">Prepared By</th>
-                        <th colspan="2" style="padding: 5px; border: 1px solid #ddd; font-size: 16px; font-weight: bold;">Checked By</th>
-                        <th style="padding: 5px; border: 1px solid #ddd; font-size: 16px; font-weight: bold;">Reviewed By</th>
-                        <th colspan="2" style="padding: 5px; border: 1px solid #ddd; font-size: 16px; font-weight: bold;">Approved By</th>
+                        <th style="padding: 5px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Prepared By</th>
+                        <th colspan="2" style="padding: 5px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Checked By</th>
+                        <th style="padding: 5px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Reviewed By</th>
+                        <th colspan="2" style="padding: 5px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Approved By</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -548,12 +548,12 @@
                         </td>
                     </tr> 
                     <tr style="border-bottom: 1px solid #ddd;">
-                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px; font-weight: bold;">Analytical R&D</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px; font-weight: bold;">Formulation R&D</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px; font-weight: bold;">Quality Control</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px; font-weight: bold;">Regulatory</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px; font-weight: bold;">R&D QA</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px; font-weight: bold;">Quality Assurance</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Analytical R&D</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Formulation R&D</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Quality Control</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Regulatory</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">R&D QA</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 12px; font-weight: bold;">Quality Assurance</td>
                     </tr> 
                 </tbody>
             </table>
@@ -567,7 +567,7 @@
             <thead>
                 <tr>
                     <th class="text-left">
-                        <div class="bold">Standard Testing procedure</div>
+                        <div class="bold">STANDARD TESTING PROCEDURE</div>
                     </th>
                 </tr>
             </thead>
@@ -601,10 +601,10 @@
                 <table class="table table-bordered" id="distribution-list">
                     <thead>
                         <tr>
-                            <th style="font-size: 16px; font-weight: bold; width:20%">Revision No.</th>
+                            <th style="font-size: 14px; font-weight: bold; width:20%">Revision No.</th>
                             <!-- <th style="font-size: 16px; font-weight: bold; width:30%">Change Control No.</th> -->
-                            <th style="font-size: 16px; font-weight: bold; width:30%">Effective Date</th>
-                            <th style="font-size: 16px; font-weight: bold; width:20%">Reason of revision</th>
+                            <th style="font-size: 14px; font-weight: bold; width:30%">Effective Date</th>
+                            <th style="font-size: 14px; font-weight: bold; width:20%">Reason of revision</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -641,9 +641,9 @@
         if (isset($pdf)) {
             $pdf->page_script('
                 $font = $fontMetrics->get_font("Arial, Helvetica, sans-serif", "normal");
-                $size = 12;
+                $size = 10;
                 $pageText = "" . $PAGE_NUM . " of " . $PAGE_COUNT;
-                $y = 175;
+                $y = 162;
                 $x = 380;
                 $pdf->text($x, $y, $pageText, $font, $size);
             ');
