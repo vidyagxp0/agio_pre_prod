@@ -11,7 +11,7 @@
     <tr>
         <td>{{$loop->index+1}}</td>
         <td>{{Helpers::getdateFormat($logs->intiation_date) ?? ''}}</td>
-        <td>{{ $logs->division_code }}/RA/{{ date('Y') }}/{{ str_pad($logs->record, 4, '0', STR_PAD_LEFT) }}</td>
+        <td>{{ $logs->division_code }}/RA/{{  Helpers::year($logs->created_at) }}/{{ str_pad($logs->record, 4, '0', STR_PAD_LEFT) }}</td>
         <td>{{$logs->short_description}}</td>
         <td>{{ Helpers::getInitiatorName($logs->initiator_id) ?? 'Not Available' }}</td>
         <td>{{$logs->Initiator_Group}}</td>

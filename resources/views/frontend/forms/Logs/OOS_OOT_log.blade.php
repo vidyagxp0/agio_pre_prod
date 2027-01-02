@@ -174,6 +174,17 @@
                                             <label for="dateto_oot">Date To</label>
                                             <input type="date" class="custom-select" id="dateto_oot">
                                         </div>
+
+                                            <div class="filter-item">
+                                            <label for="dash_year">Year</label>
+                                            <select id="dash_year" class="form-control">
+                                                <option value="">All Years</option>
+                                                @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                    <option value="{{ $yr }}">{{ $yr }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    
                                         {{-- <div class="filter-item">
                                             <label for="source_document_type_gi">Type of Document</label>
                                             <select id="source_document_type_gi">
@@ -247,7 +258,8 @@
             period_oot: null,
             date_oot_from: null,
             date_OOT_to: null,
-            source_document_type_OOT: null
+            source_document_type_OOT: null,
+            year:null,
         };
 
         $('#initiator_group').change(function() {
@@ -276,6 +288,14 @@
             filterRecords();
         });
 
+
+        $('#dash_year').change(function() {
+
+        filterData.year = $(this).val();
+
+        filterRecords();
+
+    });
         async function filterRecords() {
             $('#tableData').html('');
             $('#spinner').show();

@@ -20,7 +20,7 @@ $rowSpanCount = $incidentReportsCollection->sum(function($secondIncident) {
     @else
         NA
     @endif
-    <td rowspan="{{ $rowSpanCount }}">{{ $lablog->division ? $lablog->division->name : '-' }}/LI/{{ date('Y') }}/{{ str_pad($lablog->record, 4, '0', STR_PAD_LEFT) }}</td>
+    <td rowspan="{{ $rowSpanCount }}">{{ $lablog->division ? $lablog->division->name : '-' }}/LI/{{  Helpers::year($lablog->created_at)  }}/{{ str_pad($lablog->record, 4, '0', STR_PAD_LEFT) }}</td>
     <td rowspan="{{ $rowSpanCount }}">{{  Helpers::getInitiatorName($lablog->initiator_id) ?? '-' }}</td>
     <td rowspan="{{ $rowSpanCount }}">{{  $lablog->initiator_Group ?? '-' }}</td>
     <td rowspan="{{ $rowSpanCount }}">{{ $lablog->division ? $lablog->division->name : '-' }}</td>

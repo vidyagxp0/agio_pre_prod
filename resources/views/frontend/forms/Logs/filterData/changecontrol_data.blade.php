@@ -12,7 +12,7 @@
     @else
         NA
     @endif
-    <td>{{ $control->division ? $control->division->name : '-' }}/CC/{{ date('Y') }}/{{ str_pad($control->record, 4, '0', STR_PAD_LEFT) }}</td>
+    <td>{{ $control->division ? $control->division->name : '-' }}/CC/{{  Helpers::year($control->created_at) }}/{{ str_pad($control->record, 4, '0', STR_PAD_LEFT) }}</td>
     <td>{{ $control->division ? $control->division->name : '-' }}</td>
     <td>{{$control->Initiator_Group}}</td>
     <td>{{ $control->initiator ? $control->initiator->name : '-' }}</td>

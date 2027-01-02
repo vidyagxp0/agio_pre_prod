@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{ $AuditProgram->division_code ?? '-' }}/AP/{{ date('Y') }}/{{ str_pad($AuditProgram->record, 4, '0', STR_PAD_LEFT) }}
+        {{ $AuditProgram->division_code ?? '-' }}/AP/{{  Helpers::year($AuditProgram->created_at) }}/{{ str_pad($AuditProgram->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>

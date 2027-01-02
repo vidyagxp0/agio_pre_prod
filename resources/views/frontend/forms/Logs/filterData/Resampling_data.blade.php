@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{  Helpers::getDivisionName($Resampling->division_id) ?? '-' }}/Resampling/{{ date('Y') }}/{{ str_pad($Resampling->record, 4, '0', STR_PAD_LEFT) }}
+        {{  Helpers::getDivisionName($Resampling->division_id) ?? '-' }}/Resampling/{{ Helpers::year($Resampling->created_at)}}/{{ str_pad($Resampling->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>

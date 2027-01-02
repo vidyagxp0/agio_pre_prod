@@ -250,6 +250,16 @@ table {
                                     <label for="date_to">Date To</label>
                                     <input type="date" class="custom-select" id="date_to" placeholder="DD-MMM-YYY">
                                 </div>
+
+                                 <div class="filter-item">
+                                    <label for="dash_year">Year</label>
+                                            <select id="dash_year" class="form-control">
+                                                <option value="">All Years</option>
+                                                @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                    <option value="{{ $yr }}">{{ $yr }}</option>
+                                                @endforeach
+                                            </select>
+                                </div>
                               
                             </div>
                         </div>
@@ -294,77 +304,54 @@ table {
     </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.2/axios.min.js" integrity="sha512-JSCFHhKDilTRRXe9ak/FJ28dcpOJxzQaCd3Xg8MyF6XFjODhy/YMCM8HW0TFDckNHWUewW+kfvhin43hKtJxAw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+
 <script>
 (function() {
     const filterData = {
         departmentIncident: null,
         division_idIncident: null,
-        period: null,
         date_fromIncident: null,
-        date_toIncident: null
+        date_toIncident: null,
+        year: null
     };
 
-    function isFilterDataEmpty() {
-        return !filterData.departmentIncident && !filterData.division_idIncident && !filterData.period && !filterData.date_fromIncident && !filterData.date_toIncident;
-    }
+    const fields = {
+        '#initiator_group': 'departmentIncident',
+        '#division_id': 'division_idIncident',
+        '#date_from': 'date_fromIncident',
+        '#date_to': 'date_toIncident',
+        '#dash_year': 'year'
+    };
 
-    $('#initiator_group').change(function() {
-        filterData.departmentIncident = $(this).val();
-        filterRecords();
-    });
-
-    $('#division_id').change(function() {
-        filterData.division_idIncident = $(this).val();
-        filterRecords();
-    });
-
-    $('#date_from').change(function() {
-        filterData.date_fromIncident = $(this).val();
-        filterRecords();
-    });
-
-    $('#date_to').change(function() {
-        filterData.date_toIncident = $(this).val();
-        filterRecords();
-    });
-
-    $('#datewise').change(function() {
-        filterData.period = $(this).val();
-        filterRecords();
+    $.each(fields, function(selector, key) {
+        $(selector).on('change', function() {
+            const value = $(this).val();
+            filterData[key] = value === 'Null' ? null : value;
+            filterRecords();
+        });
     });
 
     async function filterRecords() {
-        if (isFilterDataEmpty()) {
-            return;
-        }
-
         $('#tableData').html('');
-        $('#no-records-message').hide();
         $('#spinner').show();
 
         try {
-            const postUrl = "{{ route('api.incident.filter') }}";
-            const res = await axios.post(postUrl, filterData);
+            const res = await axios.post("{{ route('api.incident.filter') }}", filterData);
 
             if (res.data.status === 'ok') {
-                if (res.data.body) {
-                    $('#tableData').html(res.data.body);
-                } else {
-                    $('#tableData').html('<tr><td colspan="14">No records found.</td></tr>');
-                }
+                $('#tableData').html(res.data.body);
             } else {
-                $('#tableData').html('<tr><td colspan="14">No records found.</td></tr>');
+                console.log(res.data.message);
+                $('#tableData').html('<tr><td colspan="10">Error loading records.</td></tr>');
             }
         } catch (err) {
-            $('#tableData').html('<tr><td colspan="14">Error loading records.</td></tr>');
+            console.log(err);
+            $('#tableData').html('<tr><td colspan="10">Error loading records.</td></tr>');
         }
 
         $('#spinner').hide();
-        if ($('#tableData').children().length === 0) {
-            $('#no-records-message').show();
-        } else {
-            $('#no-records-message').hide();
-        }
     }
 })();
 </script>
@@ -384,6 +371,8 @@ table {
         const divisionElement = document.getElementById('division_id');
         const dateFromElement = document.getElementById('date_from');
         const dateToElement = document.getElementById('date_to');
+
+
 
         if (departmentElement && departmentElement.value) {
             params.append('department', departmentElement.value);

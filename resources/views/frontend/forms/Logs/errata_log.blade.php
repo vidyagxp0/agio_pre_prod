@@ -167,6 +167,19 @@
                                         <label for="date_to">Date To</label>
                                         <input type="date" class="custom-select" id="date_to">
                                     </div>
+
+
+                                     <div class="filter-item">
+                                            <label for="dash_year">Year</label>
+                                            <select id="dash_year" class="form-control">
+                                                <option value="">All Years</option>
+                                                @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                    <option value="{{ $yr }}">{{ $yr }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+
                                     {{-- <div class="filter-item">
                                         <label for="errorstab">Type of Error</label>
                                         <select class="custom-select" id="errorstab">
@@ -235,7 +248,8 @@
             period: null,
             date_from: null,
             date_to: null,
-            error_er: null
+            error_er: null,
+             year:null,
         }
 
         $('#initiator_group').change(function() {
@@ -262,6 +276,15 @@
             filterData.period = $(this).val();
             filterRecords();
         });
+
+        
+    $('#dash_year').change(function() {
+
+        filterData.year = $(this).val();
+
+        filterRecords();
+
+    }); 
 
         $('#errorstab').change(function() {
             filterData.error_er = $(this).val();

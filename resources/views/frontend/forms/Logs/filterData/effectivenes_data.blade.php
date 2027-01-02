@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{ Helpers::getDivisionName($effectivenescheck->division_id) ?? '-' }}/EC/{{ date('Y') }}/{{ str_pad($effectivenescheck->record, 4, '0', STR_PAD_LEFT) }}
+        {{ Helpers::getDivisionName($effectivenescheck->division_id) ?? '-' }}/EC/{{ Helpers::year($effectivenescheck->created_at)  }}/{{ str_pad($effectivenescheck->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>

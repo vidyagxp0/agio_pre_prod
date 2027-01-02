@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{ Helpers::getDivisionName($extension_new->division_id) ?? '-' }}/Ext/{{ date('Y') }}/{{ str_pad($extension_new->record, 4, '0', STR_PAD_LEFT) }}
+        {{ Helpers::getDivisionName($extension_new->division_id) ?? '-' }}/Ext/{{ Helpers::year($extension_new->created_at)  }}/{{ str_pad($extension_new->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>

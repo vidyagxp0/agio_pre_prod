@@ -14,7 +14,7 @@
         </td>
 
         <td>
-            {{ $marketlog->division ? $marketlog->division->name : '-' }}/MC/{{ date('Y') }}/{{ str_pad($marketlog->record, 4, '0', STR_PAD_LEFT) }}
+            {{ $marketlog->division ? $marketlog->division->name : '-' }}/MC/{{  Helpers::year($marketlog->created_at) }}/{{ str_pad($marketlog->record, 4, '0', STR_PAD_LEFT) }}
         </td>
 
         <td>{{ Helpers::getInitiatorName($marketlog->initiator_id) ?? '-' }}</td>

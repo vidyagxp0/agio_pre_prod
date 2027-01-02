@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{ Helpers::getDivisionName($external_audit->division_id) ?? '-' }}/EA/{{ date('Y') }}/{{ str_pad($external_audit->record, 4, '0', STR_PAD_LEFT) }}
+        {{ Helpers::getDivisionName($external_audit->division_id) ?? '-' }}/EA/{{  Helpers::year($external_audit->created_at)  }}/{{ str_pad($external_audit->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>

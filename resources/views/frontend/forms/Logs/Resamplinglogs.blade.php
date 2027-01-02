@@ -314,6 +314,16 @@
                                         <label for="date_to_resampling">Date To</label>
                                         <input type="date" class="custom-select form-control" id="date_to_resampling">
                                     </div>
+
+                                    <div class="filter-item">
+                                            <label for="dash_year">Year</label>
+                                            <select id="dash_year" class="form-control">
+                                                <option value="">All Years</option>
+                                                @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                    <option value="{{ $yr }}">{{ $yr }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     
                                 </div>
                             </div>
@@ -373,6 +383,7 @@
         period_lab: null,
         dateresamplingFrom: null,
         dateresamplingTo: null,
+        year:null
         // categoryofcomplaints: null
     };
 
@@ -406,6 +417,16 @@
         filterRecords();
     });
 
+
+    
+    
+    $('#dash_year').change(function() {
+
+        filterData.year = $(this).val();
+
+        filterRecords();
+
+    });
     async function filterRecords() {
         $('#tableData').html('');
         $('#spinner').show();

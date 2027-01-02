@@ -9,7 +9,7 @@
     </td>
 
     <td>
-        {{ $logs->division_code ?? '-' }}/CPJ/{{ date('Y') }}/{{ str_pad($logs->record ?? 0, 4, '0', STR_PAD_LEFT) }}
+        {{ $logs->division_code ?? '-' }}/CPJ/{{  Helpers::year($logs->created_at) }}/{{ str_pad($logs->record ?? 0, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>{{ $logs->cpdescription ?? '-' }}</td>

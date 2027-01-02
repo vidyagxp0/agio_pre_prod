@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{ Helpers::getDivisionName($ManagementReview->division_id) ?? '-' }}/MR/{{ date('Y') }}/{{ str_pad($ManagementReview->record, 4, '0', STR_PAD_LEFT) }}
+        {{ Helpers::getDivisionName($ManagementReview->division_id) ?? '-' }}/MR/{{ Helpers::year($ManagementReview->created_at) }}/{{ str_pad($ManagementReview->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>

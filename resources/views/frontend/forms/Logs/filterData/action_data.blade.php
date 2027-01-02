@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{ Helpers::getDivisionName($action->division_id) ?? '-' }}/AI/{{ date('Y') }}/{{ str_pad($action->record, 4, '0', STR_PAD_LEFT) }}
+        {{ Helpers::getDivisionName($action->division_id) ?? '-' }}/AI/{{ Helpers::year($action->created_at) }}/{{ str_pad($action->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>

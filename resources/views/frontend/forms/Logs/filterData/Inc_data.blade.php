@@ -14,7 +14,7 @@ use Carbon\Carbon;
        <td>{{$loop->index+1}}</td>
     <td>{{ $incident->intiation_date }}</td>
    
-    <td>{{ $incident->division ? $incident->division->name : '-' }}/INC/{{ date('Y') }}/{{ str_pad($incident->record, 4, '0', STR_PAD_LEFT) }}</td>
+    <td>{{ $incident->division ? $incident->division->name : '-' }}/INC/{{  Helpers::year($incident->created_at)  }}/{{ str_pad($incident->record, 4, '0', STR_PAD_LEFT) }}</td>
     <td>{{ Helpers::getInitiatorName($incident->initiator_id) ?? 'Not Available' }}</td>
     <td>{{ $incident->Initiator_Group }}</td>
     <td>{{ $incident->division ? $incident->division->name : '-' }}</td>

@@ -314,6 +314,10 @@ class LogFilterController extends Controller
             }
 
 
+            if ($request->filled('year')) {
+            $query->whereYear('intiation_date', (int) $request->year);
+        }
+
 
             $internal_audi = $query->get();
 
@@ -543,6 +547,12 @@ class LogFilterController extends Controller
 
                 $query->whereDate('intiation_date', '<=', $dateo);
             }
+
+                  
+            if ($request->filled('year')) {
+                $query->whereYear('intiation_date', (int) $request->year);
+            }
+
 
             $marketcomplaint = $query->get();
 
@@ -786,6 +796,10 @@ class LogFilterController extends Controller
                 $query->whereDate('initiation_date', '<=', $dateo);
             }
 
+
+        if ($request->filled('year')) {
+            $query->whereYear('initiation_date  ', (int) $request->year);
+        }
             $extension_news = $query->get();
 
             $htmlData = view('frontend.forms.Logs.filterData.extension_data', compact('extension_news'))->render();
@@ -1065,6 +1079,15 @@ class LogFilterController extends Controller
                 );
             }
 
+
+              if ($request->filled('year')) {
+                $query->whereRaw(
+                    "YEAR(STR_TO_DATE(intiation_date, '%d-%b-%Y')) = ?",
+                    [(int) $request->year]
+                );
+            }
+
+
             $Resamplings = $query->get();
 
             $htmlData = view('frontend.forms.Logs.filterData.Resampling_data', compact('Resamplings'))->render();
@@ -1145,6 +1168,12 @@ class LogFilterController extends Controller
 
                 $query->where('intiation_date', '<=', $to);
             }
+     
+            if ($request->filled('year')) {
+                $query->whereYear('intiation_date', (int) $request->year);
+            }
+
+                
 
             $observations = $query->get();
 
@@ -1224,6 +1253,11 @@ class LogFilterController extends Controller
                     '<=',
                     Carbon::parse($request->datemanagementreviewTo)
                 );
+            }
+
+            
+            if ($request->filled('year')) {
+                $query->whereYear('intiation_date', (int) $request->year);
             }
 
             $ManagementReviews = $query->get();
@@ -1326,6 +1360,12 @@ class LogFilterController extends Controller
             }
 
 
+               if ($request->filled('year')) {
+                $query->whereYear('intiation_date', (int) $request->year);
+            }
+
+                
+
             $oocs = $query->get();
 
             $htmlData = view('frontend.forms.Logs.filterData.outofcalibration_data', compact('oocs'))->render();
@@ -1400,6 +1440,12 @@ class LogFilterController extends Controller
                 $query->where('type_of_error', $request->error_er);
             }
 
+       
+            if ($request->filled('year')) {
+            $query->whereYear('intiation_date', (int) $request->year);
+        }
+
+  
 
 
             $erratalog = $query->get();
@@ -1475,6 +1521,10 @@ class LogFilterController extends Controller
                 $query->where('type_of_error', $request->error_er);
             }
 
+              if ($request->filled('year')) {
+            $query->whereYear('intiation_date', (int) $request->year);
+        }
+
 
 
             $riskmanagements  = $query->get();
@@ -1549,6 +1599,15 @@ class LogFilterController extends Controller
                     ->format('d-m-Y');
 
                 $query->where('intiation_date', '<=', $to);
+            }
+
+            
+
+                if ($request->filled('year')) {
+                $query->whereRaw(
+                    "YEAR(STR_TO_DATE(intiation_date, '%d-%b-%Y')) = ?",
+                    [(int) $request->year]
+                );
             }
 
 
@@ -1748,74 +1807,81 @@ class LogFilterController extends Controller
         return response()->json($res);
     }
 
-    public function IncidentFilter(Request $request)
-    {
-        $res = [
-            'status' => 'ok',
-            'message' => 'success',
-            'body' => []
-        ];
+        public function IncidentFilter(Request $request)
+        {
+            $res = [
+                'status' => 'ok',
+                'message' => 'success',
+                'body' => []
+            ];
 
-        try {
-            $query = Incident::query();
+            try {
+                $query = Incident::query();
 
-            if ($request->departmentIncident) {
-                $query->where('Initiator_group_code', $request->departmentIncident);
-            }
-
-            if ($request->division_idIncident) {
-                $query->where('division_id', $request->division_idIncident);
-            }
-
-            if ($request->period) {
-                $currentDate = Carbon::now();
-                switch ($request->period) {
-                    case 'Yearly':
-                        $startDate = $currentDate->startOfYear();
-                        break;
-                    case 'Quarterly':
-                        $startDate = $currentDate->firstOfQuarter();
-                        break;
-                    case 'Monthly':
-                        $startDate = $currentDate->startOfMonth();
-                        break;
-                    default:
-                        $startDate = null;
-                        break;
+                if ($request->departmentIncident) {
+                    $query->where('Initiator_group_code', $request->departmentIncident);
                 }
-                if ($startDate) {
-                    $query->whereDate('intiation_date', '>=', $startDate);
+
+                if ($request->division_idIncident) {
+                    $query->where('division_id', $request->division_idIncident);
                 }
+
+                if ($request->period) {
+                    $currentDate = Carbon::now();
+                    switch ($request->period) {
+                        case 'Yearly':
+                            $startDate = $currentDate->startOfYear();
+                            break;
+                        case 'Quarterly':
+                            $startDate = $currentDate->firstOfQuarter();
+                            break;
+                        case 'Monthly':
+                            $startDate = $currentDate->startOfMonth();
+                            break;
+                        default:
+                            $startDate = null;
+                            break;
+                    }
+                    if ($startDate) {
+                        $query->whereDate('intiation_date', '>=', $startDate);
+                    }
+                }
+
+            
+
+                if ($request->date_fromIncident) {
+                    $query->whereRaw(
+                        "STR_TO_DATE(intiation_date, '%d-%b-%Y') >= ?",
+                        [$request->date_fromIncident]
+                    );
+                }
+
+                if ($request->date_toIncident) {
+                    $query->whereRaw(
+                        "STR_TO_DATE(intiation_date, '%d-%b-%Y') <= ?",
+                        [$request->date_toIncident]
+                    );
+                }
+
+            if ($request->filled('year')) {
+                    $query->whereRaw(
+                        "YEAR(STR_TO_DATE(intiation_date, '%d-%b-%Y')) = ?",
+                        [(int) $request->year]
+                    );
+                }
+
+                $Inc = $query->get();
+
+                $htmlData = view('frontend.forms.logs.filterData.Inc_data', compact('Inc'))->render();
+
+                $res['body'] = $htmlData;
+            } catch (\Exception $e) {
+                $res['status'] = 'error';
+                $res['message'] = $e->getMessage();
             }
 
-         
-
-             if ($request->date_fromIncident) {
-                $query->whereRaw(
-                    "STR_TO_DATE(intiation_date, '%d-%b-%Y') >= ?",
-                    [$request->date_fromIncident]
-                );
-            }
-
-            if ($request->date_toIncident) {
-                $query->whereRaw(
-                    "STR_TO_DATE(intiation_date, '%d-%b-%Y') <= ?",
-                    [$request->date_toIncident]
-                );
-            }
-
-            $Inc = $query->get();
-
-            $htmlData = view('frontend.forms.logs.filterData.Inc_data', compact('Inc'))->render();
-
-            $res['body'] = $htmlData;
-        } catch (\Exception $e) {
-            $res['status'] = 'error';
-            $res['message'] = $e->getMessage();
+            return response()->json($res);
         }
-
-        return response()->json($res);
-    }
 
     public function changeProposalJustificationFilter(Request $request)
     {

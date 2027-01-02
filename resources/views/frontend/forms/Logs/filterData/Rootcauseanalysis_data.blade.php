@@ -14,7 +14,7 @@
     </td>
 
     <td>
-        {{  Helpers::getDivisionName($root_cause_analysis->division_id) ?? '-' }}/RCA/{{ date('Y') }}/{{ str_pad($root_cause_analysis->record, 4, '0', STR_PAD_LEFT) }}
+        {{  Helpers::getDivisionName($root_cause_analysis->division_id) ?? '-' }}/RCA/{{  Helpers::year($root_cause_analysis->created_at) }}/{{ str_pad($root_cause_analysis->record, 4, '0', STR_PAD_LEFT) }}
     </td>
 
     <td>
