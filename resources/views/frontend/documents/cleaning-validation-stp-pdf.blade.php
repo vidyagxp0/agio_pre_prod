@@ -592,7 +592,7 @@
                 $font = $fontMetrics->get_font("Arial, Helvetica, sans-serif", "normal");
                 $size = 12;
                 $pageText = $PAGE_NUM . " of " . $PAGE_COUNT;
-                $y = 175;
+                $y = 160;
                 $x = 405;
                 $pdf->text($x, $y, $pageText, $font, $size);
             ');

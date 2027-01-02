@@ -163,6 +163,18 @@
                                         <label for="date_to_deviation">Date To</label>
                                         <input type="date" class="custom-select" id="date_to_deviation">
                                     </div>
+
+
+                                    <div class="filter-item">
+                                        <label for="dash_year">Year</label>
+                                        <select id="dash_year" class="form-control">
+                                            <option value="">All Years</option>
+                                            @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                <option value="{{ $yr }}">{{ $yr }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
                                    
                                 </div>
                             </div>
@@ -215,7 +227,8 @@
             date_fromDeviation: null,
             date_toDeviation: null,
             audit_type: null,
-            period: null
+            period: null,
+             year:null
         };
 
         $('#initiator_group').change(function() {
@@ -248,6 +261,16 @@
             filterRecords();
         });
 
+
+        $('#dash_year').change(function() {
+
+            filterData.year = $(this).val();
+
+            filterRecords();
+
+        }); 
+
+        
         async function filterRecords() {
             $('#tableData').html('');
             $('#spinner').show();

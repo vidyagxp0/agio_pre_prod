@@ -323,6 +323,18 @@
                                         <label for="date_to_auditProgram">Date To</label>
                                         <input type="date" class="custom-select form-control" id="date_to_auditProgram">
                                     </div>
+
+
+                                      
+                                   <div class="filter-item">
+                                        <label for="dash_year">Year</label>
+                                        <select id="dash_year" class="form-control">
+                                            <option value="">All Years</option>
+                                            @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                <option value="{{ $yr }}">{{ $yr }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                     
                                 </div>
                             </div>
@@ -382,6 +394,7 @@
         period_lab: null,
         dateAuditProgFrom: null,
         dateAuditProgramTo: null,
+        year:null,
         // categoryofcomplaints: null
     };
 
@@ -409,6 +422,16 @@
         filterData.dateAuditProgramTo = $(this).val();
         filterRecords();
     });
+
+
+    
+$('#dash_year').change(function() {
+
+    filterData.year = $(this).val();
+
+    filterRecords();
+
+}); 
 
     $('#datewise').change(function() {
         filterData.period = $(this).val();

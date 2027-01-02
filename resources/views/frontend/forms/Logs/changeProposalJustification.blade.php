@@ -169,6 +169,17 @@
                                         <label for="date_to">Date To</label>
                                         <input type="date" class="custom-select" id="date_to">
                                     </div>
+
+                                      <div class="filter-item">
+                                        <label for="dash_year">Year</label>
+                                        <select id="dash_year" class="form-control">
+                                            <option value="">All Years</option>
+                                            @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                <option value="{{ $yr }}">{{ $yr }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    
                                     {{-- <div class="filter-item">
                                         <label for="errorstab">Type of Error</label>
                                         <select class="custom-select" id="errorstab">
@@ -236,7 +247,8 @@
             changeProposalJustification_department: '',
             div_idchangeProposalJustification: '',
             datechangeProposalJustificationFrom: '',
-            datechangeProposalJustificationTo: ''
+            datechangeProposalJustificationTo: '',
+             year:null,
         };
 
         // Department
@@ -262,6 +274,20 @@
             filterData.datechangeProposalJustificationTo = $(this).val() || '';
             filterRecords();
         });
+
+
+            $('#dash_year').on('change', function() {
+            filterData.year = $(this).val() || '';
+            filterRecords();
+        });
+        $('#dash_year').change(function() {
+
+    filterData.year = $(this).val();
+
+    filterRecords();
+
+}); 
+
 
         async function filterRecords() {
             $('#spinner').show();

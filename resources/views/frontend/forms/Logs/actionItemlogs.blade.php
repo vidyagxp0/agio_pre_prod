@@ -252,13 +252,28 @@
                                         <label for="date_to_actionitem">Date To</label>
                                         <input type="date" class="custom-select form-control" id="date_to_actionitem">
                                     </div>
+
+                                    
+
+
+                                   
+                                   <div class="filter-item">
+                                        <label for="dash_year">Year</label>
+                                        <select id="dash_year" class="form-control">
+                                            <option value="">All Years</option>
+                                            @foreach (range((int) date('Y') + 1, 2026) as $yr)
+                                                <option value="{{ $yr }}">{{ $yr }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
                                     
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="table-block">
-                        <div class="table-responsive" style="height: 500px">
+                        <div class="table-responsive" style="height: 700px">
                             <table class="table table-bordered" style="width: 120%;">
                                 <thead>
                                     <tr>
@@ -311,6 +326,7 @@
         period_lab: null,
         dateActionitemFrom: null,
         dateActionitemTo: null,
+        year:null
         // categoryofcomplaints: null
     };
 
@@ -343,6 +359,15 @@
         filterData.period = $(this).val();
         filterRecords();
     });
+
+
+$('#dash_year').change(function() {
+
+    filterData.year = $(this).val();
+
+    filterRecords();
+
+}); 
 
     async function filterRecords() {
         $('#tableData').html('');

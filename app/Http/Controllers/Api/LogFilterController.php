@@ -82,6 +82,10 @@ class LogFilterController extends Controller
                     $query->whereDate('intiation_date', '<=', $request->date_toCapa);
                 }
 
+                 if ($request->filled('year')) {
+    $query->whereYear('intiation_date', (int) $request->year);
+}
+
                 $capa = $query->get();
 
                 $htmlData = view(
@@ -133,6 +137,15 @@ class LogFilterController extends Controller
                 if (!empty($request->date_to_changecontrol)) {
                     $query->whereDate('intiation_date', '<=', $request->date_to_changecontrol);
                 }
+
+
+                   $dateSql = "COALESCE(
+                STR_TO_DATE(intiation_date, '%d-%b-%Y'),
+                STR_TO_DATE(intiation_date, '%Y-%m-%d')
+            )";
+            if ($request->filled('year')) {
+                $query->whereRaw("YEAR($dateSql) = ?", [(int) $request->year]);
+            }
 
                 $ccontrol = $query->get();
 
@@ -605,6 +618,18 @@ class LogFilterController extends Controller
                 );
             }
 
+
+
+         if ($request->filled('year')) {
+                $query->whereRaw(
+                    "YEAR(STR_TO_DATE(intiation_date, '%d-%b-%Y')) = ?",
+                    [(int) $request->year]
+                );
+            }
+
+
+
+
             $actions = $query->get();
 
             $htmlData = view('frontend.forms.Logs.filterData.action_data', compact('actions'))->render();
@@ -676,6 +701,14 @@ class LogFilterController extends Controller
 
                 $query->whereDate('intiation_date', '<=', $dateo);
             }
+
+            
+            
+            if ($request->filled('year')) {
+                    $query->whereYear('intiation_date', (int) $request->year);
+                }
+
+  
 
             $effectiveneses = $query->get();
 
@@ -895,10 +928,17 @@ class LogFilterController extends Controller
             if ($request->div_idAuditprogram) {
                 $query->where('division_id', $request->div_idAuditprogram);
             }
+
+
+
             // if($request->categoryofcomplaints)
             // {
             //     $query->where('categorization_of_complaint_gi',$request->categoryofcomplaints);
             // }
+
+
+
+
 
             if ($request->period_lab) {
                 $currentDate = Carbon::now();
@@ -934,6 +974,16 @@ class LogFilterController extends Controller
 
                 $query->whereDate('intiation_date', '<=', $dateo);
             }
+
+
+            $dateSql = "COALESCE(
+                STR_TO_DATE(intiation_date, '%d-%b-%Y'),
+                STR_TO_DATE(intiation_date, '%Y-%m-%d')
+            )";
+            if ($request->filled('year')) {
+                $query->whereRaw("YEAR($dateSql) = ?", [(int) $request->year]);
+            }
+
 
 
            
@@ -1671,6 +1721,18 @@ class LogFilterController extends Controller
             }
 
 
+            if ($request->filled('year')) {
+                $query->whereRaw(
+                    "YEAR(STR_TO_DATE(intiation_date, '%d-%b-%Y')) = ?",
+                    [(int) $request->year]
+                );
+            }
+
+
+
+
+
+
 
             $deviation = $query->get();
 
@@ -1811,6 +1873,12 @@ class LogFilterController extends Controller
                 $query->whereDate('intiation_date', '<=', $request->datechangeProposalJustificationTo);
             }
 
+
+            if ($request->filled('year')) {
+                $query->whereYear('intiation_date', (int) $request->year);
+            }
+                        
+            
             $changeProposalJustification = $query->get();
 
             $htmlData = view('frontend.forms.Logs.filterData.changeProposalJustificationData', compact('changeProposalJustification'))->render();
@@ -1856,6 +1924,12 @@ class LogFilterController extends Controller
             return $q->where('intiation_date', $To);
         });
 
+
+       if ($request->filled('year')) {
+            $query->whereYear('intiation_date', (int) $request->year);
+        }
+
+  
 
         $filteredDataCC = $query->get();
 
